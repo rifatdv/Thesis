@@ -66,8 +66,12 @@ class SizingResult:
 
 def size_system(v_design: float, v_crop: float, v_prep: float, p_module_w: pd.Series, poa_kwh_d: pd.Series,
                 design_days: pd.DatetimeIndex, head_static_m: float, friction_m: float, eta_max: float,
-                module_w: float, reliability: float = 0.90, n_max: int = 400) -> SizingResult:
+                module_w: float, reliability: float = 0.90, n_max: int = 400,
+                demand_m3d: pd.Series | None = None) -> SizingResult:
+    """demand_m3d: daily gross crop requirement on the design days (time-varying). If given, the reliability test
+    compares each 7-day capacity with the 7-day requirement of the same window (D-2A-008); otherwise with 7*V_d."""
     h = head_static_m + friction_m
+    dem7 = demand_m3d.rolling(7, min_periods=7).sum().reindex(design_days) if demand_m3d is not None else None
     e_hyd = RHO * G * h * v_design / 3.6e6
     psh = float(poa_kwh_d.reindex(design_days).mean())
     eta_sub = eta_max * 0.88 * 0.96
@@ -80,7 +84,11 @@ def size_system(v_design: float, v_crop: float, v_prep: float, p_module_w: pd.Se
         pump = pump_for_array(mid, module_w, head_static_m, friction_m, eta_max)
         cap = daily_capacity(p_module_w, mid, pump)[0]
         cap7 = cap.rolling(7).sum().reindex(design_days)      # paddy storage buffers day-to-day variability
-        rel = float((cap7 >= 7 * v_design).mean())
+        if dem7 is not None:
+            ok = dem7.notna()
+            rel = float((cap7[ok] >= dem7[ok]).mean())
+        else:
+            rel = float((cap7 >= 7 * v_design).mean())
         if rel >= reliability:
             best, hi = (mid, pump, rel), mid - 1
         else:

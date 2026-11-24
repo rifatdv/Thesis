@@ -58,15 +58,16 @@ for s in SITES:
     poa_d = poa.groupby(poa.index.tz_localize(None).normalize()).sum() / 1000.0
     pmod = pv_module(s)["p_module_w"]
     for sn in SEASONS:
-        crop, prep, days = [], [], []
+        crop, prep, days, dem = [], [], [], []
         for y in TRAIN_YEARS:
             season, start, tp, end = season_window(sn, y)
             dd = pd.date_range(tp, end - pd.Timedelta(days=1))
             kc = kc_curve(season)
             crop.append(kc * d["et0"].reindex(dd).to_numpy() + soil.sp_mm_d)
+            dem.append(pd.Series(crop[-1] / 1000 * C.AREA_M2 / C.ETA_APP, index=dd))
             r = req[(req.site == s) & (req.season == sn) & (req.year == y) & (req.strategy == "AWD")].iloc[0]
             prep.append(r.pumped_prep_m3 / season.prep_days)
-            days.append(pd.date_range(start, end - pd.Timedelta(days=1)))
+            days.append(dd)
         crop = np.nanmean(np.array(crop), axis=0)
         v_crop = float(pd.Series(crop).rolling(15).mean().max()) / 1000 * C.AREA_M2 / C.ETA_APP
         v_prep = float(np.mean(prep))
@@ -74,7 +75,8 @@ for s in SITES:
         ddays = pd.DatetimeIndex(np.concatenate(days))
         for gw in (6.0, 12.0, 18.0, 25.0):
             hs = gw + C.DRAWDOWN_M
-            r = size_system(v_d, v_crop, v_prep, pmod, poa_d, ddays, hs, C.FRICTION_M, C.ETA_PUMP_MAX, C.MODULE_W)
+            r = size_system(v_d, v_crop, v_prep, pmod, poa_d, ddays, hs, C.FRICTION_M, C.ETA_PUMP_MAX, C.MODULE_W,
+                            demand_m3d=pd.concat(dem))
             row = {"site": s, "season": sn, "gw_depth_m": gw, "tdh_m": hs + C.FRICTION_M, **r.__dict__}
             # days the sized system needs to deliver the (mean training-year) land-preparation volume
             pmp = pump_for_array(r.n_modules, C.MODULE_W, hs, C.FRICTION_M, C.ETA_PUMP_MAX)
