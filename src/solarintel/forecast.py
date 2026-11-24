@@ -178,3 +178,29 @@ def run(sites: dict[str, pd.DataFrame], lat_e5l: int, lat_pow: int, log=print):
             for fam, p in out.items():
                 preds.append(base.assign(target=target, model=fam, pred=np.clip(p, 0, None), obs=obs))
     return pd.concat(preds, ignore_index=True), pd.DataFrame(val_table), selected
+
+
+def predict_period(sites: dict[str, pd.DataFrame], lat_e5l, lat_pow: int, fam: dict, hp: dict,
+                   train_years: list[int], pred_years: list[int]) -> pd.DataFrame:
+    """Fit the chosen family/hyper-parameters (per target and lead) on issue days whose target date lies in
+    train_years and predict all issue days whose target lies in pred_years. Climatology uses train_years only.
+    Returns wide table: site, issue, target_date, lead, p_wet, amt_pred, rs_pred, rain_obs, rs_obs."""
+    out = []
+    for lead in LEADS:
+        D = build_design(sites, lead, lat_e5l, lat_pow, f"{max(train_years)}-12-31")
+        # recompute climatology from train years only (build_design uses data up to the given end date)
+        Xcols = [c for c in D.columns if c not in META_COLS]
+        ok = D[Xcols + ["y_amt", "y_rs"]].notna().all(axis=1)
+        ty = D.target_date.dt.year
+        tr = ok & ty.isin(train_years)
+        pr = ok & ty.isin(pred_years) & D.issue.dt.year.isin(pred_years + [min(pred_years) - 1])
+        res = D.loc[pr, ["site", "issue", "target_date", "lead"]].copy()
+        for target, col in (("occ", "p_wet"), ("amt", "amt_pred"), ("rs", "rs_pred")):
+            y = D[f"y_{target}"]
+            m = make_model(target, fam[target], hp[(lead, target)]).fit(
+                D.loc[tr, Xcols], y[tr].astype(int) if target == "occ" else y[tr])
+            p = m.predict_proba(D.loc[pr, Xcols])[:, 1] if target == "occ" else m.predict(D.loc[pr, Xcols])
+            res[col] = np.clip(p, 0, None)
+        res["rain_obs"], res["rs_obs"] = D.loc[pr, "y_amt"].to_numpy(), D.loc[pr, "y_rs"].to_numpy()
+        out.append(res)
+    return pd.concat(out, ignore_index=True)

@@ -124,7 +124,10 @@ def era5land():
 def era5():
     """ERA5 (0.25°) daily precipitation, shortwave and 10-m wind: Open-Meteo's ERA5-Land archive returns null
     for these variables (checked 2026-11-24), so they are taken from ERA5."""
-    for name, (lat, lon) in upazila_centroids().items():
+    cs = upazila_centroids()
+    order = SITES + [u for u in cs if u not in SITES]   # simulation sites first
+    for name in order:
+        lat, lon = cs[name]
         get("https://archive-api.open-meteo.com/v1/archive",
             {"latitude": lat, "longitude": lon, "start_date": START, "end_date": END,
              "daily": "precipitation_sum,shortwave_radiation_sum,wind_speed_10m_mean,et0_fao_evapotranspiration",

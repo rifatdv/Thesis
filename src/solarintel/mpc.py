@@ -42,7 +42,10 @@ def ss_mpc_decision(st: Strategy, i: int, j: int, h: float, w: float, kc, lv, in
     if not np.isfinite(lv[j]):
         return 0.0
     idx = np.clip(np.arange(j, j + H), 0, n - 1)
-    R, C = inp.fc["rain_scen"][i][:, :H], inp.fc["cap_scen"][i][:, :H]     # (S, H)
+    if P.get("S1"):   # ablation: deterministic MPC on the point forecast (single scenario)
+        R, C = inp.fc["rain"][i][None, :H], inp.fc["cap_point"][i][None, :H]
+    else:
+        R, C = inp.fc["rain_scen"][i][:, :H], inp.fc["cap_scen"][i][:, :H]     # (S, H)
     S = R.shape[0]
     E = kc[idx] * inp.fc["et0"][i, :H]
     xmin = np.array([level_to_x(l, soil) if np.isfinite(l) else -1e9 for l in lv[idx]])

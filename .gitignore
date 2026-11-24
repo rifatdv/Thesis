@@ -15,3 +15,7 @@ thesis/build/
 *.lof
 *.lot
 .env
+models/llm/
+models/hf_cache/
+results/forecast/*.pkl
+results/scheduling/*.pkl
