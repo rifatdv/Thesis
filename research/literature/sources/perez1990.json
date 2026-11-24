@@ -1,0 +1,48 @@
+{
+ "key": "perez1990",
+ "query": [
+  "doi",
+  "10.1016/0038-092X(90)90055-H"
+ ],
+ "retrieved_utc": "2026-11-24T06:55:02+00:00",
+ "status": "verified",
+ "doi": "10.1016/0038-092x(90)90055-h",
+ "title": "Modeling daylight availability and irradiance components from direct and global irradiance",
+ "authors": [
+  {
+   "family": "Perez",
+   "given": "Richard"
+  },
+  {
+   "family": "Ineichen",
+   "given": "Pierre"
+  },
+  {
+   "family": "Seals",
+   "given": "Robert"
+  },
+  {
+   "family": "Michalsky",
+   "given": "Joseph"
+  },
+  {
+   "family": "Stewart",
+   "given": "Ronald"
+  }
+ ],
+ "year": 1990,
+ "container": "Solar Energy",
+ "volume": "44",
+ "issue": "5",
+ "pages": "271-289",
+ "type": "journal-article",
+ "publisher": "Elsevier BV",
+ "crossref_abstract": "",
+ "abstract": "",
+ "openalex_id": "https://openalex.org/W2089056028",
+ "cited_by_count": 2410,
+ "is_oa": true,
+ "oa_url": "https://www.sciencedirect.com/science/article/pii/0038092X9090055H",
+ "s2_abstract": null,
+ "s2_status": 200
+}

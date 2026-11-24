@@ -1,0 +1,46 @@
+{
+ "key": "shah2018",
+ "query": [
+  "doi",
+  "10.1088/1748-9326/aae53f"
+ ],
+ "retrieved_utc": "2026-11-24T06:54:36+00:00",
+ "status": "verified",
+ "doi": "10.1088/1748-9326/aae53f",
+ "title": "Solar pumps and South Asia’s energy-groundwater nexus: exploring implications and reimagining its future",
+ "authors": [
+  {
+   "family": "Shah",
+   "given": "Tushaar"
+  },
+  {
+   "family": "Rajan",
+   "given": "Abhishek"
+  },
+  {
+   "family": "Rai",
+   "given": "Gyan Prakash"
+  },
+  {
+   "family": "Verma",
+   "given": "Shilp"
+  },
+  {
+   "family": "Durga",
+   "given": "Neha"
+  }
+ ],
+ "year": 2018,
+ "container": "Environmental Research Letters",
+ "volume": "13",
+ "issue": "11",
+ "pages": "115003",
+ "type": "journal-article",
+ "publisher": "IOP Publishing",
+ "crossref_abstract": "",
+ "abstract": "South Asia’s groundwater economy stands at the threshold of a revolution in adoption of solar irrigation pumps (SIPs). This has potential to unlock the region’s perverse energy-groundwater nexus. In much of South Asia, the price of energy used in irrigation, the only surrogate for water price, fails to signal the abundance or scarcity of groundwater, resulting in myriad distortions. We analyse these in South Asia’s eight distinct energy-groundwater interaction settings. We then explore SIP promotion policies to ease pressure on scarce groundwater in South Asia’s ‘groundwater depletion zone’ and accelerate groundwater irrigation for poverty reduction in its ‘groundwater abundance zone’.",
+ "openalex_id": "https://openalex.org/W2895159199",
+ "cited_by_count": 122,
+ "is_oa": true,
+ "oa_url": "https://iopscience.iop.org/article/10.1088/1748-9326/aae53f/pdf"
+}

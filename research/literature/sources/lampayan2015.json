@@ -1,0 +1,44 @@
+{
+ "key": "lampayan2015",
+ "query": [
+  "doi",
+  "10.1016/j.fcr.2014.10.013"
+ ],
+ "retrieved_utc": "2026-11-24T06:53:40+00:00",
+ "status": "verified",
+ "doi": "10.1016/j.fcr.2014.10.013",
+ "title": "Adoption and economics of alternate wetting and drying water management for irrigated lowland rice",
+ "authors": [
+  {
+   "family": "Lampayan",
+   "given": "Rubenito M."
+  },
+  {
+   "family": "Rejesus",
+   "given": "Roderick M."
+  },
+  {
+   "family": "Singleton",
+   "given": "Grant R."
+  },
+  {
+   "family": "Bouman",
+   "given": "Bas A.M."
+  }
+ ],
+ "year": 2015,
+ "container": "Field Crops Research",
+ "volume": "170",
+ "issue": null,
+ "pages": "95-108",
+ "type": "journal-article",
+ "publisher": "Elsevier BV",
+ "crossref_abstract": "",
+ "abstract": "",
+ "openalex_id": "https://openalex.org/W1998062377",
+ "cited_by_count": 710,
+ "is_oa": false,
+ "oa_url": null,
+ "s2_abstract": null,
+ "s2_status": 200
+}

@@ -1,0 +1,34 @@
+{
+ "key": "pardo2024",
+ "query": [
+  "doi",
+  "10.1016/j.renene.2023.119822"
+ ],
+ "retrieved_utc": "2026-11-24T06:54:49+00:00",
+ "status": "verified",
+ "doi": "10.1016/j.renene.2023.119822",
+ "title": "Sizing and scheduling optimisation method for off-grid battery photovoltaic irrigation networks",
+ "authors": [
+  {
+   "family": "Pardo",
+   "given": "M.A."
+  },
+  {
+   "family": "Navarro-González",
+   "given": "F.J."
+  }
+ ],
+ "year": 2024,
+ "container": "Renewable Energy",
+ "volume": "221",
+ "issue": null,
+ "pages": "119822",
+ "type": "journal-article",
+ "publisher": "Elsevier BV",
+ "crossref_abstract": "",
+ "abstract": "An algorithm to optimise the number of solar panels and battery size to meet the water demands of an installation has been developed. The algorithm adjusts for seasonal changes in energy use and production in a pressurized irrigation network and production in an off-grid solar panel system. By using this algorithm, we aim to create an efficient and sustainable irrigation system by reducing the infrastructure and reliance on the power grid. This method can enhance irrigation systems in far-off regions, strengthen their endurance, and promote sustainable energy in farming and water administration.",
+ "openalex_id": "https://openalex.org/W4389888561",
+ "cited_by_count": 26,
+ "is_oa": true,
+ "oa_url": "https://www.sciencedirect.com/science/article/pii/S0960148123017378"
+}

@@ -1,0 +1,33 @@
+{
+ "key": "krishokbondhu2025",
+ "query": [
+  "arxiv",
+  "2510.18355"
+ ],
+ "retrieved_utc": "2026-11-24T06:55:38+00:00",
+ "status": "verified_arxiv",
+ "arxiv": "2510.18355",
+ "title": "KrishokBondhu: A Retrieval-Augmented Voice-Based Agricultural Advisory Call Center for Bengali Farmers",
+ "abstract": "In Bangladesh, many farmers still struggle to access timely, expert-level agricultural guidance. This paper presents KrishokBondhu, a voice-enabled, call-centre-integrated advisory platform built on a Retrieval-Augmented Generation (RAG) framework for Bengali-speaking farmers. The system combines agricultural handbooks, extension manuals, and NGO publications, processes them through an OCR-based pipeline, and indexes the curated content in a vector database for semantic retrieval. Through a phone-based interface, farmers can receive real-time, context-aware advice: speech-to-text converts the Bengali query, the RAG module retrieves relevant information, a large language model (Gemma 3-4B) generates a grounded response, and text-to-speech delivers the answer in spoken Bengali. In a pilot evaluation, KrishokBondhu produced high-quality responses for 72.7% of diverse agricultural queries. Compared to the KisanQRS benchmark, it achieved a composite score of 4.53 versus 3.13 on a 5-point scale, with a 44.7% improvement and especially large gains in contextual richness and completeness, while maintaining comparable relevance and technical specificity. Semantic-similarity analysis further showed a strong correlation between retrieved context and answer quality. KrishokBondhu demonstrates the feasibility of combining call-centre accessibility, multilingual voice interaction, and modern RAG techniques to deliver expert-level agricultural guidance to remote Bangladeshi farmers.",
+ "year": 2025,
+ "authors": [
+  {
+   "family": "Ameen",
+   "given": "Mohd Ruhul"
+  },
+  {
+   "family": "Islam",
+   "given": "Akif"
+  },
+  {
+   "family": "Aktar",
+   "given": "Farjana"
+  },
+  {
+   "family": "Rafat",
+   "given": "M. Saifuzzaman"
+  }
+ ],
+ "container": "arXiv preprint",
+ "type": "preprint"
+}

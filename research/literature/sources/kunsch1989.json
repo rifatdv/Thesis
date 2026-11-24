@@ -1,0 +1,30 @@
+{
+ "key": "kunsch1989",
+ "query": [
+  "doi",
+  "10.1214/aos/1176347265"
+ ],
+ "retrieved_utc": "2026-11-24T06:55:23+00:00",
+ "status": "verified",
+ "doi": "10.1214/aos/1176347265",
+ "title": "The Jackknife and the Bootstrap for General Stationary Observations",
+ "authors": [
+  {
+   "family": "Kunsch",
+   "given": "Hans R."
+  }
+ ],
+ "year": 1989,
+ "container": "The Annals of Statistics",
+ "volume": "17",
+ "issue": "3",
+ "pages": "1217-1241",
+ "type": "journal-article",
+ "publisher": "Institute of Mathematical Statistics",
+ "crossref_abstract": "We extend the jackknife and the bootstrap method of estimating standard errors to the case where the observations form a general stationary sequence. We do not attempt a reduction to i.i.d. values. The jackknife calculates the sample variance of replicates of the statistic obtained by omitting each block of $l$ consecutive data once. In the case of the arithmetic mean this is shown to be equivalent to a weighted covariance estimate of the spectral density of the observations at zero. Under appropriate conditions consistency is obtained if $l = l(n) \\rightarrow \\infty$ and $l(n)/n \\rightarrow 0$. General statistics are approximated by an arithmetic mean. In regular cases this approximation determines the asymptotic behavior. Bootstrap replicates are constructed by selecting blocks of length $l$ randomly with replacement among the blocks of observations. The procedures are illustrated by using the sunspot numbers and some simulated data.",
+ "abstract": "We extend the jackknife and the bootstrap method of estimating standard errors to the case where the observations form a general stationary sequence. We do not attempt a reduction to i.i.d. values. The jackknife calculates the sample variance of replicates of the statistic obtained by omitting each block of $l$ consecutive data once. In the case of the arithmetic mean this is shown to be equivalent to a weighted covariance estimate of the spectral density of the observations at zero. Under appropriate conditions consistency is obtained if $l = l(n) \\rightarrow \\infty$ and $l(n)/n \\rightarrow 0$. General statistics are approximated by an arithmetic mean. In regular cases this approximation determines the asymptotic behavior. Bootstrap replicates are constructed by selecting blocks of length $l$ randomly with replacement among the blocks of observations. The procedures are illustrated by using the sunspot numbers and some simulated data.",
+ "openalex_id": "https://openalex.org/W2047694274",
+ "cited_by_count": 3361,
+ "is_oa": true,
+ "oa_url": "https://projecteuclid.org/journals/annals-of-statistics/volume-17/issue-3/The-Jackknife-and-the-Bootstrap-for-General-Stationary-Observations/10.1214/aos/1176347265.pdf"
+}

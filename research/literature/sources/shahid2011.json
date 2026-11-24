@@ -1,0 +1,32 @@
+{
+ "key": "shahid2011",
+ "query": [
+  "doi",
+  "10.1007/s10584-010-9895-5"
+ ],
+ "retrieved_utc": "2026-11-24T06:53:47+00:00",
+ "status": "verified",
+ "doi": "10.1007/s10584-010-9895-5",
+ "title": "Impact of climate change on irrigation water demand of dry season Boro rice in northwest Bangladesh",
+ "authors": [
+  {
+   "family": "Shahid",
+   "given": "Shamsuddin"
+  }
+ ],
+ "year": 2010,
+ "container": "Climatic Change",
+ "volume": "105",
+ "issue": "3-4",
+ "pages": "433-453",
+ "type": "journal-article",
+ "publisher": "Springer Science and Business Media LLC",
+ "crossref_abstract": "",
+ "abstract": "",
+ "openalex_id": "https://openalex.org/W2016051381",
+ "cited_by_count": 356,
+ "is_oa": true,
+ "oa_url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1674435",
+ "s2_abstract": null,
+ "s2_status": 200
+}

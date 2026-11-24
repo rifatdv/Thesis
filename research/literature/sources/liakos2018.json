@@ -1,0 +1,46 @@
+{
+ "key": "liakos2018",
+ "query": [
+  "doi",
+  "10.3390/s18082674"
+ ],
+ "retrieved_utc": "2026-11-24T06:55:19+00:00",
+ "status": "verified",
+ "doi": "10.3390/s18082674",
+ "title": "Machine Learning in Agriculture: A Review",
+ "authors": [
+  {
+   "family": "Liakos",
+   "given": "Konstantinos"
+  },
+  {
+   "family": "Busato",
+   "given": "Patrizia"
+  },
+  {
+   "family": "Moshou",
+   "given": "Dimitrios"
+  },
+  {
+   "family": "Pearson",
+   "given": "Simon"
+  },
+  {
+   "family": "Bochtis",
+   "given": "Dionysis"
+  }
+ ],
+ "year": 2018,
+ "container": "Sensors",
+ "volume": "18",
+ "issue": "8",
+ "pages": "2674",
+ "type": "journal-article",
+ "publisher": "MDPI AG",
+ "crossref_abstract": "Machine learning has emerged with big data technologies and high-performance computing to create new opportunities for data intensive science in the multi-disciplinary agri-technologies domain. In this paper, we present a comprehensive review of research dedicated to applications of machine learning in agricultural production systems. The works analyzed were categorized in (a) crop management, including applications on yield prediction, disease detection, weed detection crop quality, and species recognition; (b) livestock management, including applications on animal welfare and livestock production; (c) water management; and (d) soil management. The filtering and classification of the presented articles demonstrate how agriculture will benefit from machine learning technologies. By applying machine learning to sensor data, farm management systems are evolving into real time artificial intelligence enabled programs that provide rich recommendations and insights for farmer decision support and action.",
+ "abstract": "Machine learning has emerged with big data technologies and high-performance computing to create new opportunities for data intensive science in the multi-disciplinary agri-technologies domain. In this paper, we present a comprehensive review of research dedicated to applications of machine learning in agricultural production systems. The works analyzed were categorized in (a) crop management, including applications on yield prediction, disease detection, weed detection crop quality, and species recognition; (b) livestock management, including applications on animal welfare and livestock production; (c) water management; and (d) soil management. The filtering and classification of the presented articles demonstrate how agriculture will benefit from machine learning technologies. By applying machine learning to sensor data, farm management systems are evolving into real time artificial intelligence enabled programs that provide rich recommendations and insights for farmer decision support and action.",
+ "openalex_id": "https://openalex.org/W2885770726",
+ "cited_by_count": 4978,
+ "is_oa": true,
+ "oa_url": "https://www.mdpi.com/1424-8220/18/8/2674/pdf?version=1534247979"
+}

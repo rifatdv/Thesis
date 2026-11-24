@@ -1,0 +1,30 @@
+{
+ "key": "faiman2008",
+ "query": [
+  "doi",
+  "10.1002/pip.813"
+ ],
+ "retrieved_utc": "2026-11-24T06:55:04+00:00",
+ "status": "verified",
+ "doi": "10.1002/pip.813",
+ "title": "Assessing the outdoor operating temperature of photovoltaic modules",
+ "authors": [
+  {
+   "family": "Faiman",
+   "given": "David"
+  }
+ ],
+ "year": 2008,
+ "container": "Progress in Photovoltaics: Research and Applications",
+ "volume": "16",
+ "issue": "4",
+ "pages": "307-315",
+ "type": "journal-article",
+ "publisher": "Wiley",
+ "crossref_abstract": "Abstract \n                   By a careful study of data collected from seven varieties of photovoltaic (PV) module it is demonstrated that a simple modified form of the Hottel–Whillier–Bliss (HWB) equation, familiar from the analysis of flat‐plate solar–thermal collectors, can be employed to predict module temperatures within an accuracy comparable to the cell‐to‐cell temperature differences typically encountered within a module. Furthermore, for modules within the range of construction parameters employed in this study, the actual values of the two modified HWB constants do not appear to depend upon module type. The implication of these results for the accuracy of outdoor module characterization is discussed. Copyright © 2008 John Wiley &amp; Sons, Ltd.",
+ "abstract": "By a careful study of data collected from seven varieties of photovoltaic (PV) module it is demonstrated that a simple modified form of the Hottel–Whillier–Bliss (HWB) equation, familiar from the analysis of flat‐plate solar–thermal collectors, can be employed to predict module temperatures within an accuracy comparable to the cell‐to‐cell temperature differences typically encountered within a module. Furthermore, for modules within the range of construction parameters employed in this study, the actual values of the two modified HWB constants do not appear to depend upon module type. The implication of these results for the accuracy of outdoor module characterization is discussed. Copyright © 2008 John Wiley & Sons, Ltd.",
+ "openalex_id": "https://openalex.org/W2155661311",
+ "cited_by_count": 739,
+ "is_oa": false,
+ "oa_url": null
+}

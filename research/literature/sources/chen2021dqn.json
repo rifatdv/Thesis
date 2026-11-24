@@ -1,0 +1,53 @@
+{
+ "status": "verified",
+ "doi": "10.1016/j.agwat.2021.106838",
+ "title": "A reinforcement learning approach to irrigation decision-making for rice using weather forecasts",
+ "authors": [
+  {
+   "family": "Chen",
+   "given": "Mengting"
+  },
+  {
+   "family": "Cui",
+   "given": "Yuanlai"
+  },
+  {
+   "family": "Wang",
+   "given": "Xiaonan"
+  },
+  {
+   "family": "Xie",
+   "given": "Hengwang"
+  },
+  {
+   "family": "Liu",
+   "given": "Fangping"
+  },
+  {
+   "family": "Luo",
+   "given": "Tongyuan"
+  },
+  {
+   "family": "Zheng",
+   "given": "Shizong"
+  },
+  {
+   "family": "Luo",
+   "given": "Yufeng"
+  }
+ ],
+ "year": 2021,
+ "container": "Agricultural Water Management",
+ "volume": "250",
+ "issue": null,
+ "pages": "106838",
+ "type": "journal-article",
+ "publisher": "Elsevier BV",
+ "crossref_abstract": "",
+ "abstract": "Improving efficiency with the use of rainfall is one of the effective ways to conserve water in agriculture. At present, weather forecasting can be used to potentially conserve irrigation water, but the risks of unnecessary irrigation and the yield loss due to the uncertainty of weather forecasts should be avoided. Thus, a deep Q-learning (DQN) irrigation decision-making strategy based on short-term weather forecasts was proposed to determine the optimal irrigation decision. The utility of the method is demonstrated for paddy rice grown in Nanchang, China. The short-term weather forecasts and observed meteorological data of the paddy rice growth period from 2012 to 2019 were collected from stations near Nanchang. Irrigation was decided for two irrigation decision-making strategies, namely, conventional irrigation (i.e., flooded irrigation commonly used by local farmers) and DQN irrigation, and their performance in water conservation was evaluated. The results showed that the daily rainfall forecasting performance was acceptable, with potential space for learning and exploitation. The DQN irrigation strategy had strong generalization ability after training and can be used to make irrigation decisions using weather forecasts. In our case, simulation results indicated that compared with conventional irrigation decisions, DQN irrigation took advantage of water conservation from unnecessary irrigation, resulting in irrigation water savings of 23 mm and reducing drainage by 21 mm and irrigation timing by 1.0 times on average, without significant yield reduction. The DQN irrigation strategy of learning from past irrigation experiences and the uncertainties in weather forecasts avoided the risks of imperfect weather forecasting.",
+ "openalex_id": "https://openalex.org/W3135473476",
+ "cited_by_count": 171,
+ "is_oa": true,
+ "oa_url": "https://www.sciencedirect.com/science/article/pii/S0378377421001037/pdf",
+ "key": "chen2021dqn"
+}

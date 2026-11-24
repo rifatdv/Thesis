@@ -1,0 +1,54 @@
+{
+ "key": "poggio2021",
+ "query": [
+  "doi",
+  "10.5194/soil-7-217-2021"
+ ],
+ "retrieved_utc": "2026-11-24T06:53:21+00:00",
+ "status": "verified",
+ "doi": "10.5194/soil-7-217-2021",
+ "title": "SoilGrids 2.0: producing soil information for the globe with quantified spatial uncertainty",
+ "authors": [
+  {
+   "family": "Poggio",
+   "given": "Laura"
+  },
+  {
+   "family": "de Sousa",
+   "given": "Luis M."
+  },
+  {
+   "family": "Batjes",
+   "given": "Niels H."
+  },
+  {
+   "family": "Heuvelink",
+   "given": "Gerard B. M."
+  },
+  {
+   "family": "Kempen",
+   "given": "Bas"
+  },
+  {
+   "family": "Ribeiro",
+   "given": "Eloi"
+  },
+  {
+   "family": "Rossiter",
+   "given": "David"
+  }
+ ],
+ "year": 2021,
+ "container": "SOIL",
+ "volume": "7",
+ "issue": "1",
+ "pages": "217-240",
+ "type": "journal-article",
+ "publisher": "Copernicus GmbH",
+ "crossref_abstract": "SoilGrids produces maps of soil properties for the entire globe at medium spatial resolution (250 m cell size) using state-of-the-art machine learning methods to generate the necessary models. It takes as inputs soil observations from about 240 000 locations worldwide and over 400 global environmental covariates describing vegetation, terrain morphology, climate, geology and hydrology. The aim of this work was the production of global maps of soil properties, with cross-validation, hyper-parameter selection and quantification of spatially explicit uncertainty, as implemented in the SoilGrids version 2.0 product incorporating state-of-the-art practices and adapting them for global digital soil mapping with legacy data. The paper presents the evaluation of the global predictions produced for soil organic carbon content, total nitrogen, coarse fragments, pH (water), cation exchange capacity, bulk density and texture fractions at six standard depths (up to 200 cm). The quantitative evaluation showed metrics in line with previous global, continental and large-region studies. The qualitative evaluation showed that coarse-scale patterns are well reproduced. The spatial uncertainty at global scale highlighted the need for more soil observations, especially in high-latitude regions.",
+ "abstract": "SoilGrids produces maps of soil properties for the entire globe at medium spatial resolution (250 m cell size) using state-of-the-art machine learning methods to generate the necessary models. It takes as inputs soil observations from about 240 000 locations worldwide and over 400 global environmental covariates describing vegetation, terrain morphology, climate, geology and hydrology. The aim of this work was the production of global maps of soil properties, with cross-validation, hyper-parameter selection and quantification of spatially explicit uncertainty, as implemented in the SoilGrids version 2.0 product incorporating state-of-the-art practices and adapting them for global digital soil mapping with legacy data. The paper presents the evaluation of the global predictions produced for soil organic carbon content, total nitrogen, coarse fragments, pH (water), cation exchange capacity, bulk density and texture fractions at six standard depths (up to 200 cm). The quantitative evaluation showed metrics in line with previous global, continental and large-region studies. The qualitative evaluation showed that coarse-scale patterns are well reproduced. The spatial uncertainty at global scale highlighted the need for more soil observations, especially in high-latitude regions.",
+ "openalex_id": "https://openalex.org/W3166420679",
+ "cited_by_count": 3025,
+ "is_oa": true,
+ "oa_url": "https://soil.copernicus.org/articles/7/217/2021/soil-7-217-2021.pdf"
+}

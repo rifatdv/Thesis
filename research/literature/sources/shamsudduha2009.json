@@ -1,0 +1,42 @@
+{
+ "key": "shamsudduha2009",
+ "query": [
+  "doi",
+  "10.5194/hess-13-2373-2009"
+ ],
+ "retrieved_utc": "2026-11-24T06:54:25+00:00",
+ "status": "verified",
+ "doi": "10.5194/hess-13-2373-2009",
+ "title": "Recent trends in groundwater levels in a highly seasonal hydrological system: the Ganges-Brahmaputra-Meghna Delta",
+ "authors": [
+  {
+   "family": "Shamsudduha",
+   "given": "M."
+  },
+  {
+   "family": "Chandler",
+   "given": "R. E."
+  },
+  {
+   "family": "Taylor",
+   "given": "R. G."
+  },
+  {
+   "family": "Ahmed",
+   "given": "K. M."
+  }
+ ],
+ "year": 2009,
+ "container": "Hydrology and Earth System Sciences",
+ "volume": "13",
+ "issue": "12",
+ "pages": "2373-2385",
+ "type": "journal-article",
+ "publisher": "Copernicus GmbH",
+ "crossref_abstract": "Abstract. Groundwater levels in shallow aquifers underlying Asian mega-deltas are characterized by strong seasonal variations associated with monsoon rainfall. To resolve trend and seasonal components in weekly groundwater levels in the Ganges-Brahmaputra-Meghna (GBM) Delta, we apply a nonparametric seasonal-trend decomposition procedure (STL) to observations compiled from 1985–2005 in Bangladesh. Seasonality dominates observed variance in groundwater levels but declining groundwater levels (&gt;1 m/yr) are detected in urban and peri-urban areas around Dhaka as well as in north-central, northwestern, and southwestern parts of the country (0.1–0.5 m/yr) where intensive abstraction of groundwater is conducted for dry-season rice cultivation. Rising groundwater levels (0.5–2.5 cm/yr) are observed in the estuarine and southern coastal regions. This novel application of the STL procedure reveals, for the first time, the unsustainability of irrigation supplied by shallow aquifers in some areas (e.g., High Barind Tract) of the GBM Delta and the hydrological impact of potential seawater intrusion of coastal aquifers associated with sea-level rise. Our findings provide important insight into the hydrological impacts of groundwater-fed irrigation and sea-level rise in other Asian mega-deltas where monitoring data are limited.",
+ "abstract": "Groundwater levels in shallow aquifers underlying Asian mega-deltas are characterized by strong seasonal variations associated with monsoon rainfall. To resolve trend and seasonal components in weekly groundwater levels in the Ganges-Brahmaputra-Meghna (GBM) Delta, we apply a nonparametric seasonal-trend decomposition procedure (STL) to observations compiled from 1985–2005 in Bangladesh. Seasonality dominates observed variance in groundwater levels but declining groundwater levels (>1 m/yr) are detected in urban and peri-urban areas around Dhaka as well as in north-central, northwestern, and southwestern parts of the country (0.1–0.5 m/yr) where intensive abstraction of groundwater is conducted for dry-season rice cultivation. Rising groundwater levels (0.5–2.5 cm/yr) are observed in the estuarine and southern coastal regions. This novel application of the STL procedure reveals, for the first time, the unsustainability of irrigation supplied by shallow aquifers in some areas (e.g., High Barind Tract) of the GBM Delta and the hydrological impact of potential seawater intrusion of coastal aquifers associated with sea-level rise. Our findings provide important insight into the hydrological impacts of groundwater-fed irrigation and sea-level rise in other Asian mega-deltas where monitoring data are limited.",
+ "openalex_id": "https://openalex.org/W2100507391",
+ "cited_by_count": 340,
+ "is_oa": true,
+ "oa_url": "https://hess.copernicus.org/articles/13/2373/2009/hess-13-2373-2009.pdf"
+}

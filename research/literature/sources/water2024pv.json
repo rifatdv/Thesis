@@ -1,0 +1,34 @@
+{
+ "key": "water2024pv",
+ "query": [
+  "doi",
+  "10.3390/w16111493"
+ ],
+ "retrieved_utc": "2026-11-24T06:54:51+00:00",
+ "status": "verified",
+ "doi": "10.3390/w16111493",
+ "title": "Optimization of the Coupling between Water and Energy Consumption in a Smart Integrated Photovoltaic Pumping Station System",
+ "authors": [
+  {
+   "family": "Xu",
+   "given": "Zuping"
+  },
+  {
+   "family": "Chen",
+   "given": "Xing"
+  }
+ ],
+ "year": 2024,
+ "container": "Water",
+ "volume": "16",
+ "issue": "11",
+ "pages": "1493",
+ "type": "journal-article",
+ "publisher": "MDPI AG",
+ "crossref_abstract": "Agricultural irrigation requires significant consumption of freshwater resources and energy. The integration of photovoltaic power generation into irrigation systems has been extensively investigated in order to save the cost of energy. However, current research often neglects the coupling relationship between photovoltaic power generation and irrigation schemes. This study presented a novel smart integrated photovoltaic pump station system to effectively address the issue associated with water and energy consumption in irrigation. An optimization model was proposed to synchronize the energy consumption of irrigation pump stations with photovoltaic power generation, accurately meeting the irrigation water demand while maximizing solar energy utilization. The optimization model incorporates power balance, grid-connected power, and total water demand as constraints while considering pump speed as the decision variable and aiming to minimize daily operational costs. Finally, a high-standard farmland was used as a case study to validate the efficacy of the optimization strategy through two photovoltaic grid-connected policies—one allowing for the sale of surplus power and the other prohibiting it. An improved dynamic programming method was employed to solve for optimal energy consumption schemes under different water demand conditions; the results were compared against traditional methods, revealing potential cost savings ranging from 6.2% to 30.5%. The optimization model and method propose a new operational concept for the irrigation system with photovoltaic generation, effectively utilizing the distinctive features of both irrigation and photovoltaics to optimize water and energy resources.",
+ "abstract": "Agricultural irrigation requires significant consumption of freshwater resources and energy. The integration of photovoltaic power generation into irrigation systems has been extensively investigated in order to save the cost of energy. However, current research often neglects the coupling relationship between photovoltaic power generation and irrigation schemes. This study presented a novel smart integrated photovoltaic pump station system to effectively address the issue associated with water and energy consumption in irrigation. An optimization model was proposed to synchronize the energy consumption of irrigation pump stations with photovoltaic power generation, accurately meeting the irrigation water demand while maximizing solar energy utilization. The optimization model incorporates power balance, grid-connected power, and total water demand as constraints while considering pump speed as the decision variable and aiming to minimize daily operational costs. Finally, a high-standard farmland was used as a case study to validate the efficacy of the optimization strategy through two photovoltaic grid-connected policies—one allowing for the sale of surplus power and the other prohibiting it. An improved dynamic programming method was employed to solve for optimal energy consumption schemes under different water demand conditions; the results were compared against traditional methods, revealing potential cost savings ranging from 6.2% to 30.5%. The optimization model and method propose a new operational concept for the irrigation system with photovoltaic generation, effectively utilizing the distinctive features of both irrigation and photovoltaics to optimize water and energy resources.",
+ "openalex_id": "https://openalex.org/W4398782674",
+ "cited_by_count": 11,
+ "is_oa": true,
+ "oa_url": "https://www.mdpi.com/2073-4441/16/11/1493/pdf?version=1716478624"
+}

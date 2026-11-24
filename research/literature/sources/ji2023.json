@@ -1,0 +1,66 @@
+{
+ "key": "ji2023",
+ "query": [
+  "doi",
+  "10.1145/3571730"
+ ],
+ "retrieved_utc": "2026-11-24T06:55:34+00:00",
+ "status": "verified",
+ "doi": "10.1145/3571730",
+ "title": "Survey of Hallucination in Natural Language Generation",
+ "authors": [
+  {
+   "family": "Ji",
+   "given": "Ziwei"
+  },
+  {
+   "family": "Lee",
+   "given": "Nayeon"
+  },
+  {
+   "family": "Frieske",
+   "given": "Rita"
+  },
+  {
+   "family": "Yu",
+   "given": "Tiezheng"
+  },
+  {
+   "family": "Su",
+   "given": "Dan"
+  },
+  {
+   "family": "Xu",
+   "given": "Yan"
+  },
+  {
+   "family": "Ishii",
+   "given": "Etsuko"
+  },
+  {
+   "family": "Bang",
+   "given": "Ye Jin"
+  },
+  {
+   "family": "Madotto",
+   "given": "Andrea"
+  },
+  {
+   "family": "Fung",
+   "given": "Pascale"
+  }
+ ],
+ "year": 2023,
+ "container": "ACM Computing Surveys",
+ "volume": "55",
+ "issue": "12",
+ "pages": "1-38",
+ "type": "journal-article",
+ "publisher": "Association for Computing Machinery (ACM)",
+ "crossref_abstract": "Natural Language Generation (NLG) has improved exponentially in recent years thanks to the development of sequence-to-sequence deep learning technologies such as Transformer-based language models. This advancement has led to more fluent and coherent NLG, leading to improved development in downstream tasks such as abstractive summarization, dialogue generation, and data-to-text generation. However, it is also apparent that deep learning based generation is prone to hallucinate unintended text, which degrades the system performance and fails to meet user expectations in many real-world scenarios. To address this issue, many studies have been presented in measuring and mitigating hallucinated texts, but these have never been reviewed in a comprehensive manner before.  In this survey, we thus provide a broad overview of the research progress and challenges in the hallucination problem in NLG. The survey is organized into two parts: (1) a general overview of metrics, mitigation methods, and future directions, and (2) an overview of task-specific research progress on hallucinations in the following downstream tasks, namely abstractive summarization, dialogue generation, generative question answering, data-to-text generation, and machine translation. This survey serves to facilitate collaborative efforts among researchers in tackling the challenge of hallucinated texts in NLG.",
+ "abstract": "Natural Language Generation (NLG) has improved exponentially in recent years thanks to the development of sequence-to-sequence deep learning technologies such as Transformer-based language models. This advancement has led to more fluent and coherent NLG, leading to improved development in downstream tasks such as abstractive summarization, dialogue generation, and data-to-text generation. However, it is also apparent that deep learning based generation is prone to hallucinate unintended text, which degrades the system performance and fails to meet user expectations in many real-world scenarios. To address this issue, many studies have been presented in measuring and mitigating hallucinated texts, but these have never been reviewed in a comprehensive manner before. In this survey, we thus provide a broad overview of the research progress and challenges in the hallucination problem in NLG. The survey is organized into two parts: (1) a general overview of metrics, mitigation methods, and future directions, and (2) an overview of task-specific research progress on hallucinations in the following downstream tasks, namely abstractive summarization, dialogue generation, generative question answering, data-to-text generation, and machine translation. This survey serves to facilitate collaborative efforts among researchers in tackling the challenge of hallucinated texts in NLG.",
+ "openalex_id": "https://openalex.org/W4309674289",
+ "cited_by_count": 11485,
+ "is_oa": true,
+ "oa_url": "https://arxiv.org/pdf/2202.03629"
+}

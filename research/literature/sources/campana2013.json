@@ -1,0 +1,40 @@
+{
+ "key": "campana2013",
+ "query": [
+  "doi",
+  "10.1016/j.apenergy.2012.12.073"
+ ],
+ "retrieved_utc": "2026-11-24T06:54:45+00:00",
+ "status": "verified",
+ "doi": "10.1016/j.apenergy.2012.12.073",
+ "title": "Dynamic modelling of a PV pumping system with special consideration on water demand",
+ "authors": [
+  {
+   "family": "Campana",
+   "given": "Pietro Elia"
+  },
+  {
+   "family": "Li",
+   "given": "Hailong"
+  },
+  {
+   "family": "Yan",
+   "given": "Jinyue"
+  }
+ ],
+ "year": 2013,
+ "container": "Applied Energy",
+ "volume": "112",
+ "issue": null,
+ "pages": "635-645",
+ "type": "journal-article",
+ "publisher": "Elsevier BV",
+ "crossref_abstract": "",
+ "abstract": "",
+ "openalex_id": "https://openalex.org/W1583549137",
+ "cited_by_count": 210,
+ "is_oa": true,
+ "oa_url": "http://urn.kb.se/resolve?urn=urn:nbn:se:mdh:diva-16516",
+ "s2_abstract": null,
+ "s2_status": 200
+}

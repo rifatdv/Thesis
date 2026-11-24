@@ -1,0 +1,42 @@
+{
+ "key": "navarro2023",
+ "query": [
+  "doi",
+  "10.1007/s10098-023-02486-3"
+ ],
+ "retrieved_utc": "2026-11-24T06:54:47+00:00",
+ "status": "verified",
+ "doi": "10.1007/s10098-023-02486-3",
+ "title": "An irrigation scheduling algorithm for sustainable energy consumption in pressurised irrigation networks supplied by photovoltaic modules",
+ "authors": [
+  {
+   "family": "Navarro-González",
+   "given": "F. J."
+  },
+  {
+   "family": "Pardo",
+   "given": "M. Á."
+  },
+  {
+   "family": "Chabour",
+   "given": "H. E."
+  },
+  {
+   "family": "Alskaif",
+   "given": "T."
+  }
+ ],
+ "year": 2023,
+ "container": "Clean Technologies and Environmental Policy",
+ "volume": "25",
+ "issue": "6",
+ "pages": "2009-2024",
+ "type": "journal-article",
+ "publisher": "Springer Science and Business Media LLC",
+ "crossref_abstract": "Abstract  To meet water demands, pressurised irrigation networks often need pumping devices, whose power demand varies with the pump head, the flow rate delivered and the pump efficiency. To satisfy the energy demand of pumps, solar photovoltaic panels can be used as a renewable energy source. Since the electricity supply of a solar photovoltaics plant depends on irradiance, the energy that powers the pump varies with the time of the day. This study presents a strategy for scheduling water delivery by irrigation pumps, synchronising energy production in solar photovoltaic modules and minimising the installation size. An optimisation algorithm is proposed, which changes the energy required by pumping devices and adjusts them to the available solar energy supply, minimising the number of panels required. This problem applies to a pressurised irrigation network, where the utility manager may irrigate crops at all hours of the day. By adopting the proposed algorithm, irrigation will follow a rigid rotation schedule to follow the new irrigation plan. This approach improves earlier studies by employing a least-square scheduling algorithm with little computing time. This results in a tool for managers and decision-makers when evaluating the possibility of converting their irrigation network into a stand-alone system supplied by photovoltaic panels. A case study handling this issue in the University of Alicante’s pressurised irrigation network in Spain is proposed to find potential energy savings by connecting the recommended scheduling irrigating plan to the present operation. \n                  Graphical abstract",
+ "abstract": "To meet water demands, pressurised irrigation networks often need pumping devices, whose power demand varies with the pump head, the flow rate delivered and the pump efficiency. To satisfy the energy demand of pumps, solar photovoltaic panels can be used as a renewable energy source. Since the electricity supply of a solar photovoltaics plant depends on irradiance, the energy that powers the pump varies with the time of the day. This study presents a strategy for scheduling water delivery by irrigation pumps, synchronising energy production in solar photovoltaic modules and minimising the installation size. An optimisation algorithm is proposed, which changes the energy required by pumping devices and adjusts them to the available solar energy supply, minimising the number of panels required. This problem applies to a pressurised irrigation network, where the utility manager may irrigate crops at all hours of the day. By adopting the proposed algorithm, irrigation will follow a rigid rotation schedule to follow the new irrigation plan. This approach improves earlier studies by employing a least-square scheduling algorithm with little computing time. This results in a tool for managers and decision-makers when evaluating the possibility of converting their irrigation network into a stand-alone system supplied by photovoltaic panels. A case study handling this issue in the University of Alicante’s pressurised irrigation network in Spain is proposed to find potential energy savings by connecting the recommended scheduling irrigating plan to the present operation. Graphical abstract",
+ "openalex_id": "https://openalex.org/W4360978768",
+ "cited_by_count": 18,
+ "is_oa": true,
+ "oa_url": "https://link.springer.com/content/pdf/10.1007/s10098-023-02486-3.pdf"
+}

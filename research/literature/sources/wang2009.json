@@ -1,0 +1,34 @@
+{
+ "key": "wang2009",
+ "query": [
+  "doi",
+  "10.1061/(ASCE)0733-9496(2009)135:5(364)"
+ ],
+ "retrieved_utc": "2026-11-24T06:55:25+00:00",
+ "status": "verified",
+ "doi": "10.1061/(asce)0733-9496(2009)135:5(364)",
+ "title": "Irrigation Scheduling—Role of Weather Forecasting and Farmers’ Behavior",
+ "authors": [
+  {
+   "family": "Wang",
+   "given": "Dingbao"
+  },
+  {
+   "family": "Cai",
+   "given": "Ximing"
+  }
+ ],
+ "year": 2009,
+ "container": "Journal of Water Resources Planning and Management",
+ "volume": "135",
+ "issue": "5",
+ "pages": "364-372",
+ "type": "journal-article",
+ "publisher": "American Society of Civil Engineers (ASCE)",
+ "crossref_abstract": "",
+ "abstract": "The purpose of irrigation scheduling is to coordinate the timing and amount of water used to irrigate crops in a way that maximizes profits. Using a case study on corn production in the Havana Lowlands region, Illinois, this paper examines the extent to which the incorporation of different types of weather forecasts into irrigation scheduling can increase the profitability of irrigated agriculture. A soil water atmosphere plant (SWAP) model is employed to simulate crop yields using weather forecasts from the growing seasons during a period running from 2002 to 2006. The net profits from the modeling analysis based on the modeled soil moisture and weather forecasts are compared to that from an irrigation schedule that the farmers roughly followed in 2002. The results show that if farmers just use the real-time soil moisture information and the empirical rules set with the SWAP model, crop profits may increase by 16%; the inclusion of 7-day forecasts in a rule-based simulation model boosts the net profit by 21%. Over the 5 testing years, it is found that the proper use of the 7-day forecast can save irrigation water and increase crop yield in dry years. Next, these results are also compared to ones derived using deterministic optimization techniques that assume perfect 2-week and seasonal forecasts to assess the extent to which net profits could increase with further weather forecasting improvements. On average over the 5 testing years, the perfect 2-week and seasonal forecasts yield profits of 42% and 48%, respectively, greater than the scenario based on the 7-day weather forecasts. Furthermore we conduct a stochastic optimization analysis using the monthly probabilistic climate prediction provided by the Climate Prediction Center of the National Oceanic and Atmospheric Administration. A review of the retrieved irrigation schedule shows that the farmers at the study site sometimes applied more water than necessary and, at other times, less than the model based on a 7-day weather forecast and soil moisture simulation suggested.",
+ "openalex_id": "https://openalex.org/W2017180248",
+ "cited_by_count": 109,
+ "is_oa": false,
+ "oa_url": null
+}

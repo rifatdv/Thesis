@@ -1,0 +1,44 @@
+{
+ "key": "rana2021",
+ "query": [
+  "doi",
+  "10.1016/j.renene.2020.11.100"
+ ],
+ "retrieved_utc": "2026-11-24T06:54:38+00:00",
+ "status": "verified",
+ "doi": "10.1016/j.renene.2020.11.100",
+ "title": "Financial and factors demand analysis of solar powered irrigation system in Boro rice production: A case study in Meherpur district of Bangladesh",
+ "authors": [
+  {
+   "family": "Rana",
+   "given": "Jaber"
+  },
+  {
+   "family": "Kamruzzaman",
+   "given": "M."
+  },
+  {
+   "family": "Hosain Oliver",
+   "given": "Moinul"
+  },
+  {
+   "family": "Akhi",
+   "given": "Kaynath"
+  }
+ ],
+ "year": 2021,
+ "container": "Renewable Energy",
+ "volume": "167",
+ "issue": null,
+ "pages": "433-439",
+ "type": "journal-article",
+ "publisher": "Elsevier BV",
+ "crossref_abstract": "",
+ "abstract": "",
+ "openalex_id": "https://openalex.org/W3102420265",
+ "cited_by_count": 63,
+ "is_oa": false,
+ "oa_url": null,
+ "s2_abstract": "Abstract Solar powered irrigation system (SPIS) irrigation has emerged as a promising technology in Bangladesh. The aim of this study to find the financial and environment importance of SPIS. This study also analyzes the factor demand and elasticity of substitute for SPIS irrigation in Boro rice production. The financial analysis indicate that SPIS user had significantly higher gross return, net return and benefit cost ratio (BCR) than diesel powered irrigation system (DPIS) user. The value of BCR for SPIS user was found 1.313 and 1.029 for DPIS user. Replacing half of diesel powered irrigation system can reduce more than one million carbon emission in environment from agricultural source. The result also revealed that irrigation system is highly inelastic and the result showed that an increase and decrease in price of irrigation wouldn’t have significant impact on demand of irrigation. The result indicates that for Boro rice production farmer had to use required amount of irrigation in field. Complementary relationship was found between seed and human labour, irrigation and human labour. Substitute relationship was found between machinery and seed, machinery and irrigation, machinery and human labour, machinery and fertilizer, seed and irrigation, seed and fertilizer, irrigation and fertilizer, human labour and fertilizer.",
+ "s2_status": 200
+}

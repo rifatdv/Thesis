@@ -1,0 +1,36 @@
+{
+ "key": "bouman2001",
+ "query": [
+  "doi",
+  "10.1016/S0378-3774(00)00128-1"
+ ],
+ "retrieved_utc": "2026-11-24T06:53:36+00:00",
+ "status": "verified",
+ "doi": "10.1016/s0378-3774(00)00128-1",
+ "title": "Field water management to save water and increase its productivity in irrigated lowland rice",
+ "authors": [
+  {
+   "family": "Bouman",
+   "given": "B.A.M"
+  },
+  {
+   "family": "Tuong",
+   "given": "T.P"
+  }
+ ],
+ "year": 2001,
+ "container": "Agricultural Water Management",
+ "volume": "49",
+ "issue": "1",
+ "pages": "11-30",
+ "type": "journal-article",
+ "publisher": "Elsevier BV",
+ "crossref_abstract": "",
+ "abstract": "",
+ "openalex_id": "https://openalex.org/W1969587920",
+ "cited_by_count": 1544,
+ "is_oa": false,
+ "oa_url": null,
+ "s2_abstract": null,
+ "s2_status": 200
+}

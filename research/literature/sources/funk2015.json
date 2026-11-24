@@ -1,0 +1,70 @@
+{
+ "key": "funk2015",
+ "query": [
+  "doi",
+  "10.1038/sdata.2015.66"
+ ],
+ "retrieved_utc": "2026-11-24T06:53:12+00:00",
+ "status": "verified",
+ "doi": "10.1038/sdata.2015.66",
+ "title": "The climate hazards infrared precipitation with stations—a new environmental record for monitoring extremes",
+ "authors": [
+  {
+   "family": "Funk",
+   "given": "Chris"
+  },
+  {
+   "family": "Peterson",
+   "given": "Pete"
+  },
+  {
+   "family": "Landsfeld",
+   "given": "Martin"
+  },
+  {
+   "family": "Pedreros",
+   "given": "Diego"
+  },
+  {
+   "family": "Verdin",
+   "given": "James"
+  },
+  {
+   "family": "Shukla",
+   "given": "Shraddhanand"
+  },
+  {
+   "family": "Husak",
+   "given": "Gregory"
+  },
+  {
+   "family": "Rowland",
+   "given": "James"
+  },
+  {
+   "family": "Harrison",
+   "given": "Laura"
+  },
+  {
+   "family": "Hoell",
+   "given": "Andrew"
+  },
+  {
+   "family": "Michaelsen",
+   "given": "Joel"
+  }
+ ],
+ "year": 2015,
+ "container": "Scientific Data",
+ "volume": "2",
+ "issue": "1",
+ "pages": "150066",
+ "type": "journal-article",
+ "publisher": "Springer Science and Business Media LLC",
+ "crossref_abstract": "Abstract \n                   The Climate Hazards group Infrared Precipitation with Stations (CHIRPS) dataset builds on previous approaches to ‘smart’ interpolation techniques and high resolution, long period of record precipitation estimates based on infrared Cold Cloud Duration (CCD) observations. The algorithm i) is built around a 0.05° climatology that incorporates satellite information to represent sparsely gauged locations, ii) incorporates daily, pentadal, and monthly 1981-present 0.05° CCD-based precipitation estimates, iii) blends station data to produce a preliminary information product with a latency of about 2 days and a final product with an average latency of about 3 weeks, and iv) uses a novel blending procedure incorporating the spatial correlation structure of CCD-estimates to assign interpolation weights. We present the CHIRPS algorithm, global and regional validation results, and show how CHIRPS can be used to quantify the hydrologic impacts of decreasing precipitation and rising air temperatures in the Greater Horn of Africa. Using the Variable Infiltration Capacity model, we show that CHIRPS can support effective hydrologic forecasts and trend analyses in southeastern Ethiopia.",
+ "abstract": "The Climate Hazards group Infrared Precipitation with Stations (CHIRPS) dataset builds on previous approaches to 'smart' interpolation techniques and high resolution, long period of record precipitation estimates based on infrared Cold Cloud Duration (CCD) observations. The algorithm i) is built around a 0.05° climatology that incorporates satellite information to represent sparsely gauged locations, ii) incorporates daily, pentadal, and monthly 1981-present 0.05° CCD-based precipitation estimates, iii) blends station data to produce a preliminary information product with a latency of about 2 days and a final product with an average latency of about 3 weeks, and iv) uses a novel blending procedure incorporating the spatial correlation structure of CCD-estimates to assign interpolation weights. We present the CHIRPS algorithm, global and regional validation results, and show how CHIRPS can be used to quantify the hydrologic impacts of decreasing precipitation and rising air temperatures in the Greater Horn of Africa. Using the Variable Infiltration Capacity model, we show that CHIRPS can support effective hydrologic forecasts and trend analyses in southeastern Ethiopia.",
+ "openalex_id": "https://openalex.org/W2261645655",
+ "cited_by_count": 7456,
+ "is_oa": true,
+ "oa_url": "https://www.nature.com/articles/sdata201566.pdf"
+}

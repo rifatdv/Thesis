@@ -1,0 +1,32 @@
+{
+ "key": "mayne2014",
+ "query": [
+  "doi",
+  "10.1016/j.automatica.2014.10.128"
+ ],
+ "retrieved_utc": "2026-11-24T06:55:32+00:00",
+ "status": "verified",
+ "doi": "10.1016/j.automatica.2014.10.128",
+ "title": "Model predictive control: Recent developments and future promise",
+ "authors": [
+  {
+   "family": "Mayne",
+   "given": "David Q."
+  }
+ ],
+ "year": 2014,
+ "container": "Automatica",
+ "volume": "50",
+ "issue": "12",
+ "pages": "2967-2986",
+ "type": "journal-article",
+ "publisher": "Elsevier BV",
+ "crossref_abstract": "",
+ "abstract": "",
+ "openalex_id": "https://openalex.org/W4211147054",
+ "cited_by_count": 2361,
+ "is_oa": false,
+ "oa_url": null,
+ "s2_abstract": "This paper recalls a few past achievements in Model Predictive Control, gives an overview of some current developments and suggests a few avenues for future research.",
+ "s2_status": 200
+}

@@ -1,0 +1,40 @@
+{
+ "key": "mccarthy2013",
+ "query": [
+  "doi",
+  "10.1007/s00271-011-0313-1"
+ ],
+ "retrieved_utc": "2026-11-24T06:55:27+00:00",
+ "status": "verified",
+ "doi": "10.1007/s00271-011-0313-1",
+ "title": "Advanced process control of irrigation: the current state and an analysis to aid future development",
+ "authors": [
+  {
+   "family": "McCarthy",
+   "given": "Alison C."
+  },
+  {
+   "family": "Hancock",
+   "given": "Nigel H."
+  },
+  {
+   "family": "Raine",
+   "given": "Steven R."
+  }
+ ],
+ "year": 2011,
+ "container": "Irrigation Science",
+ "volume": "31",
+ "issue": "3",
+ "pages": "183-192",
+ "type": "journal-article",
+ "publisher": "Springer Science and Business Media LLC",
+ "crossref_abstract": "",
+ "abstract": "",
+ "openalex_id": "https://openalex.org/W2090503001",
+ "cited_by_count": 64,
+ "is_oa": false,
+ "oa_url": null,
+ "s2_abstract": null,
+ "s2_status": 200
+}

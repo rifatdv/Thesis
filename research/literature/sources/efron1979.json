@@ -1,0 +1,30 @@
+{
+ "key": "efron1979",
+ "query": [
+  "doi",
+  "10.1214/aos/1176344552"
+ ],
+ "retrieved_utc": "2026-11-24T06:55:21+00:00",
+ "status": "verified",
+ "doi": "10.1214/aos/1176344552",
+ "title": "Bootstrap Methods: Another Look at the Jackknife",
+ "authors": [
+  {
+   "family": "Efron",
+   "given": "B."
+  }
+ ],
+ "year": 1979,
+ "container": "The Annals of Statistics",
+ "volume": "7",
+ "issue": "1",
+ "pages": "1-26",
+ "type": "journal-article",
+ "publisher": "Institute of Mathematical Statistics",
+ "crossref_abstract": "We discuss the following problem: given a random sample $\\mathbf{X} = (X_1, X_2, \\cdots, X_n)$ from an unknown probability distribution $F$, estimate the sampling distribution of some prespecified random variable $R(\\mathbf{X}, F)$, on the basis of the observed data $\\mathbf{x}$. (Standard jackknife theory gives an approximate mean and variance in the case $R(\\mathbf{X}, F) = \\theta(\\hat{F}) - \\theta(F), \\theta$ some parameter of interest.) A general method, called the \"bootstrap,\" is introduced, and shown to work satisfactorily on a variety of estimation problems. The jackknife is shown to be a linear approximation method for the bootstrap. The exposition proceeds by a series of examples: variance of the sample median, error rates in a linear discriminant analysis, ratio estimation, estimating regression parameters, etc.",
+ "abstract": "We discuss the following problem: given a random sample $\\mathbf{X} = (X_1, X_2, \\cdots, X_n)$ from an unknown probability distribution $F$, estimate the sampling distribution of some prespecified random variable $R(\\mathbf{X}, F)$, on the basis of the observed data $\\mathbf{x}$. (Standard jackknife theory gives an approximate mean and variance in the case $R(\\mathbf{X}, F) = \\theta(\\hat{F}) - \\theta(F), \\theta$ some parameter of interest.) A general method, called the \"bootstrap,\" is introduced, and shown to work satisfactorily on a variety of estimation problems. The jackknife is shown to be a linear approximation method for the bootstrap. The exposition proceeds by a series of examples: variance of the sample median, error rates in a linear discriminant analysis, ratio estimation, estimating regression parameters, etc.",
+ "openalex_id": "https://openalex.org/W2117897510",
+ "cited_by_count": 22250,
+ "is_oa": true,
+ "oa_url": "https://projecteuclid.org/journals/annals-of-statistics/volume-7/issue-1/Bootstrap-Methods-Another-Look-at-the-Jackknife/10.1214/aos/1176344552.pdf"
+}

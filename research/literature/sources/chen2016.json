@@ -1,0 +1,34 @@
+{
+ "key": "chen2016",
+ "query": [
+  "doi",
+  "10.1145/2939672.2939785"
+ ],
+ "retrieved_utc": "2026-11-24T06:55:10+00:00",
+ "status": "verified",
+ "doi": "10.1145/2939672.2939785",
+ "title": "XGBoost",
+ "authors": [
+  {
+   "family": "Chen",
+   "given": "Tianqi"
+  },
+  {
+   "family": "Guestrin",
+   "given": "Carlos"
+  }
+ ],
+ "year": 2016,
+ "container": "Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+ "volume": null,
+ "issue": null,
+ "pages": "785-794",
+ "type": "proceedings-article",
+ "publisher": "ACM",
+ "crossref_abstract": "",
+ "abstract": "Tree boosting is a highly effective and widely used machine learning method. In this paper, we describe a scalable end-to-end tree boosting system called XGBoost, which is used widely by data scientists to achieve state-of-the-art results on many machine learning challenges. We propose a novel sparsity-aware algorithm for sparse data and weighted quantile sketch for approximate tree learning. More importantly, we provide insights on cache access patterns, data compression and sharding to build a scalable tree boosting system. By combining these insights, XGBoost scales beyond billions of examples using far fewer resources than existing systems.",
+ "openalex_id": "https://openalex.org/W2295598076",
+ "cited_by_count": 78290,
+ "is_oa": true,
+ "oa_url": "http://dl.acm.org/ft_gateway.cfm?id=2939785&type=pdf"
+}

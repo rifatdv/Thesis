@@ -1,0 +1,48 @@
+{
+ "key": "yang2018",
+ "query": [
+  "doi",
+  "10.1016/j.solener.2017.11.023"
+ ],
+ "retrieved_utc": "2026-11-24T06:55:06+00:00",
+ "status": "verified",
+ "doi": "10.1016/j.solener.2017.11.023",
+ "title": "History and trends in solar irradiance and PV power forecasting: A preliminary assessment and review using text mining",
+ "authors": [
+  {
+   "family": "Yang",
+   "given": "Dazhi"
+  },
+  {
+   "family": "Kleissl",
+   "given": "Jan"
+  },
+  {
+   "family": "Gueymard",
+   "given": "Christian A."
+  },
+  {
+   "family": "Pedro",
+   "given": "Hugo T.C."
+  },
+  {
+   "family": "Coimbra",
+   "given": "Carlos F.M."
+  }
+ ],
+ "year": 2018,
+ "container": "Solar Energy",
+ "volume": "168",
+ "issue": null,
+ "pages": "60-101",
+ "type": "journal-article",
+ "publisher": "Elsevier BV",
+ "crossref_abstract": "",
+ "abstract": "",
+ "openalex_id": "https://openalex.org/W2792921542",
+ "cited_by_count": 638,
+ "is_oa": false,
+ "oa_url": null,
+ "s2_abstract": "Abstract Text mining is an emerging topic that advances the review of academic literature. This paper presents a preliminary study on how to review solar irradiance and photovoltaic (PV) power forecasting (both topics combined as “solar forecasting” for short) using text mining, which serves as the first part of a forthcoming series of text mining applications in solar forecasting. This study contains three main contributions: (1) establishing the technological infrastructure (authors, journals & conferences, publications, and organizations) of solar forecasting via the top 1000 papers returned by a Google Scholar search; (2) consolidating the frequently-used abbreviations in solar forecasting by mining the full texts of 249 ScienceDirect publications; and (3) identifying key innovations in recent advances in solar forecasting (e.g., shadow camera, forecast reconciliation). As most of the steps involved in the above analysis are automated via an application programming interface, the presented method can be transferred to other solar engineering topics, or any other scientific domain, by means of changing the search word. The authors acknowledge that text mining, at its present stage, serves as a complement to, but not a replacement of, conventional review papers.",
+ "s2_status": 200
+}

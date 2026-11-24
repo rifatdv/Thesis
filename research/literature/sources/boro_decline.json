@@ -1,0 +1,44 @@
+{
+ "key": "boro_decline",
+ "query": [
+  "search",
+  "Declining trends of water requirements of dry season Boro rice in the north-west Bangladesh"
+ ],
+ "retrieved_utc": "2026-11-24T06:53:49+00:00",
+ "status": "verified",
+ "doi": "10.1016/j.agwat.2016.11.014",
+ "title": "Declining trends of water requirements of dry season Boro rice in the north-west Bangladesh",
+ "authors": [
+  {
+   "family": "Acharjee",
+   "given": "Tapos Kumar"
+  },
+  {
+   "family": "Halsema",
+   "given": "Gerardo van"
+  },
+  {
+   "family": "Ludwig",
+   "given": "Fulco"
+  },
+  {
+   "family": "Hellegers",
+   "given": "Petra"
+  }
+ ],
+ "year": 2017,
+ "container": "Agricultural Water Management",
+ "volume": "180",
+ "issue": null,
+ "pages": "148-159",
+ "type": "journal-article",
+ "publisher": "Elsevier BV",
+ "crossref_abstract": "",
+ "abstract": "",
+ "openalex_id": "https://openalex.org/W2557120767",
+ "cited_by_count": 65,
+ "is_oa": false,
+ "oa_url": null,
+ "s2_abstract": null,
+ "s2_status": 200
+}

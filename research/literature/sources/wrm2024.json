@@ -1,0 +1,50 @@
+{
+ "key": "wrm2024",
+ "query": [
+  "doi",
+  "10.1007/s11269-024-03969-8"
+ ],
+ "retrieved_utc": "2026-11-24T06:55:13+00:00",
+ "status": "verified",
+ "doi": "10.1007/s11269-024-03969-8",
+ "title": "A Comparative Study of Machine Learning Models for Daily and Weekly Rainfall Forecasting",
+ "authors": [
+  {
+   "family": "Kumar",
+   "given": "Vijendra"
+  },
+  {
+   "family": "Kedam",
+   "given": "Naresh"
+  },
+  {
+   "family": "Kisi",
+   "given": "Ozgur"
+  },
+  {
+   "family": "Alsulamy",
+   "given": "Saleh"
+  },
+  {
+   "family": "Khedher",
+   "given": "Khaled Mohamed"
+  },
+  {
+   "family": "Salem",
+   "given": "Mohamed Abdelaziz"
+  }
+ ],
+ "year": 2024,
+ "container": "Water Resources Management",
+ "volume": "39",
+ "issue": "1",
+ "pages": "271-290",
+ "type": "journal-article",
+ "publisher": "Springer Science and Business Media LLC",
+ "crossref_abstract": "Abstract \n                   \n                    Accurate rainfall forecasting is crucial for various sectors across diverse geographical regions, including Uttarakhand, Uttar Pradesh, Haryana, Punjab, Himachal Pradesh, Madhya Pradesh, Rajasthan, and the Union Territory of Delhi. This study addresses the need for precise rainfall predictions by bridging the gap between localized meteorological data and broader regional influences. It explores how rainfall patterns in neighboring states affect Delhi's precipitation, aiming to improve forecasting accuracy. Historical rainfall data from neighboring states over four decades (1980–2021) were collected and analyzed. The study employs a dual-model approach: a daily model for immediate rainfall triggers and a weekly model for longer-term trends. Several machine learning algorithms, including CatBoost, XGBoost, ElasticNet, Lasso, LGBM, Random Forest, Multilayer Perceptron, Ridge, Stochastic Gradient Descent, and Linear Regression, were used in the modeling process. These models were rigorously assessed based on performance metrics from training, validation, and testing datasets. For daily rainfall forecasting, CatBoost, XGBoost, and Random Forest emerged as top performers, showcasing exceptional accuracy and pattern-capturing capabilities. In weekly rainfall forecasting, XGBoost consistently achieved near-perfect accuracy with an R\n                     2 \n                    value of 0.99, with Random Forest and CatBoost also demonstrating strong performance. The study provides valuable insights into how climate patterns in neighboring states influence Delhi's weather, leading to more reliable and timely rainfall predictions.",
+ "abstract": "Accurate rainfall forecasting is crucial for various sectors across diverse geographical regions, including Uttarakhand, Uttar Pradesh, Haryana, Punjab, Himachal Pradesh, Madhya Pradesh, Rajasthan, and the Union Territory of Delhi. This study addresses the need for precise rainfall predictions by bridging the gap between localized meteorological data and broader regional influences. It explores how rainfall patterns in neighboring states affect Delhi's precipitation, aiming to improve forecasting accuracy. Historical rainfall data from neighboring states over four decades (1980–2021) were collected and analyzed. The study employs a dual-model approach: a daily model for immediate rainfall triggers and a weekly model for longer-term trends. Several machine learning algorithms, including CatBoost, XGBoost, ElasticNet, Lasso, LGBM, Random Forest, Multilayer Perceptron, Ridge, Stochastic Gradient Descent, and Linear Regression, were used in the modeling process. These models were rigorously assessed based on performance metrics from training, validation, and testing datasets. For daily rainfall forecasting, CatBoost, XGBoost, and Random Forest emerged as top performers, showcasing exceptional accuracy and pattern-capturing capabilities. In weekly rainfall forecasting, XGBoost consistently achieved near-perfect accuracy with an R 2 value of 0.99, with Random Forest and CatBoost also demonstrating strong performance. The study provides valuable insights into how climate patterns in neighboring states influence Delhi's weather, leading to more reliable and timely rainfall predictions.",
+ "openalex_id": "https://openalex.org/W4402346541",
+ "cited_by_count": 93,
+ "is_oa": true,
+ "oa_url": "https://link.springer.com/content/pdf/10.1007/s11269-024-03969-8.pdf"
+}

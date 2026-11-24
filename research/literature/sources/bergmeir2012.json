@@ -1,0 +1,36 @@
+{
+ "key": "bergmeir2012",
+ "query": [
+  "doi",
+  "10.1016/j.ins.2011.12.028"
+ ],
+ "retrieved_utc": "2026-11-24T06:55:17+00:00",
+ "status": "verified",
+ "doi": "10.1016/j.ins.2011.12.028",
+ "title": "On the use of cross-validation for time series predictor evaluation",
+ "authors": [
+  {
+   "family": "Bergmeir",
+   "given": "Christoph"
+  },
+  {
+   "family": "Benítez",
+   "given": "José M."
+  }
+ ],
+ "year": 2012,
+ "container": "Information Sciences",
+ "volume": "191",
+ "issue": null,
+ "pages": "192-213",
+ "type": "journal-article",
+ "publisher": "Elsevier BV",
+ "crossref_abstract": "",
+ "abstract": "",
+ "openalex_id": "https://openalex.org/W1981780459",
+ "cited_by_count": 1899,
+ "is_oa": false,
+ "oa_url": null,
+ "s2_abstract": "It is suggested that the use of a blocked form of cross-validation for time series evaluation became the standard procedure, thus using all available information and circumventing the theoretical problems.",
+ "s2_status": 200
+}

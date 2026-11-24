@@ -1,0 +1,32 @@
+{
+ "key": "breiman2001",
+ "query": [
+  "doi",
+  "10.1023/A:1010933404324"
+ ],
+ "retrieved_utc": "2026-11-24T06:55:08+00:00",
+ "status": "verified",
+ "doi": "10.1023/a:1010933404324",
+ "title": "Random Forests",
+ "authors": [
+  {
+   "family": "Breiman",
+   "given": "Leo"
+  }
+ ],
+ "year": 2001,
+ "container": "Machine Learning",
+ "volume": "45",
+ "issue": "1",
+ "pages": "5-32",
+ "type": "journal-article",
+ "publisher": "Springer Science and Business Media LLC",
+ "crossref_abstract": "",
+ "abstract": "",
+ "openalex_id": "https://openalex.org/W2911964244",
+ "cited_by_count": 170419,
+ "is_oa": true,
+ "oa_url": "https://www.ine.es/up/zEkXkJIZ",
+ "s2_abstract": "Internal estimates monitor error, strength, and correlation and these are used to show the response to increasing the number of features used in the forest, and are also applicable to regression.",
+ "s2_status": 200
+}

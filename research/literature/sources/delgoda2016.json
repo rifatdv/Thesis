@@ -1,0 +1,44 @@
+{
+ "key": "delgoda2016",
+ "query": [
+  "doi",
+  "10.1016/j.envsoft.2015.12.012"
+ ],
+ "retrieved_utc": "2026-11-24T06:55:30+00:00",
+ "status": "verified",
+ "doi": "10.1016/j.envsoft.2015.12.012",
+ "title": "Irrigation control based on model predictive control (MPC): Formulation of theory and validation using weather forecast data and AQUACROP model",
+ "authors": [
+  {
+   "family": "Delgoda",
+   "given": "Dilini"
+  },
+  {
+   "family": "Malano",
+   "given": "Hector"
+  },
+  {
+   "family": "Saleem",
+   "given": "Syed K."
+  },
+  {
+   "family": "Halgamuge",
+   "given": "Malka N."
+  }
+ ],
+ "year": 2016,
+ "container": "Environmental Modelling &amp; Software",
+ "volume": "78",
+ "issue": null,
+ "pages": "40-53",
+ "type": "journal-article",
+ "publisher": "Elsevier BV",
+ "crossref_abstract": "",
+ "abstract": "",
+ "openalex_id": "https://openalex.org/W2218314461",
+ "cited_by_count": 122,
+ "is_oa": false,
+ "oa_url": null,
+ "s2_abstract": "The results show that system identification enables automation while incorporating direct measurements to MPC enabling automation, and MPC shows to be a promising tool for irrigation control.",
+ "s2_status": 200
+}

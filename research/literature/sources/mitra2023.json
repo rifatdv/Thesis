@@ -1,0 +1,42 @@
+{
+ "key": "mitra2023",
+ "query": [
+  "doi",
+  "10.1088/1748-9326/ad0eaf"
+ ],
+ "retrieved_utc": "2026-11-24T06:54:43+00:00",
+ "status": "verified",
+ "doi": "10.1088/1748-9326/ad0eaf",
+ "title": "Unleashing the potential of solar irrigation in Bangladesh: key lessons from different implementation models",
+ "authors": [
+  {
+   "family": "Mitra",
+   "given": "Archisman"
+  },
+  {
+   "family": "Buisson",
+   "given": "Marie-Charlotte"
+  },
+  {
+   "family": "Osmani",
+   "given": "Abdullah Zahid"
+  },
+  {
+   "family": "Mukherji",
+   "given": "Aditi"
+  }
+ ],
+ "year": 2023,
+ "container": "Environmental Research Letters",
+ "volume": "19",
+ "issue": "1",
+ "pages": "014024",
+ "type": "journal-article",
+ "publisher": "IOP Publishing",
+ "crossref_abstract": "Abstract \n                The transition to solar-powered irrigation in South Asia offers an opportunity to cut greenhouse gas emissions and reduce dependency on expensive diesel. However, appropriate institutional and financial models are required to scale up this technology. Three different solar irrigation pump (SIP) implementation modalities coexist in Bangladesh, providing a good opportunity to evaluate and gain insightful knowledge on the solarization process. These conclusions are also applicable to neighboring countries dealing with comparable problems. The three models are (i) community-managed SIP model, (ii) individual ownership model, and (iii) fee-for-service model. In this article, we argue that the fee-for-service model involving a market-based approach and public-private partnership is the most promising in terms of addressing two main challenges in solarization, i.e. high capex financing requirement and generation of sufficient demand. In terms of achieving equity in SIP access and groundwater sustainability, all three models have their respective pros and cons. However, the financial sustainability of SIPs is under threat due to the significant project costs. It is imperative to expedite the integration of SIPs with the national power grid while implementing supportive government policies. This includes enhancing buy-back tariffs and introducing net-metering options to ensure long-term sustainability.",
+ "abstract": "The transition to solar-powered irrigation in South Asia offers an opportunity to cut greenhouse gas emissions and reduce dependency on expensive diesel. However, appropriate institutional and financial models are required to scale up this technology. Three different solar irrigation pump (SIP) implementation modalities coexist in Bangladesh, providing a good opportunity to evaluate and gain insightful knowledge on the solarization process. These conclusions are also applicable to neighboring countries dealing with comparable problems. The three models are (i) community-managed SIP model, (ii) individual ownership model, and (iii) fee-for-service model. In this article, we argue that the fee-for-service model involving a market-based approach and public-private partnership is the most promising in terms of addressing two main challenges in solarization, i.e. high capex financing requirement and generation of sufficient demand. In terms of achieving equity in SIP access and groundwater sustainability, all three models have their respective pros and cons. However, the financial sustainability of SIPs is under threat due to the significant project costs. It is imperative to expedite the integration of SIPs with the national power grid while implementing supportive government policies. This includes enhancing buy-back tariffs and introducing net-metering options to ensure long-term sustainability.",
+ "openalex_id": "https://openalex.org/W4388851071",
+ "cited_by_count": 19,
+ "is_oa": true,
+ "oa_url": "https://doi.org/10.1088/1748-9326/ad0eaf"
+}

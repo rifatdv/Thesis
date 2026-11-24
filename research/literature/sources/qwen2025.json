@@ -1,0 +1,193 @@
+{
+ "key": "qwen2025",
+ "query": [
+  "arxiv",
+  "2412.15115"
+ ],
+ "retrieved_utc": "2026-11-24T06:55:39+00:00",
+ "status": "verified_arxiv",
+ "arxiv": "2412.15115",
+ "title": "Qwen2.5 Technical Report",
+ "abstract": "In this report, we introduce Qwen2.5, a comprehensive series of large language models (LLMs) designed to meet diverse needs. Compared to previous iterations, Qwen 2.5 has been significantly improved during both the pre-training and post-training stages. In terms of pre-training, we have scaled the high-quality pre-training datasets from the previous 7 trillion tokens to 18 trillion tokens. This provides a strong foundation for common sense, expert knowledge, and reasoning capabilities. In terms of post-training, we implement intricate supervised finetuning with over 1 million samples, as well as multistage reinforcement learning. Post-training techniques enhance human preference, and notably improve long text generation, structural data analysis, and instruction following. To handle diverse and varied use cases effectively, we present Qwen2.5 LLM series in rich sizes. Open-weight offerings include base and instruction-tuned models, with quantized versions available. In addition, for hosted solutions, the proprietary models currently include two mixture-of-experts (MoE) variants: Qwen2.5-Turbo and Qwen2.5-Plus, both available from Alibaba Cloud Model Studio. Qwen2.5 has demonstrated top-tier performance on a wide range of benchmarks evaluating language understanding, reasoning, mathematics, coding, human preference alignment, etc. Specifically, the open-weight flagship Qwen2.5-72B-Instruct outperforms a number of open and proprietary models and demonstrates competitive performance to the state-of-the-art open-weight model, Llama-3-405B-Instruct, which is around 5 times larger. Qwen2.5-Turbo and Qwen2.5-Plus offer superior cost-effectiveness while performing competitively against GPT-4o-mini and GPT-4o respectively. Additionally, as the foundation, Qwen2.5 models have been instrumental in training specialized models such as Qwen2.5-Math, Qwen2.5-Coder, QwQ, and multimodal models.",
+ "year": 2024,
+ "authors": [
+  {
+   "family": "Qwen",
+   "given": ""
+  },
+  {
+   "family": ":",
+   "given": ""
+  },
+  {
+   "family": "Yang",
+   "given": "An"
+  },
+  {
+   "family": "Yang",
+   "given": "Baosong"
+  },
+  {
+   "family": "Zhang",
+   "given": "Beichen"
+  },
+  {
+   "family": "Hui",
+   "given": "Binyuan"
+  },
+  {
+   "family": "Zheng",
+   "given": "Bo"
+  },
+  {
+   "family": "Yu",
+   "given": "Bowen"
+  },
+  {
+   "family": "Li",
+   "given": "Chengyuan"
+  },
+  {
+   "family": "Liu",
+   "given": "Dayiheng"
+  },
+  {
+   "family": "Huang",
+   "given": "Fei"
+  },
+  {
+   "family": "Wei",
+   "given": "Haoran"
+  },
+  {
+   "family": "Lin",
+   "given": "Huan"
+  },
+  {
+   "family": "Yang",
+   "given": "Jian"
+  },
+  {
+   "family": "Tu",
+   "given": "Jianhong"
+  },
+  {
+   "family": "Zhang",
+   "given": "Jianwei"
+  },
+  {
+   "family": "Yang",
+   "given": "Jianxin"
+  },
+  {
+   "family": "Yang",
+   "given": "Jiaxi"
+  },
+  {
+   "family": "Zhou",
+   "given": "Jingren"
+  },
+  {
+   "family": "Lin",
+   "given": "Junyang"
+  },
+  {
+   "family": "Dang",
+   "given": "Kai"
+  },
+  {
+   "family": "Lu",
+   "given": "Keming"
+  },
+  {
+   "family": "Bao",
+   "given": "Keqin"
+  },
+  {
+   "family": "Yang",
+   "given": "Kexin"
+  },
+  {
+   "family": "Yu",
+   "given": "Le"
+  },
+  {
+   "family": "Li",
+   "given": "Mei"
+  },
+  {
+   "family": "Xue",
+   "given": "Mingfeng"
+  },
+  {
+   "family": "Zhang",
+   "given": "Pei"
+  },
+  {
+   "family": "Zhu",
+   "given": "Qin"
+  },
+  {
+   "family": "Men",
+   "given": "Rui"
+  },
+  {
+   "family": "Lin",
+   "given": "Runji"
+  },
+  {
+   "family": "Li",
+   "given": "Tianhao"
+  },
+  {
+   "family": "Tang",
+   "given": "Tianyi"
+  },
+  {
+   "family": "Xia",
+   "given": "Tingyu"
+  },
+  {
+   "family": "Ren",
+   "given": "Xingzhang"
+  },
+  {
+   "family": "Ren",
+   "given": "Xuancheng"
+  },
+  {
+   "family": "Fan",
+   "given": "Yang"
+  },
+  {
+   "family": "Su",
+   "given": "Yang"
+  },
+  {
+   "family": "Zhang",
+   "given": "Yichang"
+  },
+  {
+   "family": "Wan",
+   "given": "Yu"
+  },
+  {
+   "family": "Liu",
+   "given": "Yuqiong"
+  },
+  {
+   "family": "Cui",
+   "given": "Zeyu"
+  },
+  {
+   "family": "Zhang",
+   "given": "Zhenru"
+  },
+  {
+   "family": "Qiu",
+   "given": "Zihan"
+  }
+ ],
+ "container": "arXiv preprint",
+ "type": "preprint"
+}

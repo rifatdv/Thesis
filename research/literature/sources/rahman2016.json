@@ -1,0 +1,48 @@
+{
+ "key": "rahman2016",
+ "query": [
+  "doi",
+  "10.1007/s40899-016-0057-4"
+ ],
+ "retrieved_utc": "2026-11-24T06:54:27+00:00",
+ "status": "verified",
+ "doi": "10.1007/s40899-016-0057-4",
+ "title": "Evaluation of spatio-temporal dynamics of water table in NW Bangladesh: an integrated approach of GIS and Statistics",
+ "authors": [
+  {
+   "family": "Rahman",
+   "given": "A. T. M. Sakiur"
+  },
+  {
+   "family": "Kamruzzaman",
+   "given": "Md."
+  },
+  {
+   "family": "Jahan",
+   "given": "Chowdhury Sarwar"
+  },
+  {
+   "family": "Mazumder",
+   "given": "Quamrul Hasan"
+  },
+  {
+   "family": "Hossain",
+   "given": "Ahammad"
+  }
+ ],
+ "year": 2016,
+ "container": "Sustainable Water Resources Management",
+ "volume": "2",
+ "issue": "3",
+ "pages": "297-312",
+ "type": "journal-article",
+ "publisher": "Springer Science and Business Media LLC",
+ "crossref_abstract": "",
+ "abstract": "",
+ "openalex_id": "https://openalex.org/W2340258253",
+ "cited_by_count": 62,
+ "is_oa": true,
+ "oa_url": "https://link.springer.com/content/pdf/10.1007%2Fs40899-016-0057-4.pdf",
+ "s2_abstract": null,
+ "s2_status": 200
+}

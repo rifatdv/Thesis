@@ -1,0 +1,44 @@
+{
+ "key": "cao2019",
+ "query": [
+  "search",
+  "Cao Tan paddy rice irrigation scheduling weather forecast Agricultural Water Management 2019 213 714"
+ ],
+ "retrieved_utc": "2026-11-24T06:53:57+00:00",
+ "status": "verified",
+ "doi": "10.1016/j.agwat.2018.10.046",
+ "title": "Irrigation scheduling of paddy rice using short-term weather forecast data",
+ "authors": [
+  {
+   "family": "Cao",
+   "given": "Jingjing"
+  },
+  {
+   "family": "Tan",
+   "given": "Junwei"
+  },
+  {
+   "family": "Cui",
+   "given": "Yuanlai"
+  },
+  {
+   "family": "Luo",
+   "given": "Yufeng"
+  }
+ ],
+ "year": 2019,
+ "container": "Agricultural Water Management",
+ "volume": "213",
+ "issue": null,
+ "pages": "714-723",
+ "type": "journal-article",
+ "publisher": "Elsevier BV",
+ "crossref_abstract": "",
+ "abstract": "",
+ "openalex_id": "https://openalex.org/W2902186798",
+ "cited_by_count": 90,
+ "is_oa": false,
+ "oa_url": null,
+ "s2_abstract": "Abstract Better use of rainfall is an essential strategy to save irrigation water for paddy rice. Since unnecessary irrigation is usually applied to field without considering the possible rainfall after irrigation, weather forecast (e.g., rainfall) can be used to potentially save irrigation water. In this study, the rainfall event mainly focused on the total rainfall in consecutive 3 days within rice growth period rather than the daily rainfall. Based on that, three rain levels were redefined for irrigation decision-making. By incorporating the possible rain level of the first 3 days in weather forecast horizon, a new method based on simple decision rule was proposed and evaluated for irrigation scheduling of paddy rice over a wide range of climate conditions in China. The results indicated that, the occurrence probability of each rain level in next 3 days can be clearly recognized, and their forecasting performance was much better than that of daily rain events. Comparing to the conventional irrigation, the newly proposed irrigation scheduling method can further save irrigation water (about 0 − 100 mm) and reduce drainage (about 0 − 60 mm) without significant yield loss (",
+ "s2_status": 200
+}

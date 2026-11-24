@@ -1,0 +1,48 @@
+{
+ "key": "bdsolar2023",
+ "query": [
+  "doi",
+  "10.1007/s00704-023-04638-3"
+ ],
+ "retrieved_utc": "2026-11-24T06:53:34+00:00",
+ "status": "verified",
+ "doi": "10.1007/s00704-023-04638-3",
+ "title": "Estimation of solar radiation in data-scarce subtropical region using ensemble learning models based on a novel CART-based feature selection",
+ "authors": [
+  {
+   "family": "Azad",
+   "given": "Md. Abul Kalam"
+  },
+  {
+   "family": "Mallick",
+   "given": "Javed"
+  },
+  {
+   "family": "Islam",
+   "given": "Abu Reza Md. Towfiqul"
+  },
+  {
+   "family": "Ayen",
+   "given": "Kurratul"
+  },
+  {
+   "family": "Hasanuzzaman",
+   "given": "Md."
+  }
+ ],
+ "year": 2023,
+ "container": "Theoretical and Applied Climatology",
+ "volume": "155",
+ "issue": "1",
+ "pages": "349-369",
+ "type": "journal-article",
+ "publisher": "Springer Science and Business Media LLC",
+ "crossref_abstract": "",
+ "abstract": "",
+ "openalex_id": "https://openalex.org/W4386727086",
+ "cited_by_count": 13,
+ "is_oa": false,
+ "oa_url": null,
+ "s2_abstract": "This study presented the potentials of ensemble models, such as Bagging-REPT, random forest, and Bagging-RF, which were compared to three standalone models for estimating daily global solar radiation in three Bangladeshi regions, and explored the optimal input parameters influencing solar radiation change at the regional scale using a classification and regression tree (CART)-based feature selection tool.",
+ "s2_status": 200
+}

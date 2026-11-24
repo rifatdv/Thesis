@@ -1,0 +1,150 @@
+{
+ "key": "gelaro2017",
+ "query": [
+  "doi",
+  "10.1175/JCLI-D-16-0758.1"
+ ],
+ "retrieved_utc": "2026-11-24T06:53:23+00:00",
+ "status": "verified",
+ "doi": "10.1175/jcli-d-16-0758.1",
+ "title": "The Modern-Era Retrospective Analysis for Research and Applications, Version 2 (MERRA-2)",
+ "authors": [
+  {
+   "family": "Gelaro",
+   "given": "Ronald"
+  },
+  {
+   "family": "McCarty",
+   "given": "Will"
+  },
+  {
+   "family": "Suárez",
+   "given": "Max J."
+  },
+  {
+   "family": "Todling",
+   "given": "Ricardo"
+  },
+  {
+   "family": "Molod",
+   "given": "Andrea"
+  },
+  {
+   "family": "Takacs",
+   "given": "Lawrence"
+  },
+  {
+   "family": "Randles",
+   "given": "Cynthia A."
+  },
+  {
+   "family": "Darmenov",
+   "given": "Anton"
+  },
+  {
+   "family": "Bosilovich",
+   "given": "Michael G."
+  },
+  {
+   "family": "Reichle",
+   "given": "Rolf"
+  },
+  {
+   "family": "Wargan",
+   "given": "Krzysztof"
+  },
+  {
+   "family": "Coy",
+   "given": "Lawrence"
+  },
+  {
+   "family": "Cullather",
+   "given": "Richard"
+  },
+  {
+   "family": "Draper",
+   "given": "Clara"
+  },
+  {
+   "family": "Akella",
+   "given": "Santha"
+  },
+  {
+   "family": "Buchard",
+   "given": "Virginie"
+  },
+  {
+   "family": "Conaty",
+   "given": "Austin"
+  },
+  {
+   "family": "da Silva",
+   "given": "Arlindo M."
+  },
+  {
+   "family": "Gu",
+   "given": "Wei"
+  },
+  {
+   "family": "Kim",
+   "given": "Gi-Kong"
+  },
+  {
+   "family": "Koster",
+   "given": "Randal"
+  },
+  {
+   "family": "Lucchesi",
+   "given": "Robert"
+  },
+  {
+   "family": "Merkova",
+   "given": "Dagmar"
+  },
+  {
+   "family": "Nielsen",
+   "given": "Jon Eric"
+  },
+  {
+   "family": "Partyka",
+   "given": "Gary"
+  },
+  {
+   "family": "Pawson",
+   "given": "Steven"
+  },
+  {
+   "family": "Putman",
+   "given": "William"
+  },
+  {
+   "family": "Rienecker",
+   "given": "Michele"
+  },
+  {
+   "family": "Schubert",
+   "given": "Siegfried D."
+  },
+  {
+   "family": "Sienkiewicz",
+   "given": "Meta"
+  },
+  {
+   "family": "Zhao",
+   "given": "Bin"
+  }
+ ],
+ "year": 2017,
+ "container": "Journal of Climate",
+ "volume": "30",
+ "issue": "14",
+ "pages": "5419-5454",
+ "type": "journal-article",
+ "publisher": "American Meteorological Society",
+ "crossref_abstract": "The Modern-Era Retrospective Analysis for Research and Applications, version 2 (MERRA-2), is the latest atmospheric reanalysis of the modern satellite era produced by NASA’s Global Modeling and Assimilation Office (GMAO). MERRA-2 assimilates observation types not available to its predecessor, MERRA, and includes updates to the Goddard Earth Observing System (GEOS) model and analysis scheme so as to provide a viable ongoing climate analysis beyond MERRA’s terminus. While addressing known limitations of MERRA, MERRA-2 is also intended to be a development milestone for a future integrated Earth system analysis (IESA) currently under development at GMAO. This paper provides an overview of the MERRA-2 system and various performance metrics. Among the advances in MERRA-2 relevant to IESA are the assimilation of aerosol observations, several improvements to the representation of the stratosphere including ozone, and improved representations of cryospheric processes. Other improvements in the quality of MERRA-2 compared with MERRA include the reduction of some spurious trends and jumps related to changes in the observing system and reduced biases and imbalances in aspects of the water cycle. Remaining deficiencies are also identified. Production of MERRA-2 began in June 2014 in four processing streams and converged to a single near-real-time stream in mid-2015. MERRA-2 products are accessible online through the NASA Goddard Earth Sciences Data Information Services Center (GES DISC).",
+ "abstract": "The Modern-Era Retrospective Analysis for Research and Applications, Version 2 (MERRA-2) is the latest atmospheric reanalysis of the modern satellite era produced by NASA's Global Modeling and Assimilation Office (GMAO). MERRA-2 assimilates observation types not available to its predecessor, MERRA, and includes updates to the Goddard Earth Observing System (GEOS) model and analysis scheme so as to provide a viable ongoing climate analysis beyond MERRA's terminus. While addressing known limitations of MERRA, MERRA-2 is also intended to be a development milestone for a future integrated Earth system analysis (IESA) currently under development at GMAO. This paper provides an overview of the MERRA-2 system and various performance metrics. Among the advances in MERRA-2 relevant to IESA are the assimilation of aerosol observations, several improvements to the representation of the stratosphere including ozone, and improved representations of cryospheric processes. Other improvements in the quality of MERRA-2 compared with MERRA include the reduction of some spurious trends and jumps related to changes in the observing system, and reduced biases and imbalances in aspects of the water cycle. Remaining deficiencies are also identified. Production of MERRA-2 began in June 2014 in four processing streams, and converged to a single near-real time stream in mid 2015. MERRA-2 products are accessible online through the NASA Goddard Earth Sciences Data Information Services Center (GES DISC).",
+ "openalex_id": "https://openalex.org/W2611772571",
+ "cited_by_count": 10220,
+ "is_oa": true,
+ "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+}

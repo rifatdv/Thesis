@@ -1,0 +1,118 @@
+{
+ "key": "entekhabi2010",
+ "query": [
+  "doi",
+  "10.1109/JPROC.2010.2043918"
+ ],
+ "retrieved_utc": "2026-11-24T06:53:25+00:00",
+ "status": "verified",
+ "doi": "10.1109/jproc.2010.2043918",
+ "title": "The Soil Moisture Active Passive (SMAP) Mission",
+ "authors": [
+  {
+   "family": "Entekhabi",
+   "given": "Dara"
+  },
+  {
+   "family": "Njoku",
+   "given": "Eni G."
+  },
+  {
+   "family": "O'Neill",
+   "given": "Peggy E."
+  },
+  {
+   "family": "Kellogg",
+   "given": "Kent H."
+  },
+  {
+   "family": "Crow",
+   "given": "Wade T."
+  },
+  {
+   "family": "Edelstein",
+   "given": "Wendy N."
+  },
+  {
+   "family": "Entin",
+   "given": "Jared K."
+  },
+  {
+   "family": "Goodman",
+   "given": "Shawn D."
+  },
+  {
+   "family": "Jackson",
+   "given": "Thomas J."
+  },
+  {
+   "family": "Johnson",
+   "given": "Joel"
+  },
+  {
+   "family": "Kimball",
+   "given": "John"
+  },
+  {
+   "family": "Piepmeier",
+   "given": "Jeffrey R."
+  },
+  {
+   "family": "Koster",
+   "given": "Randal D."
+  },
+  {
+   "family": "Martin",
+   "given": "Neil"
+  },
+  {
+   "family": "McDonald",
+   "given": "Kyle C."
+  },
+  {
+   "family": "Moghaddam",
+   "given": "Mahta"
+  },
+  {
+   "family": "Moran",
+   "given": "Susan"
+  },
+  {
+   "family": "Reichle",
+   "given": "Rolf"
+  },
+  {
+   "family": "Shi",
+   "given": "J. C."
+  },
+  {
+   "family": "Spencer",
+   "given": "Michael W."
+  },
+  {
+   "family": "Thurman",
+   "given": "Samuel W."
+  },
+  {
+   "family": "Tsang",
+   "given": "Leung"
+  },
+  {
+   "family": "Van Zyl",
+   "given": "Jakob"
+  }
+ ],
+ "year": 2010,
+ "container": "Proceedings of the IEEE",
+ "volume": "98",
+ "issue": "5",
+ "pages": "704-716",
+ "type": "journal-article",
+ "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+ "crossref_abstract": "",
+ "abstract": "The Soil Moisture Active Passive (SMAP) mission is one of the first Earth observation satellites being developed by NASA in response to the National Research Council's Decadal Survey. SMAP will make global measurements of the soil moisture present at the Earth's land surface and will distinguish frozen from thawed land surfaces. Direct observations of soil moisture and freeze/thaw state from space will allow significantly improved estimates of water, energy, and carbon transfers between the land and the atmosphere. The accuracy of numerical models of the atmosphere used in weather prediction and climate projections are critically dependent on the correct characterization of these transfers. Soil moisture measurements are also directly applicable to flood assessment and drought monitoring. SMAP observations can help monitor these natural hazards, resulting in potentially great economic and social benefits. SMAP observations of soil moisture and freeze/thaw timing will also reduce a major uncertainty in quantifying the global carbon balance by helping to resolve an apparent missing carbon sink on land over the boreal latitudes. The SMAP mission concept will utilize L-band radar and radiometer instruments sharing a rotating 6-m mesh reflector antenna to provide high-resolution and high-accuracy global maps of soil moisture and freeze/thaw state every two to three days. In addition, the SMAP project will use these observations with advanced modeling and data assimilation to provide deeper root-zone soil moisture and net ecosystem exchange of carbon. SMAP is scheduled for launch in the 2014-2015 time frame.",
+ "openalex_id": "https://openalex.org/W2039348932",
+ "cited_by_count": 4225,
+ "is_oa": false,
+ "oa_url": null
+}

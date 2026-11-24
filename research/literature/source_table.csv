@@ -1,0 +1,60 @@
+key,status,year,first_author,title,container,doi,abstract_words
+funk2015,verified,2015,Funk,The climate hazards infrared precipitation with stations—a new environmental record for monitoring extremes,Scientific Data,10.1038/sdata.2015.66,167
+hersbach2020,verified,2020,Hersbach,The ERA5 global reanalysis,Quarterly Journal of the Royal Meteorological Society,10.1002/qj.3803,275
+munozsabater2021,verified,2021,Muñoz-Sabater,ERA5-Land: a state-of-the-art global reanalysis dataset for land applications,Earth System Science Data,10.5194/essd-13-4349-2021,426
+poggio2021,verified,2021,Poggio,SoilGrids 2.0: producing soil information for the globe with quantified spatial uncertainty,SOIL,10.5194/soil-7-217-2021,178
+gelaro2017,verified,2017,Gelaro,"The Modern-Era Retrospective Analysis for Research and Applications, Version 2 (MERRA-2)",Journal of Climate,10.1175/jcli-d-16-0758.1,218
+entekhabi2010,verified,2010,Entekhabi,The Soil Moisture Active Passive (SMAP) Mission,Proceedings of the IEEE,10.1109/jproc.2010.2043918,240
+sparks2018,verified,2018,Sparks,"nasapower: A NASA POWER Global Meteorology, Surface Solar Energy and Climatology Data Client for R",Journal of Open Source Software,10.21105/joss.01035,0
+zippenfenig2023,crossref_http_404,,,,,,0
+ethiopia2025,verified,2025,Zargar,Comparison and hydrological evaluation of different precipitation data for a large tropical region: the Blue Nile Basin in Ethiopia,Frontiers in Water,10.3389/frwa.2025.1536881,352
+bdsolar2023,verified,2023,Azad,Estimation of solar radiation in data-scarce subtropical region using ensemble learning models based on a novel CART-based feature selection,Theoretical and Applied Climatology,10.1007/s00704-023-04638-3,0
+bouman2001,verified,2001,Bouman,Field water management to save water and increase its productivity in irrigated lowland rice,Agricultural Water Management,10.1016/s0378-3774(00)00128-1,0
+tuong2005,verified,2005,Tuong,"More Rice, Less Water—Integrated Approaches for Increasing Water Productivity in Irrigated Rice-Based Systems in Asia",Plant Production Science,10.1626/pps.8.231,252
+lampayan2015,verified,2015,Lampayan,Adoption and economics of alternate wetting and drying water management for irrigated lowland rice,Field Crops Research,10.1016/j.fcr.2014.10.013,0
+norton2017,verified,2017,Norton,"Impact of alternate wetting and drying on rice physiology, grain production, and grain quality",Field Crops Research,10.1016/j.fcr.2017.01.016,0
+acharjee2017,verified,2017,Acharjee,Future changes in water requirements of Boro rice in the face of climate change in North-West Bangladesh,Agricultural Water Management,10.1016/j.agwat.2017.09.008,283
+shahid2011,verified,2010,Shahid,Impact of climate change on irrigation water demand of dry season Boro rice in northwest Bangladesh,Climatic Change,10.1007/s10584-010-9895-5,0
+boro_decline,verified,2017,Acharjee,Declining trends of water requirements of dry season Boro rice in the north-west Bangladesh,Agricultural Water Management,10.1016/j.agwat.2016.11.014,0
+cao2019,verified,2019,Cao,Irrigation scheduling of paddy rice using short-term weather forecast data,Agricultural Water Management,10.1016/j.agwat.2018.10.046,0
+chen2021dqn,verified,2019,Cao,Irrigation scheduling of paddy rice using short-term weather forecast data,Agricultural Water Management,10.1016/j.agwat.2018.10.046,0
+fagro2025,verified,2025,Hu,Analysis of cumulative precipitation forecast accuracy and its impact on rice irrigation scheduling in China,Frontiers in Agronomy,10.3389/fagro.2025.1598811,363
+shamsudduha2009,verified,2009,Shamsudduha,Recent trends in groundwater levels in a highly seasonal hydrological system: the Ganges-Brahmaputra-Meghna Delta,Hydrology and Earth System Sciences,10.5194/hess-13-2373-2009,179
+rahman2016,verified,2016,Rahman,Evaluation of spatio-temporal dynamics of water table in NW Bangladesh: an integrated approach of GIS and Statistics,Sustainable Water Resources Management,10.1007/s40899-016-0057-4,0
+mojid2019,verified,2019,Mojid,Water Table Trend—A Sustainability Status of Groundwater Development in North-West Bangladesh,Water,10.3390/w11061182,209
+chandel2015,verified,2015,Chandel,Review of solar photovoltaic water pumping system technology for irrigation and community drinking water supplies,Renewable and Sustainable Energy Reviews,10.1016/j.rser.2015.04.083,0
+closas2017,verified,2017,Closas,"Solar-based groundwater pumping for irrigation: Sustainability, policies, and limitations",Energy Policy,10.1016/j.enpol.2017.01.035,0
+shah2018,verified,2018,Shah,Solar pumps and South Asia’s energy-groundwater nexus: exploring implications and reimagining its future,Environmental Research Letters,10.1088/1748-9326/aae53f,100
+rana2021,verified,2021,Rana,Financial and factors demand analysis of solar powered irrigation system in Boro rice production: A case study in Meherpur district of Bangladesh,Renewable Energy,10.1016/j.renene.2020.11.100,0
+hoque2016,verified,2016,Hoque,Techno-Economic Evaluation of Solar Irrigation Plants Installed in Bangladesh,International Journal of Renewable Energy Development,10.14710/ijred.5.1.73-78,366
+mitra2023,verified,2023,Mitra,Unleashing the potential of solar irrigation in Bangladesh: key lessons from different implementation models,Environmental Research Letters,10.1088/1748-9326/ad0eaf,194
+campana2013,verified,2013,Campana,Dynamic modelling of a PV pumping system with special consideration on water demand,Applied Energy,10.1016/j.apenergy.2012.12.073,0
+navarro2023,verified,2023,Navarro-González,An irrigation scheduling algorithm for sustainable energy consumption in pressurised irrigation networks supplied by photovoltaic modules,Clean Technologies and Environmental Policy,10.1007/s10098-023-02486-3,238
+pardo2024,verified,2024,Pardo,Sizing and scheduling optimisation method for off-grid battery photovoltaic irrigation networks,Renewable Energy,10.1016/j.renene.2023.119822,92
+water2024pv,verified,2024,Xu,Optimization of the Coupling between Water and Energy Consumption in a Smart Integrated Photovoltaic Pumping Station System,Water,10.3390/w16111493,231
+mahinda2023,verified,2023,Mahinda,Optimal control of a grid-connected photovoltaic agricultural water pumping system,Journal of Engineering and Applied Science,10.1186/s44147-023-00256-y,233
+holmgren2018,verified,2018,F. Holmgren,pvlib python: a python package for modeling solar energy systems,Journal of Open Source Software,10.21105/joss.00884,169
+anderson2023,verified,2023,Anderson,pvlib python: 2023 project update,Journal of Open Source Software,10.21105/joss.05994,172
+erbs1982,verified,1982,Erbs,"Estimation of the diffuse radiation fraction for hourly, daily and monthly-average global radiation",Solar Energy,10.1016/0038-092x(82)90302-4,0
+perez1990,verified,1990,Perez,Modeling daylight availability and irradiance components from direct and global irradiance,Solar Energy,10.1016/0038-092x(90)90055-h,0
+faiman2008,verified,2008,Faiman,Assessing the outdoor operating temperature of photovoltaic modules,Progress in Photovoltaics: Research and Applications,10.1002/pip.813,108
+yang2018,verified,2018,Yang,History and trends in solar irradiance and PV power forecasting: A preliminary assessment and review using text mining,Solar Energy,10.1016/j.solener.2017.11.023,0
+breiman2001,verified,2001,Breiman,Random Forests,Machine Learning,10.1023/a:1010933404324,0
+chen2016,verified,2016,Chen,XGBoost,Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining,10.1145/2939672.2939785,95
+wrm2024,verified,2024,Kumar,A Comparative Study of Machine Learning Models for Daily and Weekly Rainfall Forecasting,Water Resources Management,10.1007/s11269-024-03969-8,209
+gneiting2007,verified,2007,Gneiting,"Strictly Proper Scoring Rules, Prediction, and Estimation",Journal of the American Statistical Association,10.1198/016214506000001437,334
+bergmeir2012,verified,2012,Bergmeir,On the use of cross-validation for time series predictor evaluation,Information Sciences,10.1016/j.ins.2011.12.028,0
+liakos2018,verified,2018,Liakos,Machine Learning in Agriculture: A Review,Sensors,10.3390/s18082674,133
+efron1979,verified,1979,Efron,Bootstrap Methods: Another Look at the Jackknife,The Annals of Statistics,10.1214/aos/1176344552,121
+kunsch1989,verified,1989,Kunsch,The Jackknife and the Bootstrap for General Stationary Observations,The Annals of Statistics,10.1214/aos/1176347265,144
+wang2009,verified,2009,Wang,Irrigation Scheduling—Role of Weather Forecasting and Farmers’ Behavior,Journal of Water Resources Planning and Management,10.1061/(asce)0733-9496(2009)135:5(364),323
+mccarthy2013,verified,2011,McCarthy,Advanced process control of irrigation: the current state and an analysis to aid future development,Irrigation Science,10.1007/s00271-011-0313-1,0
+delgoda2016,verified,2016,Delgoda,Irrigation control based on model predictive control (MPC): Formulation of theory and validation using weather forecast data and AQUACROP model,Environmental Modelling &amp; Software,10.1016/j.envsoft.2015.12.012,0
+mayne2014,verified,2014,Mayne,Model predictive control: Recent developments and future promise,Automatica,10.1016/j.automatica.2014.10.128,0
+ji2023,verified,2023,Ji,Survey of Hallucination in Natural Language Generation,ACM Computing Surveys,10.1145/3571730,192
+lewis2020,verified_arxiv,2020,Lewis,Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,arXiv preprint,2005.11401,220
+schick2023,verified_arxiv,2023,Schick,Toolformer: Language Models Can Teach Themselves to Use Tools,arXiv preprint,2302.04761,161
+balaguer2024,verified_arxiv,2024,Balaguer,"RAG vs Fine-tuning: Pipelines, Tradeoffs, and a Case Study on Agriculture",arXiv preprint,2401.08406,280
+krishokbondhu2025,verified_arxiv,2025,Ameen,KrishokBondhu: A Retrieval-Augmented Voice-Based Agricultural Advisory Call Center for Bengali Farmers,arXiv preprint,2510.18355,187
+qwen2025,verified_arxiv,2024,Qwen,Qwen2.5 Technical Report,arXiv preprint,2412.15115,243
+jae2026,verified,2026,Sawant,Empowering farmers with artificial intelligence: a retrieval-augmented generation based large language model advisory framework,Journal of Agricultural Engineering,10.4081/jae.2026.1908,278

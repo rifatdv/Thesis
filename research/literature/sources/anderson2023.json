@@ -1,0 +1,50 @@
+{
+ "key": "anderson2023",
+ "query": [
+  "doi",
+  "10.21105/joss.05994"
+ ],
+ "retrieved_utc": "2026-11-24T06:54:58+00:00",
+ "status": "verified",
+ "doi": "10.21105/joss.05994",
+ "title": "pvlib python: 2023 project update",
+ "authors": [
+  {
+   "family": "Anderson",
+   "given": "Kevin S."
+  },
+  {
+   "family": "Hansen",
+   "given": "Clifford W."
+  },
+  {
+   "family": "Holmgren",
+   "given": "William F."
+  },
+  {
+   "family": "Jensen",
+   "given": "Adam R."
+  },
+  {
+   "family": "Mikofski",
+   "given": "Mark A."
+  },
+  {
+   "family": "Driesse",
+   "given": "Anton"
+  }
+ ],
+ "year": 2023,
+ "container": "Journal of Open Source Software",
+ "volume": "8",
+ "issue": "92",
+ "pages": "5994",
+ "type": "journal-article",
+ "publisher": "The Open Journal",
+ "crossref_abstract": "",
+ "abstract": "pvlib python is a community-developed, open-source software toolbox for simulating the performance of solar photovoltaic (PV) energy components and systems.It provides reference implementations of over 100 empirical and physics-based models from the peer-reviewed scientific literature, including solar position algorithms, irradiance models, thermal models, and PV electrical models.In addition to individual low-level model implementations, pvlib python provides high-level workflows that chain these models together like building blocks to form complete \"weather-to-power\" photovoltaic system models.It also provides functions to fetch and import a wide variety of weather datasets useful for PV modeling.pvlib python has been developed since 2013 and follows modern best practices for open-source python software, with comprehensive automated testing, standards-based packaging, and semantic versioning.Its source code is developed openly on GitHub and releases are distributed via the Python Package Index (PyPI) and the conda-forge repository.pvlib python's source code is made freely available under the permissive BSD-3 license.Here we (the project's core developers) present an update on pvlib python, describing capability and community development since our 2018 publication (Holmgren, Hansen, & Mikofski, 2018).",
+ "openalex_id": "https://openalex.org/W4390102240",
+ "cited_by_count": 406,
+ "is_oa": true,
+ "oa_url": "https://joss.theoj.org/papers/10.21105/joss.05994.pdf"
+}

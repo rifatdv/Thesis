@@ -1,0 +1,36 @@
+{
+ "key": "closas2017",
+ "query": [
+  "doi",
+  "10.1016/j.enpol.2017.01.035"
+ ],
+ "retrieved_utc": "2026-11-24T06:54:34+00:00",
+ "status": "verified",
+ "doi": "10.1016/j.enpol.2017.01.035",
+ "title": "Solar-based groundwater pumping for irrigation: Sustainability, policies, and limitations",
+ "authors": [
+  {
+   "family": "Closas",
+   "given": "Alvar"
+  },
+  {
+   "family": "Rap",
+   "given": "Edwin"
+  }
+ ],
+ "year": 2017,
+ "container": "Energy Policy",
+ "volume": "104",
+ "issue": null,
+ "pages": "33-37",
+ "type": "journal-article",
+ "publisher": "Elsevier BV",
+ "crossref_abstract": "",
+ "abstract": "",
+ "openalex_id": "https://openalex.org/W2580977214",
+ "cited_by_count": 207,
+ "is_oa": false,
+ "oa_url": null,
+ "s2_abstract": null,
+ "s2_status": 200
+}
