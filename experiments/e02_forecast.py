@@ -19,31 +19,107 @@ from sklearn.metrics import f1_score, precision_score, r2_score, recall_score, r
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from solarintel.acquire import SITES, slug  # noqa: E402
-from solarintel.forecast import LEADS, MODEL_GRID, SEED, WET, predict_period, run  # noqa: E402
+from solarintel.forecast import LEADS, MODEL_GRID, SEED, WET, XGB_DEVICE, predict_period, run  # noqa: E402
 
 OUT = ROOT / "results" / "forecast"; OUT.mkdir(parents=True, exist_ok=True)
 T = ROOT / "results" / "tables"; T.mkdir(parents=True, exist_ok=True)
 sites = {s: pd.read_csv(ROOT / "datasets" / "processed" / f"daily_{slug(s)}.csv", index_col=0, parse_dates=True)
          for s in SITES}
 SETTINGS = {"idealised": (0, 0), "operational": (None, 3)}
+# Execution parts (docs/DECISION_LOG.md D-001): model families are split by hardware; every part is resumable.
+#   cpu       : logistic / ridge / RF grid + test refits, clim/persist baselines          (local CPU)
+#   gpu       : XGBoost grid + test refits                                               (Colab T4, SI_XGB_DEVICE=cuda)
+#   select    : merge cpu+gpu, validation-based family selection -> models/forecast_selection.json
+#   sched_cpu / sched_gpu : scheduler forecast sets for targets whose selected family runs on that hardware
+#   final     : merge scheduler sets, metrics, NWP comparison, bootstrap
+#   all       : every part in sequence on one machine
+PART = sys.argv[1] if len(sys.argv) > 1 else "all"
+GPU_FAMS, CPU_FAMS = {"xgb"}, {"logit", "ridge", "rf"}
+CK = OUT / "checkpoints"; CK.mkdir(parents=True, exist_ok=True)
+SEL_PATH = ROOT / "models" / "forecast_selection.json"
 t0 = time.time()
-selection = {}
-for name, (le, lp) in SETTINGS.items():
-    preds, val, sel = run(sites, le, lp, log=lambda m: print(name, m, round(time.time() - t0), "s"))
-    preds.to_pickle(OUT / f"test_preds_{name}.pkl")
-    val.to_csv(T / f"e02_validation_grid_{name}.csv", index=False)
-    fam = {t: val[val.target == t].groupby("family").val_score.mean().idxmin() for t in ("occ", "amt", "rs")}
-    hp = {(k, t): sel[(k, t, fam[t])][1] for k in LEADS for t in ("occ", "amt", "rs")}
-    selection[name] = {"family": fam, "hp": {f"{k}|{t}": v for (k, t), v in hp.items()}}
-    if name == "operational":
-        valp = predict_period(sites, le, lp, fam, hp, list(range(2015, 2022)), [2022, 2023])
-        testp = predict_period(sites, le, lp, fam, hp, list(range(2015, 2024)), [2024, 2025])
-        oof = []
-        for y in range(2015, 2022):
-            oof.append(predict_period(sites, le, lp, fam, hp, [x for x in range(2015, 2022) if x != y], [y]))
-        pickle.dump({"val": valp, "test": testp, "oof": pd.concat(oof, ignore_index=True)},
-                    open(OUT / "scheduler_forecasts_operational.pkl", "wb"))
-json.dump(selection, open(ROOT / "models" / "forecast_selection.json", "w"), indent=1)
+
+
+def part_run(part):
+    assert part != "gpu" or XGB_DEVICE == "cuda", "gpu part requires SI_XGB_DEVICE=cuda (DECISION_LOG D-001)"
+    for name, (le, lp) in SETTINGS.items():
+        f = OUT / f"run_{name}_{part}.pkl"
+        if f.exists():
+            print(name, part, "already complete:", f.name); continue
+        preds, val, sel = run(sites, le, lp, log=lambda m: print(name, part, m, round(time.time() - t0), "s", flush=True),
+                              families=GPU_FAMS if part == "gpu" else CPU_FAMS, baselines=(part == "cpu"),
+                              ckpt_dir=CK, tag=f"{name}_{part}")
+        pickle.dump({"preds": preds, "val": val, "sel": sel}, open(f, "wb"))
+
+
+def part_select():
+    selection = {}
+    for name in SETTINGS:
+        parts = [pickle.load(open(OUT / f"run_{name}_{p}.pkl", "rb")) for p in ("cpu", "gpu")]
+        preds = pd.concat([x["preds"] for x in parts], ignore_index=True)
+        val = pd.concat([x["val"] for x in parts], ignore_index=True)
+        sel = {**parts[0]["sel"], **parts[1]["sel"]}
+        preds.to_pickle(OUT / f"test_preds_{name}.pkl")
+        val.to_csv(T / f"e02_validation_grid_{name}.csv", index=False)
+        fam = {t: val[val.target == t].groupby("family").val_score.mean().idxmin() for t in ("occ", "amt", "rs")}
+        hp = {(k, t): sel[(k, t, fam[t])][1] for k in LEADS for t in ("occ", "amt", "rs")}
+        selection[name] = {"family": fam, "hp": {f"{k}|{t}": v for (k, t), v in hp.items()}}
+    json.dump(selection, open(SEL_PATH, "w"), indent=1)
+    print("selection", json.dumps({k: v["family"] for k, v in selection.items()}))
+
+
+def sched_jobs():
+    jobs = {"val": (list(range(2015, 2022)), [2022, 2023]), "test": (list(range(2015, 2024)), [2024, 2025])}
+    for y in range(2015, 2022):
+        jobs[f"oof{y}"] = ([x for x in range(2015, 2022) if x != y], [y])
+    return jobs
+
+
+def part_sched(part):
+    assert part != "sched_gpu" or XGB_DEVICE == "cuda", "sched_gpu requires SI_XGB_DEVICE=cuda"
+    sj = json.load(open(SEL_PATH))["operational"]
+    le, lp = SETTINGS["operational"]
+    fam = sj["family"]
+    hp = {(int(k.split("|")[0]), k.split("|")[1]): v for k, v in sj["hp"].items()}
+    tg = tuple(t for t in ("occ", "amt", "rs") if (fam[t] in GPU_FAMS) == (part == "sched_gpu"))
+    if not tg:
+        print(part, "no targets selected for this hardware"); return
+    for key, (tr, pr) in sched_jobs().items():
+        f = CK / f"sched_{part}_{key}.pkl"
+        if f.exists():
+            continue
+        predict_period(sites, le, lp, fam, hp, tr, pr, targets=tg).to_pickle(f)
+        print(part, key, "done", round(time.time() - t0), "s", flush=True)
+
+
+def merge_sched():
+    keys, cols = ["site", "issue", "target_date", "lead"], ["p_wet", "amt_pred", "rs_pred"]
+    out = {}
+    for key in sched_jobs():
+        fr = [pd.read_pickle(CK / f"sched_{p}_{key}.pkl") for p in ("sched_cpu", "sched_gpu")
+              if (CK / f"sched_{p}_{key}.pkl").exists()]
+        m = fr[0]
+        for g in fr[1:]:
+            m = m.merge(g[keys + [c for c in cols if c in g]], on=keys, how="inner", validate="one_to_one")
+            assert len(m) == len(fr[0]) == len(g), "scheduler forecast sets do not align"
+        out[key] = m[keys + cols + ["rain_obs", "rs_obs"]]
+    pickle.dump({"val": out["val"], "test": out["test"],
+                 "oof": pd.concat([out[f"oof{y}"] for y in range(2015, 2022)], ignore_index=True)},
+                open(OUT / "scheduler_forecasts_operational.pkl", "wb"))
+
+
+steps = {"all": ["cpu", "gpu", "select", "sched_cpu", "sched_gpu", "final"]}.get(PART, [PART])
+for st in steps:
+    if st in ("cpu", "gpu"):
+        part_run(st)
+    elif st == "select":
+        part_select()
+    elif st in ("sched_cpu", "sched_gpu"):
+        part_sched(st)
+if "final" not in steps:
+    sys.exit(0)
+merge_sched()
+selection = json.load(open(SEL_PATH))
 
 
 # ---------------- metrics

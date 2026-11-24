@@ -8,6 +8,9 @@ from __future__ import annotations
 
 import itertools
 import json
+import os
+import pickle
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -23,6 +26,8 @@ LEADS = range(1, 8)
 TRAIN = ("2015-01-01", "2021-12-31")
 VAL = ("2022-01-01", "2023-12-31")
 TEST = ("2024-01-01", "2025-12-31")
+# XGBoost device (docs/DECISION_LOG.md D-001): "cpu" (default, original) or "cuda" (Colab T4)
+XGB_DEVICE = os.environ.get("SI_XGB_DEVICE", "cpu")
 
 # predictor groups by source -> latency key
 ERA5L_COLS = ["rain_era5", "tmax", "tmin", "tdew", "rh", "u10", "sm_0_to_7cm", "sm_7_to_28cm"]
@@ -92,12 +97,13 @@ def make_model(target: str, name: str, hp: dict):
         if name == "rf":
             return RandomForestClassifier(n_estimators=300, n_jobs=-1, random_state=SEED, **hp)
         return XGBClassifier(n_estimators=400, subsample=0.8, colsample_bytree=0.8, n_jobs=-1, random_state=SEED,
-                             eval_metric="logloss", **hp)
+                             eval_metric="logloss", tree_method="hist", device=XGB_DEVICE, **hp)
     if name == "ridge":
         return make_pipeline(StandardScaler(), Ridge(**hp))
     if name == "rf":
         return RandomForestRegressor(n_estimators=300, n_jobs=-1, random_state=SEED, **hp)
-    return XGBRegressor(n_estimators=400, subsample=0.8, colsample_bytree=0.8, n_jobs=-1, random_state=SEED, **hp)
+    return XGBRegressor(n_estimators=400, subsample=0.8, colsample_bytree=0.8, n_jobs=-1, random_state=SEED,
+                        tree_method="hist", device=XGB_DEVICE, **hp)
 
 
 def score(target, y, p):
@@ -133,10 +139,21 @@ def build_design(sites: dict[str, pd.DataFrame], lead: int, lat_e5l: int, lat_po
 META_COLS = ["y_amt", "y_occ", "y_rs", "persist_rs", "persist_amt", "site", "issue", "target_date", "lead"]
 
 
-def run(sites: dict[str, pd.DataFrame], lat_e5l: int, lat_pow: int, log=print):
-    """Validation grid search per target/model family at leads 1, 3 (selection pooled), then test evaluation."""
+def run(sites: dict[str, pd.DataFrame], lat_e5l: int, lat_pow: int, log=print, families: set[str] | None = None,
+        baselines: bool = True, ckpt_dir: Path | None = None, tag: str = ""):
+    """Validation grid search per target/model family, then test evaluation (refit on 2015-2023).
+    families: restrict to these model families (None = all); baselines: include clim/persist predictions.
+    ckpt_dir: if given, each lead is checkpointed and skipped on resume (the computation per lead is unchanged)."""
     selected, preds, val_table = {}, [], []
+    fams = lambda target: [f for f in MODEL_GRID[target] if families is None or f in families]  # noqa: E731
     for lead in LEADS:
+        ck = Path(ckpt_dir) / f"run_{tag}_lead{lead}.pkl" if ckpt_dir else None
+        if ck is not None and ck.exists():
+            c = pickle.load(open(ck, "rb"))
+            selected.update(c["selected"]); preds += c["preds"]; val_table += c["val"]
+            log(f"lead {lead}: loaded checkpoint {ck.name}")
+            continue
+        n_p, n_v, sel_lead = len(preds), len(val_table), {}
         D = build_design(sites, lead, lat_e5l, lat_pow, TRAIN[1])
         Xcols = [c for c in D.columns if c not in META_COLS]
         ok = D[Xcols + ["y_amt", "y_rs"]].notna().all(axis=1)
@@ -144,7 +161,8 @@ def run(sites: dict[str, pd.DataFrame], lat_e5l: int, lat_pow: int, log=print):
         va = ok & (D.issue >= VAL[0]) & (D.target_date <= VAL[1])
         for target in ("occ", "amt", "rs"):
             y = D[f"y_{target}"]
-            for fam, grid in MODEL_GRID[target].items():
+            for fam in fams(target):
+                grid = MODEL_GRID[target][fam]
                 best = None
                 for hp in grid:
                     m = make_model(target, fam, hp).fit(D.loc[tr, Xcols], y[tr].astype(int) if target == "occ" else y[tr])
@@ -154,6 +172,7 @@ def run(sites: dict[str, pd.DataFrame], lat_e5l: int, lat_pow: int, log=print):
                     if best is None or sc < best[0]:
                         best = (sc, hp)
                 selected[(lead, target, fam)] = best
+                sel_lead[(lead, target, fam)] = best
         log(f"lead {lead}: validation done")
         # refit selected configs on train+val, predict test
         D2 = build_design(sites, lead, lat_e5l, lat_pow, VAL[1])
@@ -164,24 +183,30 @@ def run(sites: dict[str, pd.DataFrame], lat_e5l: int, lat_pow: int, log=print):
         for target in ("occ", "amt", "rs"):
             y = D2[f"y_{target}"]
             obs = y[te].to_numpy()
-            out = {"clim": D2.loc[te, f"clim_{target}"].to_numpy()}
-            if target == "rs":
-                out["persist"] = D2.loc[te, "persist_rs"].to_numpy()
-            if target == "amt":
-                out["persist"] = D2.loc[te, "persist_amt"].to_numpy()
-            if target == "occ":
-                out["persist"] = (D2.loc[te, "persist_amt"] >= WET).astype(float).to_numpy()
-            for fam in MODEL_GRID[target]:
+            out = {}
+            if baselines:
+                out["clim"] = D2.loc[te, f"clim_{target}"].to_numpy()
+                if target == "rs":
+                    out["persist"] = D2.loc[te, "persist_rs"].to_numpy()
+                if target == "amt":
+                    out["persist"] = D2.loc[te, "persist_amt"].to_numpy()
+                if target == "occ":
+                    out["persist"] = (D2.loc[te, "persist_amt"] >= WET).astype(float).to_numpy()
+            for fam in fams(target):
                 hp = selected[(lead, target, fam)][1]
                 m = make_model(target, fam, hp).fit(D2.loc[trv, Xcols], y[trv].astype(int) if target == "occ" else y[trv])
                 out[fam] = (m.predict_proba(D2.loc[te, Xcols])[:, 1] if target == "occ" else m.predict(D2.loc[te, Xcols]))
             for fam, p in out.items():
                 preds.append(base.assign(target=target, model=fam, pred=np.clip(p, 0, None), obs=obs))
+        if ck is not None:
+            tmp = ck.with_suffix(".tmp")
+            pickle.dump({"selected": sel_lead, "preds": preds[n_p:], "val": val_table[n_v:]}, open(tmp, "wb"))
+            os.replace(tmp, ck)
     return pd.concat(preds, ignore_index=True), pd.DataFrame(val_table), selected
 
 
 def predict_period(sites: dict[str, pd.DataFrame], lat_e5l, lat_pow: int, fam: dict, hp: dict,
-                   train_years: list[int], pred_years: list[int]) -> pd.DataFrame:
+                   train_years: list[int], pred_years: list[int], targets=("occ", "amt", "rs")) -> pd.DataFrame:
     """Fit the chosen family/hyper-parameters (per target and lead) on issue days whose target date lies in
     train_years and predict all issue days whose target lies in pred_years. Climatology uses train_years only.
     Returns wide table: site, issue, target_date, lead, p_wet, amt_pred, rs_pred, rain_obs, rs_obs."""
@@ -196,6 +221,8 @@ def predict_period(sites: dict[str, pd.DataFrame], lat_e5l, lat_pow: int, fam: d
         pr = ok & ty.isin(pred_years) & D.issue.dt.year.isin(pred_years + [min(pred_years) - 1])
         res = D.loc[pr, ["site", "issue", "target_date", "lead"]].copy()
         for target, col in (("occ", "p_wet"), ("amt", "amt_pred"), ("rs", "rs_pred")):
+            if target not in targets:
+                continue
             y = D[f"y_{target}"]
             m = make_model(target, fam[target], hp[(lead, target)]).fit(
                 D.loc[tr, Xcols], y[tr].astype(int) if target == "occ" else y[tr])
