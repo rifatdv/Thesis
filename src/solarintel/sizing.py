@@ -1,10 +1,12 @@
 """Solar pumping system sizing (training years only).
 
-Design daily volume V_d (m3/d, gross) = max( peak 15-day mean of the crop's net requirement Kc*ET0 + SP divided by
-eta_app [no rainfall credit, conventional design], land-preparation volume / prep days ).
+Design daily volume V_d (m3/d, gross) = peak 15-day mean of the crop's net requirement Kc*ET0 + SP divided by
+eta_app [no rainfall credit; conventional crop-based design]. Land preparation is evaluated separately as the number
+of days the sized system needs to deliver the land-preparation volume.
 Analytical (conventional) design:  P_pv = E_hyd / (eta_sub * PSH * PR),  E_hyd = rho g H V_d / 3.6e6
 Simulation-based design: smallest whole number of modules N such that the hourly PV-pump simulation delivers
-V_d on >= `reliability` of the design-season days of the training years. The pump is matched to the array:
+7 x V_d over 7 consecutive days in >= `reliability` of the 7-day windows ending on design-season days of the training
+years (the paddy storage buffers day-to-day variability). The pump is matched to the array:
 rated electrical input = pump_ratio * N * P_module, BEP flow from the hydraulic identity at the design head.
 """
 from __future__ import annotations
@@ -76,8 +78,9 @@ def size_system(v_design: float, v_crop: float, v_prep: float, p_module_w: pd.Se
     while lo <= hi:                                           # capacity is monotone in N -> bisection
         mid = (lo + hi) // 2
         pump = pump_for_array(mid, module_w, head_static_m, friction_m, eta_max)
-        cap = daily_capacity(p_module_w, mid, pump)[0].reindex(design_days)
-        rel = float((cap >= v_design).mean())
+        cap = daily_capacity(p_module_w, mid, pump)[0]
+        cap7 = cap.rolling(7).sum().reindex(design_days)      # paddy storage buffers day-to-day variability
+        rel = float((cap7 >= 7 * v_design).mean())
         if rel >= reliability:
             best, hi = (mid, pump, rel), mid - 1
         else:

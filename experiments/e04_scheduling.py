@@ -129,7 +129,7 @@ sens_specs = {
     "pump eta=0.55": dict(sys_kw={"eta_max": 0.55}), "pump eta=0.80": dict(sys_kw={"eta_max": 0.80}),
     "PV x0.6": dict(pv=0.6), "PV x0.8": dict(pv=0.8), "PV x1.2": dict(pv=1.2),
     "S+P=1.5": dict(soil_kw={"sp_mm_d": 1.5}), "S+P=5": dict(soil_kw={"sp_mm_d": 5.0}),
-    "soil Zr=0.8 m": dict(soil_kw={"zr_mm": 800.0}),
+    "soil Zr=0.3 m": dict(soil_kw={"zr_mm": 300.0}), "soil Zr=0.8 m": dict(soil_kw={"zr_mm": 800.0}),
     "eta_app=0.65": dict(eta_app=0.65), "eta_app=0.95": dict(eta_app=0.95),
     "forecast=climatology": dict(fc="clim"), "rain forecast x0.5": dict(fc_scale_rain=0.5),
     "rain forecast x1.5": dict(fc_scale_rain=1.5),

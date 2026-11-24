@@ -1,0 +1,5 @@
+Site,ERA5 vs CHIRPS v3: r,NASA POWER vs CHIRPS v3: r,NASA POWER vs ERA5: r,ERA5 vs CHIRPS v3: bias (%),NASA POWER vs CHIRPS v3: bias (%),NASA POWER vs ERA5: bias (%)
+Porsha,0.89,0.92,0.94,1.46,10.84,9.24
+Niamatpur,0.89,0.93,0.93,-1.3,11.87,13.34
+Naogaon Sadar,0.88,0.94,0.93,4.11,6.29,2.09
+Atrai,0.91,0.94,0.93,3.81,1.97,-1.78

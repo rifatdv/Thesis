@@ -34,7 +34,7 @@ rows = []
 for s in SITES:
     for sn in SEASONS:
         for y in YEARS:
-            season, inp, soil = build_inputs(s, sn, y, BIG, None, None, oracle=True)
+            season, inp, soil = build_inputs(s, sn, y, BIG, None, None, oracle=True, use_prep_window=False)
             for strat in ("AWD", "FIXED"):
                 m, tr = simulate(season, inp, Strategy(strat), soil, dec)
                 rows.append({"site": s, "season": sn, "year": y, "strategy": strat, **m,
@@ -70,12 +70,23 @@ for s in SITES:
         crop = np.nanmean(np.array(crop), axis=0)
         v_crop = float(pd.Series(crop).rolling(15).mean().max()) / 1000 * C.AREA_M2 / C.ETA_APP
         v_prep = float(np.mean(prep))
-        v_d = max(v_crop, v_prep)
+        v_d = v_crop   # conventional crop-based design; land preparation reported separately (see prep_days_needed)
         ddays = pd.DatetimeIndex(np.concatenate(days))
         for gw in (6.0, 12.0, 18.0, 25.0):
             hs = gw + C.DRAWDOWN_M
             r = size_system(v_d, v_crop, v_prep, pmod, poa_d, ddays, hs, C.FRICTION_M, C.ETA_PUMP_MAX, C.MODULE_W)
             row = {"site": s, "season": sn, "gw_depth_m": gw, "tdh_m": hs + C.FRICTION_M, **r.__dict__}
+            # days the sized system needs to deliver the (mean training-year) land-preparation volume
+            pmp = pump_for_array(r.n_modules, C.MODULE_W, hs, C.FRICTION_M, C.ETA_PUMP_MAX)
+            capd = daily_capacity(pmod, r.n_modules, pmp)[0]
+            prep_vol = v_prep * season.prep_days
+            dd = []
+            for y in TRAIN_YEARS:
+                _, st0, _, _ = season_window(sn, y)
+                c = capd.loc[st0: st0 + pd.Timedelta(days=60)].cumsum()
+                dd.append(int((c < prep_vol).sum()) + 1)
+            row["prep_volume_m3"] = prep_vol
+            row["prep_days_needed_median"] = float(np.median(dd))
             siz.append(row)
             if gw == C.GW_DEPTH_M:
                 design[(s, sn)] = row
@@ -84,8 +95,22 @@ siz.round(3).to_csv(T / "e03_sizing.csv", index=False)
 system = {}
 for s in SITES:
     best = max((design[(s, sn)] for sn in SEASONS), key=lambda r: r["n_modules"])
+    # land-preparation window per season = days the governing system needs (training-year median), min 7 d
+    sysm = System(int(best["n_modules"]), C.GW_DEPTH_M + C.DRAWDOWN_M)
+    pmp = pump_for_array(sysm.n_modules, C.MODULE_W, sysm.head_static_m, C.FRICTION_M, C.ETA_PUMP_MAX)
+    capd = daily_capacity(pv_module(s)["p_module_w"], sysm.n_modules, pmp)[0]
+    prep_days = {}
+    for sn in SEASONS:
+        vol = design[(s, sn)]["prep_volume_m3"]
+        dd = []
+        for y in TRAIN_YEARS:
+            _, st0, _, _ = season_window(sn, y)
+            c = capd.loc[st0: st0 + pd.Timedelta(days=60)].cumsum()
+            dd.append(int((c < vol).sum()) + 1)
+        prep_days[sn] = int(max(C.PREP_DAYS, np.median(dd)))
     system[s] = {"n_modules": int(best["n_modules"]), "kwp": best["kwp"], "governing_season": best["season"],
-                 "pump_kw": best["pump_kw"], "q_bep_m3h": best["q_bep_m3h"], "head_static_m": C.GW_DEPTH_M + C.DRAWDOWN_M}
+                 "pump_kw": best["pump_kw"], "q_bep_m3h": best["q_bep_m3h"], "head_static_m": C.GW_DEPTH_M + C.DRAWDOWN_M,
+                 "prep_days": prep_days}
 json.dump(system, open(ROOT / "models" / "system_design.json", "w"), indent=1)
 
 # ---------------- 3. figures

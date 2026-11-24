@@ -1,0 +1,17 @@
+site,pair,monthly_r,bias_pct,n_months
+Porsha,rain_power vs chirps,0.92,10.837,132
+Porsha,rain_era5 vs chirps,0.887,1.464,132
+Porsha,rain_power vs rain_era5,0.935,9.238,132
+Porsha,daily rain_power vs rain_ref,0.701,,4018
+Niamatpur,rain_power vs chirps,0.926,11.867,132
+Niamatpur,rain_era5 vs chirps,0.886,-1.297,132
+Niamatpur,rain_power vs rain_era5,0.932,13.337,132
+Niamatpur,daily rain_power vs rain_ref,0.692,,4018
+Naogaon Sadar,rain_power vs chirps,0.935,6.289,132
+Naogaon Sadar,rain_era5 vs chirps,0.884,4.11,132
+Naogaon Sadar,rain_power vs rain_era5,0.931,2.093,132
+Naogaon Sadar,daily rain_power vs rain_ref,0.682,,4018
+Atrai,rain_power vs chirps,0.936,1.967,132
+Atrai,rain_era5 vs chirps,0.907,3.813,132
+Atrai,rain_power vs rain_era5,0.934,-1.778,132
+Atrai,daily rain_power vs rain_ref,0.679,,4018

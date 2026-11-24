@@ -1,0 +1,88 @@
+# Decision and Deviation Log
+
+Changes made after protocol registration (`research/PROTOCOL.md`, 2026-11-24). Each entry was recorded
+**before** the affected experiment was run. Entries are never deleted; superseded entries are marked.
+
+---
+
+## D-001 — Execution hardware, numerical precision and environment (2026-11-24)
+
+**Status:** approved by the author (2026-11-24); recorded before any forecasting model was trained and before
+any LLM evaluation run. At the time of recording, no experiment output existed (`results/tables/` empty, no
+`results/llm/`, no `results/forecast/`).
+
+**Reason:** compute time. The Qwen2.5-1.5B evaluation (48 bilingual runs, up to 4 generation rounds each) is
+slow on the local CPU; XGBoost training is the GPU-accelerable part of the forecasting grid.
+
+### Original (as written in code/protocol before this entry)
+| Component | Original configuration |
+|---|---|
+| All forecasting models (logistic, ridge, RF, XGBoost) | Local CPU (Intel, 8 logical cores), XGBoost `tree_method=hist` on CPU |
+| Qwen2.5-1.5B-Instruct inference (`advisor.LocalLLM`, `e05_llm.py`) | Local CPU, **bfloat16**, greedy decoding |
+| Environment | Windows 11, `F:\Solar-Intelligence\.venv`: Python 3.12.10, numpy 2.5.5, pandas 3.1.1, scikit-learn 1.9.1, xgboost 3.4.1, transformers 5.24.0, torch 2.15.0+cpu, scipy 1.18.1, matplotlib 3.11.2, pymupdf 2.1 |
+
+### Changed configuration
+| Component | New configuration |
+|---|---|
+| XGBoost (classification and regression; validation grid, test refits, scheduler forecast sets) | Google Colab, NVIDIA Tesla T4 (16 GB, compute capability 7.5), CUDA 13.0, `device="cuda"`, `tree_method=hist` |
+| Qwen2.5-1.5B-Instruct inference | Colab T4 GPU, **float16**, greedy decoding (unchanged), same model revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`, `model.safetensors` SHA-256 `dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee`, verified identical to the local copy |
+| Logistic regression, ridge, random forest | Unchanged: local CPU |
+| Simulation, sizing, SS-MPC scheduling, preprocessing, EDA, statistics | Unchanged: local CPU |
+| Colab environment | Isolated venv `/content/si-venv` (created by `colab/setup_env.sh`): Python **3.12.3** (local 3.12.10), numpy 2.5.5, pandas 3.1.1, scikit-learn 1.9.1, xgboost 3.4.1, transformers 5.24.0 (all identical to local), **torch 2.14.1+cu130** (local 2.15.0+cpu; no CUDA 13.0 wheel of 2.15.0 exists on the PyTorch index, checked 2026-11-24). Driver 580.82.07, CUDA 13.0. Notebook kernel packages left at Colab defaults. Exact versions are written to `logs/colab_environment*.json`. |
+
+### Consequences (stated, not assumed away)
+- **The GPU/FP16 configurations are not numerically identical to the CPU/BF16 configurations.** GPU `hist`
+  XGBoost uses different floating-point summation order and histogram construction from the CPU implementation;
+  predictions and hence validation scores and model selection can differ slightly. FP16 and BF16 have different
+  mantissa/exponent precision, and GPU kernels differ from CPU kernels, so greedy-decoded LLM text can differ token-by-token from what the CPU/BF16 setup would produce.
+- No CPU-versus-GPU equivalence is claimed. All reported XGBoost and LLM results are results of the GPU
+  configuration and are labelled as such in the thesis (Methodology: experimental setup; Limitations).
+- Seeds (`SEED = 20261124`), hyper-parameter grids, features, data splits (train 2015–2021, validation
+  2022–2023, test 2024–2025), metrics and the test set are unchanged.
+- Design matrices are built with the same code and pinned library versions on both machines; this does not by
+  itself guarantee bit-identical inputs across operating systems and is not claimed to.
+
+### Implementation
+- `src/solarintel/forecast.py`: XGBoost device read from environment variable `SI_XGB_DEVICE` (default `cpu`).
+- `src/solarintel/advisor.py`: LLM device/dtype read from `SI_LLM_DEVICE` (default `cpu`) and `SI_LLM_DTYPE`
+  (default `bfloat16`); the configuration used is stored in every LLM run record.
+- Defaults reproduce the original configuration; the Colab runner sets `SI_XGB_DEVICE=cuda`,
+  `SI_LLM_DEVICE=cuda`, `SI_LLM_DTYPE=float16`.
+
+## D-002 — File transfer and checksums (2026-11-24)
+Project files move between `F:\Solar-Intelligence` and Google Drive (`MyDrive/Solar-Intelligence`) through
+Google Drive for Desktop. Every transferred file is verified by SHA-256 against a manifest
+(`logs/transfer_manifest_*.json`). Credentials, `.env` files, API keys, the HF cache and `.venv` are never synced.
+
+## D-2A-001 — Crop calendars from BAMIS instead of BRRI (2026-11-24, session 2a)
+BRRI Rice Knowledge Bank pages contained injected spam and no variety content at retrieval; the official BAMIS crop-weather calendars (Rajshahi region, including Naogaon) were used for transplanting, heading, flowering and harvest weeks. Decided before any model training.
+
+## D-2A-002 — Data substitutions forced by availability (2026-11-24, session 2a)
+Open-Meteo's ERA5-Land archive returns null precipitation, radiation and wind, so ERA5 (0.25°) supplies rainfall timing and wind. SoilGrids 'latest' has no water-retention layers (HTTP 404), so θwp/θfc/θsat come from Saxton & Rawls (2006). SMAP (Earthdata login), BWDB (login) and BMDA (DNS failure) are unavailable, so groundwater depth is a scenario. Reference rainfall = ERA5 daily timing rescaled to CHIRPS v3 monthly totals.
+
+## D-2A-003 — Operational forecast setting (2026-11-24, session 2a)
+ERA5-Land has a 2–3-month release delay (Muñoz-Sabater et al. 2021), so it is excluded from operational predictors; NASA POWER predictors are lagged 3 days ("within several days", POWER methodology page). The idealised setting (all predictors, latency 0) is kept as an upper bound.
+
+## D-2A-004 — Root-zone depth 0.5 m (2026-11-24, session 2a)
+Zr changed from 0.3 m (assumption) to 0.5 m, the lower bound of the FAO-56 Table 22 rice rooting depth, before any simulation run. Sensitivity covers 0.3 and 0.8 m.
+
+## D-2A-005 — Sizing criterion: 7-day-window reliability (2026-11-24, session 2a)
+Made after seeing training-year (2015–2021) sizing output only; no validation or test outcome existed. The daily criterion (V_d on ≥90 % of design days) was infeasible because near-zero-PV overcast days occur regardless of array size; paddy storage (~70 mm between the refill target and the AWD threshold) buffers several days. New criterion: 7-day cumulative PV-limited capacity ≥ 7·V_d in ≥90 % of 7-day windows of design-season days.
+
+## D-2A-006 — Land preparation excluded from the design volume (2026-11-24, session 2a)
+Made after seeing training-year sizing output only. Including land preparation in V_d (saturating 0.5 m and ponding 50 mm within 7 days) gave about 18 kWp/ha, roughly 10× typical Bangladeshi practice, because it ignores staggered preparation. V_d is now the conventional crop-based peak (15-day mean of Kc·ET0+SP over η_app). The days the sized system needs to complete land preparation are reported separately. In simulation, land preparation still uses the same rule and capacity for all strategies.
+
+## D-6B-003 — Review of D-2A-005/006 sizing changes (2026-11-24, session 6b)
+Reviewed the diff of `src/solarintel/sizing.py` and the 2a rationale. Both changes were made after training-year sizing
+outputs were seen, with no validation or test outcome computed; the thesis must disclose them as post-hoc design choices.
+Open checks before final sizing results are used: (1) `size_system` uses bisection, which assumes reliability is
+monotone in N. A full scan for the old daily criterion (Niamatpur, Aus/Aman, 12/18/25 m) was monotone, but this has not
+been verified for the 7-day criterion. (2) The simulation keeps a 7-day land-preparation window, while the sized
+system needs a median of 17–18 days for Boro land preparation. The resulting prep shortfall must be reported and must
+be identical across strategies. (3) The 18/25 m sensitivity cases should report infeasibility explicitly, not raise.
+
+## D-2A-007 — Land-preparation window per site-season (2026-11-24, session 2a)
+Responds to the open checks in D-6B-003. Decided before any scheduling (validation or test) run existed, using training-year (2015–2021) sizing outputs only.
+- Monotonicity: daily PV-limited capacity scales exactly linearly with the number of modules (pump sized to the array; doubling N doubles capacity at static heads of 9, 15, 21 and 28 m), so the bisection under the 7-day criterion is valid.
+- Feasibility: all 48 sizing cases (4 sites × 3 seasons × groundwater 6/12/18/25 m) are feasible (minimum reliability 0.901); no infeasibility was suppressed.
+- Land-preparation window: the simulation window is now max(7 d, training-year median days the site's governing system needs to deliver the land-preparation volume), stored in models/system_design.json. Result: Aus 7, Aman 8, Boro 11 days at all four sites. The 17–18 days quoted earlier referred to the smaller Boro-only array (11 modules); the governing array is 19 modules (Aus). Identical for all strategies. The unconstrained requirement runs keep the standard 7-day window (no circularity).

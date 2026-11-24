@@ -61,8 +61,23 @@ def cap_map(site: str, sysm: System) -> IsotonicRegression:
     return IsotonicRegression(out_of_bounds="clip").fit(j["rs_power"], j["cap"])
 
 
-def season_window(name: str, year: int):
+@lru_cache(maxsize=1)
+def _prep_days() -> dict:
+    """Per-site, per-season land-preparation window from models/system_design.json (written by e03)."""
+    import json
+    f = ROOT / "models" / "system_design.json"
+    if not f.exists():
+        return {}
+    d = json.loads(f.read_text())
+    return {(s, sn): v for s, r in d.items() for sn, v in r.get("prep_days", {}).items()}
+
+
+def season_window(name: str, year: int, site: str | None = None):
+    from dataclasses import replace
     s, tp = C.season(name, year)
+    pd_ = _prep_days().get((site, name)) if site else None
+    if pd_:
+        s = replace(s, prep_days=int(pd_))
     tp = pd.Timestamp(tp)
     start = tp - pd.Timedelta(days=s.prep_days)
     return s, start, tp, tp + pd.Timedelta(days=s.field_days)
@@ -79,8 +94,9 @@ def initial_storage(site: str, date: pd.Timestamp, soil) -> float:
 
 def build_inputs(site: str, season_name: str, year: int, sysm: System, fc_table: pd.DataFrame | None,
                  pool: AnalogPool | None, n_scen: int = 20, soil_kw: dict | None = None, eta_app: float = C.ETA_APP,
-                 budget_m3: float = np.inf, oracle: bool = False, fc_scale_rain: float = 1.0):
-    season, start, tp, end = season_window(season_name, year)
+                 budget_m3: float = np.inf, oracle: bool = False, fc_scale_rain: float = 1.0,
+                 use_prep_window: bool = True):
+    season, start, tp, end = season_window(season_name, year, site if use_prep_window else None)
     soil = soil_params(site, **(soil_kw or {}))
     d = site_daily(site)
     dates = pd.date_range(start, end - pd.Timedelta(days=1))

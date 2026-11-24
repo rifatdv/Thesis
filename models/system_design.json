@@ -1,0 +1,54 @@
+{
+ "Porsha": {
+  "n_modules": 19,
+  "kwp": 7.6060799999999995,
+  "governing_season": "Aus",
+  "pump_kw": 6.845472000000001,
+  "q_bep_m3h": 87.4154600309454,
+  "head_static_m": 15.0,
+  "prep_days": {
+   "Aus": 7,
+   "Aman": 8,
+   "Boro": 11
+  }
+ },
+ "Niamatpur": {
+  "n_modules": 19,
+  "kwp": 7.6060799999999995,
+  "governing_season": "Aus",
+  "pump_kw": 6.845472000000001,
+  "q_bep_m3h": 87.4154600309454,
+  "head_static_m": 15.0,
+  "prep_days": {
+   "Aus": 7,
+   "Aman": 8,
+   "Boro": 11
+  }
+ },
+ "Naogaon Sadar": {
+  "n_modules": 19,
+  "kwp": 7.6060799999999995,
+  "governing_season": "Aus",
+  "pump_kw": 6.845472000000001,
+  "q_bep_m3h": 87.4154600309454,
+  "head_static_m": 15.0,
+  "prep_days": {
+   "Aus": 7,
+   "Aman": 8,
+   "Boro": 11
+  }
+ },
+ "Atrai": {
+  "n_modules": 19,
+  "kwp": 7.6060799999999995,
+  "governing_season": "Aus",
+  "pump_kw": 6.845472000000001,
+  "q_bep_m3h": 87.4154600309454,
+  "head_static_m": 15.0,
+  "prep_days": {
+   "Aus": 7,
+   "Aman": 8,
+   "Boro": 11
+  }
+ }
+}
