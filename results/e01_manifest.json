@@ -1,0 +1,21 @@
+{
+ "experiment": "e01_forecast",
+ "test_years": [
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "seed": 20261124,
+ "git": "1f2d1f7",
+ "rows": 309078,
+ "runtime_s": 374.6,
+ "data": "data/raw/nasa_power/power_daily_2001_2025.json"
+}
