@@ -1,8 +1,0 @@
-Quantity,Value
-Template explanations generated (EN + BN),6600
-Unsupported numbers in template explanations,0
-Adversarial substitutions injected,3350
-Substitutions detected,3335
-Detection rate (%),99.55
-Substitutions equal to another legitimate number,15
-Detection rate excluding such collisions (%),100.00
