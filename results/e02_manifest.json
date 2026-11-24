@@ -1,0 +1,20 @@
+{
+ "experiment": "e02_scheduling",
+ "git": "943b6e7",
+ "years": [
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "design_kwp": 3.3795456685856835,
+ "forecast_file": "results/e01_forecasts.pkl",
+ "runtime_s": 228.8
+}

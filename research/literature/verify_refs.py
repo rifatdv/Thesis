@@ -41,7 +41,6 @@ CANDIDATES = {
     "lampayan2015awd": ("10.1016/j.fcr.2014.10.013", "rice", "AWD adoption"),
     "norton2017awd": ("10.1016/j.fcr.2017.01.016", "rice", "AWD Bangladesh Boro physiology"),
     "acharjee2017boro": ("10.1016/j.agwat.2017.09.008", "rice", "Boro water requirement NW Bangladesh climate"),
-    "mainuddin2015irrigation": ("10.1007/s00271-014-0451-4", "rice", "dry-season irrigation requirement Bangladesh"),
     "mojid2019water": ("10.3390/w11061182", "gw", "groundwater trend NW Bangladesh"),
     "shamsudduha2009": ("10.5194/hess-13-2373-2009", "gw", "groundwater dynamics Bangladesh"),
     "swrm2016barind": ("10.1007/s40899-016-0057-4", "gw", "groundwater decline NW Bangladesh trend"),
@@ -62,6 +61,14 @@ CANDIDATES = {
     "virtanen2020scipy": ("10.1038/s41592-019-0686-2", "sw", "SciPy"),
     "harris2020numpy": ("10.1038/s41586-020-2649-2", "sw", "NumPy"),
     "huangfu2018highs": ("10.1007/s12532-017-0130-5", "sw", "HiGHS LP solver"),
+    "wang2009forecast": ("10.1061/(ASCE)0733-9496(2009)135:5(364)", "sched", "weather forecasts in irrigation scheduling"),
+    "mccarthy2013control": ("10.1007/s00271-011-0313-1", "sched", "advanced process control of irrigation"),
+    "campana2013dynamic": ("10.1016/j.apenergy.2012.12.073", "pump", "dynamic PV pumping model with water demand"),
+    "hamidat2003": ("10.1016/S0960-1481(02)00058-7", "pump", "PV pumping small-scale irrigation"),
+    "yang2018forecasting": ("10.1016/j.solener.2017.11.023", "ml", "solar irradiance forecasting review"),
+    "kamilaris2018deep": ("10.1016/j.compag.2018.02.016", "ml", "deep learning in agriculture survey"),
+    "liakos2018ml": ("10.3390/s18082674", "ml", "ML in agriculture review"),
+    "tuong2005fields": ("10.1626/pps.8.231", "rice", "water productivity irrigated rice"),
 }
 
 # Authoritative sources without DOIs (verified by URL, hand-written BibTeX).
@@ -108,6 +115,15 @@ NON_DOI = r"""
   year = {2025},
   howpublished = {\url{https://open-meteo.com/en/docs/historical-weather-api}},
   note = {Data licensed CC BY 4.0. Accessed 2026-11-24}
+}
+@misc{balaguer2024rag,
+  author = {Angels Balaguer and Vinamra Benara and Renato Luiz de Freitas Cunha and Roberto de M. Estevão Filho and Todd Hendry and Daniel Holstein and Jennifer Marsman and Nick Mecklenburg and Sara Malvar and Leonardo O. Nunes and Rafael Padilha and Morris Sharp and Bruno Silva and Swati Sharma and Vijay Aski and Ranveer Chandra},
+  title = {{RAG} vs Fine-tuning: Pipelines, Tradeoffs, and a Case Study on Agriculture},
+  year = {2024},
+  eprint = {2401.08406},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2401.08406},
+  note = {Preprint; metadata from arXiv API}
 }
 @book{wilks2011,
   author = {Wilks, Daniel S.},
