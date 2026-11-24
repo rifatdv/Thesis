@@ -17,7 +17,7 @@ acharjee2017,verified,2017,Acharjee,Future changes in water requirements of Boro
 shahid2011,verified,2010,Shahid,Impact of climate change on irrigation water demand of dry season Boro rice in northwest Bangladesh,Climatic Change,10.1007/s10584-010-9895-5,0
 boro_decline,verified,2017,Acharjee,Declining trends of water requirements of dry season Boro rice in the north-west Bangladesh,Agricultural Water Management,10.1016/j.agwat.2016.11.014,0
 cao2019,verified,2019,Cao,Irrigation scheduling of paddy rice using short-term weather forecast data,Agricultural Water Management,10.1016/j.agwat.2018.10.046,0
-chen2021dqn,verified,2019,Cao,Irrigation scheduling of paddy rice using short-term weather forecast data,Agricultural Water Management,10.1016/j.agwat.2018.10.046,0
+chen2021dqn,verified,2021,Chen,A reinforcement learning approach to irrigation decision-making for rice using weather forecasts,Agricultural Water Management,10.1016/j.agwat.2021.106838,249
 fagro2025,verified,2025,Hu,Analysis of cumulative precipitation forecast accuracy and its impact on rice irrigation scheduling in China,Frontiers in Agronomy,10.3389/fagro.2025.1598811,363
 shamsudduha2009,verified,2009,Shamsudduha,Recent trends in groundwater levels in a highly seasonal hydrological system: the Ganges-Brahmaputra-Meghna Delta,Hydrology and Earth System Sciences,10.5194/hess-13-2373-2009,179
 rahman2016,verified,2016,Rahman,Evaluation of spatio-temporal dynamics of water table in NW Bangladesh: an integrated approach of GIS and Statistics,Sustainable Water Resources Management,10.1007/s40899-016-0057-4,0
@@ -46,6 +46,7 @@ gneiting2007,verified,2007,Gneiting,"Strictly Proper Scoring Rules, Prediction, 
 bergmeir2012,verified,2012,Bergmeir,On the use of cross-validation for time series predictor evaluation,Information Sciences,10.1016/j.ins.2011.12.028,0
 liakos2018,verified,2018,Liakos,Machine Learning in Agriculture: A Review,Sensors,10.3390/s18082674,133
 efron1979,verified,1979,Efron,Bootstrap Methods: Another Look at the Jackknife,The Annals of Statistics,10.1214/aos/1176344552,121
+saxton2006,verified,2006,Saxton,Soil Water Characteristic Estimates by Texture and Organic Matter for Hydrologic Solutions,Soil Science Society of America Journal,10.2136/sssaj2005.0117,196
 kunsch1989,verified,1989,Kunsch,The Jackknife and the Bootstrap for General Stationary Observations,The Annals of Statistics,10.1214/aos/1176347265,144
 wang2009,verified,2009,Wang,Irrigation Scheduling—Role of Weather Forecasting and Farmers’ Behavior,Journal of Water Resources Planning and Management,10.1061/(asce)0733-9496(2009)135:5(364),323
 mccarthy2013,verified,2011,McCarthy,Advanced process control of irrigation: the current state and an analysis to aid future development,Irrigation Science,10.1007/s00271-011-0313-1,0

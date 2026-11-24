@@ -75,6 +75,7 @@ CANDIDATES = {
     "bergmeir2012": ("doi", "10.1016/j.ins.2011.12.028"),
     "liakos2018": ("doi", "10.3390/s18082674"),
     "efron1979": ("doi", "10.1214/aos/1176344552"),
+    "saxton2006": ("doi", "10.2136/sssaj2005.0117"),
     "kunsch1989": ("doi", "10.1214/aos/1176347265"),
     # scheduling and control
     "wang2009": ("doi", "10.1061/(ASCE)0733-9496(2009)135:5(364)"),

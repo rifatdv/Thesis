@@ -1,0 +1,34 @@
+{
+ "key": "saxton2006",
+ "query": [
+  "doi",
+  "10.2136/sssaj2005.0117"
+ ],
+ "retrieved_utc": "2026-11-24T07:27:17+00:00",
+ "status": "verified",
+ "doi": "10.2136/sssaj2005.0117",
+ "title": "Soil Water Characteristic Estimates by Texture and Organic Matter for Hydrologic Solutions",
+ "authors": [
+  {
+   "family": "Saxton",
+   "given": "K. E."
+  },
+  {
+   "family": "Rawls",
+   "given": "W. J."
+  }
+ ],
+ "year": 2006,
+ "container": "Soil Science Society of America Journal",
+ "volume": "70",
+ "issue": "5",
+ "pages": "1569-1578",
+ "type": "journal-article",
+ "publisher": "Wiley",
+ "crossref_abstract": "Hydrologic analyses often involve the evaluation of soil water infiltration, conductivity, storage, and plant‐water relationships. To define the hydrologic soil water effects requires estimating soil water characteristics for water potential and hydraulic conductivity using soil variables such as texture, organic matter (OM), and structure. Field or laboratory measurements are difficult, costly, and often impractical for many hydrologic analyses. Statistical correlations between soil texture, soil water potential, and hydraulic conductivity can provide estimates sufficiently accurate for many analyses and decisions. This study developed new soil water characteristic equations from the currently available USDA soil database using only the readily available variables of soil texture and OM. These equations are similar to those previously reported by Saxton et al. but include more variables and application range. They were combined with previously reported relationships for tensions and conductivities and the effects of density, gravel, and salinity to form a comprehensive predictive system of soil water characteristics for agricultural water management and hydrologic analyses. Verification was performed using independent data sets for a wide range of soil textures. The predictive system was programmed for a graphical computerized model to provide easy application and rapid solutions and is available at\n                     http://hydrolab.arsusda.gov/soilwater/Index.htm",
+ "abstract": "Hydrologic analyses often involve the evaluation of soil water infiltration, conductivity, storage, and plant‐water relationships. To define the hydrologic soil water effects requires estimating soil water characteristics for water potential and hydraulic conductivity using soil variables such as texture, organic matter (OM), and structure. Field or laboratory measurements are difficult, costly, and often impractical for many hydrologic analyses. Statistical correlations between soil texture, soil water potential, and hydraulic conductivity can provide estimates sufficiently accurate for many analyses and decisions. This study developed new soil water characteristic equations from the currently available USDA soil database using only the readily available variables of soil texture and OM. These equations are similar to those previously reported by Saxton et al. but include more variables and application range. They were combined with previously reported relationships for tensions and conductivities and the effects of density, gravel, and salinity to form a comprehensive predictive system of soil water characteristics for agricultural water management and hydrologic analyses. Verification was performed using independent data sets for a wide range of soil textures. The predictive system was programmed for a graphical computerized model to provide easy application and rapid solutions and is available at http://hydrolab.arsusda.gov/soilwater/Index.htm",
+ "openalex_id": "https://openalex.org/W2083735459",
+ "cited_by_count": 3123,
+ "is_oa": false,
+ "oa_url": null
+}

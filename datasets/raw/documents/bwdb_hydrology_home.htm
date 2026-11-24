@@ -1,0 +1,2905 @@
+	 
+	<style>
+		table {
+			font-size: 11px;
+		}
+
+		#toast-container .toast-message {
+			color: #FFFFFF !important;
+		}
+	</style>
+	<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+	<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-gb" lang="en-gb" dir="ltr">
+	<meta http-equiv="content-type" content="text/html;charset=utf-8">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+		<meta name="robots" content="index, follow" />
+		<link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon" />
+
+
+			    <!-- Bootstrap CSS -->
+	<link rel="stylesheet" type="text/css" href="css/bootstrap.min.css" />
+	<link rel="stylesheet" type="text/css" href="css/bootstrap.min.css" />
+	<link rel="stylesheet" href="css/style_5.css" type="text/css" media="screen" />
+	<link rel="stylesheet" href="css/css.css" type="text/css" media="screen" />
+	<link href="templates/gk_corporate/favicons.ico" rel="shortcut icon" type="image/x-icon" />
+	
+	<link rel="stylesheet" href="modules/mod_gk_news_image_1/css/style.css" type="text/css" />
+
+	<link rel="stylesheet" href="templates/system/css/system.css" type="text/css" />
+	<link rel="stylesheet" href="cssmenu/style.css" type="text/css" />
+	<link rel="stylesheet" href="templates/system/css/general.css" type="text/css" />
+	<link href="templates/gk_corporate/css/template_css.css" rel="stylesheet" media="all"  type="text/css" />
+	<link href="templates/gk_corporate/css/typography.css" rel="stylesheet" media="all" type="text/css" />
+	<link href="templates/gk_corporate/css/gk_stuff.css" rel="stylesheet" media="all" type="text/css" />
+	<link href="templates/gk_corporate/css/style1.css" rel="stylesheet" media="all" type="text/css" />
+	<link href="templates/gk_corporate/css/feedback.css" rel="stylesheet" media="all" type="text/css" />
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.8.1/css/all.css" rel="stylesheet" media="all" type="text/css" />
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.2/leaflet.css" rel="stylesheet" />
+
+	
+	<link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p" crossorigin="anonymous"/>
+<!-- for Slide show -->
+
+ 
+<script src="js/jquery-1.7.min.js"></script>
+
+<script src="js/jquery.easing.1.3.js"></script>
+
+<!-- end slide show -->
+<!-- For News Ticker -->
+<link href="css/ticker-style.css" rel="stylesheet" type="text/css" />
+
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.25/css/jquery.dataTables.css">
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- end News Ticker -->
+<!-- For Data Table -->
+	
+    <link href="media/css/demo_page.css" rel="stylesheet" type="text/css" />
+    <link href="media/css/demo_table.css" rel="stylesheet" type="text/css" />
+
+	<script>
+		$('span').each(function(){
+			$(this).html($(this).html().replace(/&nbsp;/gi,''));
+		});
+	</script>
+    
+    <!-- For Date Picker --->
+<link href="css/jquery-ui-1.10.1.custom.css" rel="stylesheet">
+	
+	<script src="js/jquery-ui-1.10.1.custom.js"></script>
+    
+ <!-- For Grap -->
+  <script src="grap/js/raphael-min.js"></script>
+  <script src="grap/js/morris.js"></script>
+  <script src="grap/js/prettify.js"></script>
+  <link rel="stylesheet" href="grap/css/example.css">
+  <link rel="stylesheet" href="grap/css/prettify.css">
+  <link rel="stylesheet" href="grap/css/morris.css">
+  
+  <!-- For New Pop Up-->
+ <script type="text/javascript" src="pop_up/jquery.fancybox-1.3.4.pack.js"></script>
+	<link rel="stylesheet" type="text/css" href="pop_up/jquery.fancybox-1.3.4.css" media="screen" />
+<!-- For Pie Grap -->    
+    
+    <link rel="stylesheet" href="css/jquery.jqplot.min.css" />
+
+
+<script src="https://cdn.datatables.net/1.10.25/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>	</head>
+
+	<body style="background-color: #FFFFFF;">
+		<div id="wrapper_main" style="width: 100%;">
+
+		<div class="trade" style="BORDER: 1PX SOLID #eaeaea;">
+				<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-cHD6hKqy9dQ9l83/Z3hNV3E6LLOfTnuoXYfu6VNS6pUnP8h3khWGrUZe2KR8N0jnvnz2XfB1rgBdPcNX+lD8Lw==" crossorigin="anonymous" />
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<style>
+	@import url('https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap');
+
+	.marquee-container {
+		position: relative;
+		width: 100%;
+		color: #FFFFFF;
+		padding: 5px 0;
+		overflow: hidden;
+	}
+
+	.marquee-text {
+		font-size: 16px;
+		font-weight: bold;
+		white-space: nowrap;
+		overflow: hidden;
+		animation: marquee 20s linear infinite;
+		color: white;
+	}
+
+	.first-row {
+		background: #08457B;
+	}
+
+	.login-container {
+		position: absolute;
+		top: 0px;
+		right: 20px;
+		display: flex;
+		align-items: center;
+		padding: 2px;
+	}
+
+	.date-time-container {
+		font-size: 16px;
+		color: white;
+		padding: 5px;
+		margin-left: 16px;
+		font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	}
+
+	.login-button,
+	.login-link {
+		display: inline-block;
+		background: #08457B;
+		color: #FFFFFF !important;
+		border: 1px solid #4a47a3;
+		padding: 3px 15px;
+		font-size: 12px;
+		border-radius: 3px;
+		cursor: pointer;
+		transition: all 0.3s ease;
+		text-decoration: none;
+		gap: 5px;
+	}
+
+	.login-button:hover,
+	.login-link:hover {
+		background: linear-gradient(-135deg, #4e8bf5, #4a47a3);
+		color: #fff !important;
+		text-decoration: none;
+	}
+
+	.icon {
+		margin-right: 5px;
+	}
+
+	.dropdown {
+		position: relative;
+		display: inline-block;
+	}
+
+	.dropdown-content {
+		display: none;
+		position: absolute;
+		background-color: black;
+		min-width: 160px;
+		box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+		z-index: 10000;
+		color: black;
+	}
+
+	.dropdown:hover .dropdown-content {
+		display: block;
+	}
+
+	.dropdown-content a {
+		color: black;
+		padding: 5px 5px;
+		text-decoration: none;
+		display: block;
+		font-size: small;
+	}
+
+	.dropdown-content a:hover {
+		background-color: #f1f1f1;
+		color: black;
+	}
+
+	@keyframes marquee {
+		0% {
+			transform: translateX(100%);
+		}
+
+		100% {
+			transform: translateX(-100%);
+		}
+	}
+</style>
+
+
+<div class="row first-row">
+	<div class="col-2">
+		<div class="date-time-container"></div>
+	</div>
+	<div class="col-8">
+		<div class="marquee-container">
+			<div class="marquee-text" id="marquee-text"></div>
+		</div>
+	</div>
+	<div class="col-2">
+		<div class="login-container">
+							<div style="z-index:10000px;">
+					<a href="index.php?pagetitle=registration" class="login-button">
+						<i class="fas fa-user-plus icon"></i> Sign Up
+					</a>
+					<a href="?pagetitle=login" class="login-button">
+						<i class="fas fa-sign-in-alt icon"></i> Sign In
+					</a>
+				</div>
+					</div>
+	</div>
+</div>
+
+<script>
+	const noticesString = "";
+	const notices = noticesString.split('#');
+	let currentNoticeIndex = 0;
+
+	function updateMarquee() {
+		const marqueeText = document.getElementById('marquee-text');
+		marqueeText.textContent = notices[currentNoticeIndex];
+		marqueeText.style.animation = 'none'; // Reset animation
+		marqueeText.offsetHeight; // Trigger reflow
+		marqueeText.style.animation = 'marquee 20s linear infinite';
+
+		// Listen for the end of the current animation and update the text
+		marqueeText.addEventListener('animationiteration', function() {
+			currentNoticeIndex = (currentNoticeIndex + 1) % notices.length;
+			marqueeText.textContent = notices[currentNoticeIndex];
+		});
+	}
+
+	function updateDateTime() {
+		const dateTimeContainer = document.querySelector('.date-time-container');
+		const currentDate = new Date();
+		const formattedDateTime = currentDate.toLocaleString();
+		dateTimeContainer.textContent = formattedDateTime;
+		setTimeout(updateDateTime, 1000);
+	}
+
+	updateMarquee();
+	updateDateTime();
+</script>
+
+			<style>
+	@import url('https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap');
+
+	/* General Styles */
+
+	body {
+		margin: 0;
+		padding: 0;
+		font-family: 'Poppins', sans-serif;
+	}
+
+	/* Header Styles */
+
+
+
+	/* Container Styles */
+
+	.container {
+		width: 90%;
+	}
+
+	/* Wrapper Styles */
+
+	div#wrapper_top {
+		margin: -170px 0 70px;
+		background: transparent;
+		padding: auto;
+	}
+
+	/* Slideshow Styles */
+
+	.slideshow-container {
+		position: relative;
+		max-width: 100%;
+		margin: auto;
+	}
+
+	.slide {
+		width: 100%;
+		height: 250px;
+		position: absolute;
+		transition: opacity 0.5s ease-in-out;
+		opacity: 0;
+		/* z-index: 10000; */
+	}
+
+	.slide.active {
+		opacity: 1;
+	}
+
+	.slide img {
+		width: 100%;
+		height: 100%;
+	}
+
+	.slideshow {
+		width: 100%;
+		height: 250px;
+		overflow: hidden;
+		position: relative;
+		/* z-index: 1; */
+	}
+
+	/* Logo Styles */
+
+	.logo,
+	.logo_text {
+		position: relative;
+		z-index: 10001;
+	}
+</style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-cHD6hKqy9dQ9l83/Z3hNV3E6LLOfTnuoXYfu6VNS6pUnP8h3khWGrUZe2KR8N0jnvnz2XfB1rgBdPcNX+lD8Lw==" crossorigin="anonymous" />
+<div class="slideshow-container">
+	<div class="slideshow">
+		<div class="slide">
+			<img src="./images/HydrologyBanner1.jpg" alt="Image 2">
+		</div>
+		<div class="slide">
+			<img src="./images/HydrologyBanner2.jpg" alt="Image 3">
+		</div>
+		<div class="slide">
+			<img src="./images/HydrologyBanner3.jpg" alt="Image 4">
+		</div>
+	</div>
+	<div id="wrapper_top" class="clearfix">
+		<div class="logo" style="padding: 15px 20px 0px 10px; z-index:0; position:absolute;">
+		<a href="index.php"><img height="110px" src="images/logo.png" /></a></div>
+		<div class="logo_text" style="padding:5px 0px 0px 130px; z-index:0; position:absolute;">
+			<span id="first-line" style="font-family: Judson; font-size:36px; font-weight: bold;text-shadow: -1px -3px 4px rgba(128, 128, 128, 1),1px 4px 6px rgba(128, 128, 128, 1); color: white;">Hydroinformatics and Flood Forecasting Circle</span><br />
+			<span id="second-line" style="font-family: Calibri; font-size:22px; font-weight: bold; margin:10px 0px 0px 0px; position:absolute; color: white; text-shadow: -1px -3px 4px rgba(128, 128, 128, 1),1px 4px 6px rgba(128, 128, 128, 1);">পানি বিজ্ঞান তথ্য ও বন্যা পূর্বাভাস সার্কেল</span><br/>
+			<span id="third-line" style="font-family: Judson; font-size:22px; font-weight: bold; margin:25px 0px 0px 0px; position:absolute; color: white; text-shadow: -1px -3px 4px rgba(128, 128, 128, 1),1px 4px 6px rgba(128, 128, 128, 1);">Chief Engineer Hydrology</span><br/>
+			<span id="fourth-line" style="font-family: Judson; font-size:22px; font-weight: bold; margin:38px 0px 0px 0px; position:absolute; color: white; text-shadow: -1px -3px 4px rgba(128, 128, 128, 1),1px 4px 6px rgba(128, 128, 128, 1);">Bangladesh Water Development Board</span>
+		</div>
+
+		<div id="wrapper_top_content">
+
+			<div id="search">
+				<div class="logo" style="margin:-20px 0px 0px 0px; z-index:0; position:absolute; float:right; ">
+				</div>
+			</div>
+		</div>
+
+	</div>
+</div>
+
+<script>
+	const slides = document.querySelectorAll('.slide');
+	let currentSlide = 0;
+
+	// Function to show a specific slide based on index
+	function showSlide(index) {
+		slides.forEach((slide, i) => {
+			if (i === index) {
+				slide.classList.add('active');
+			} else {
+				slide.classList.remove('active');
+			}
+		});
+	}
+
+	// Initial slide is shown immediately
+	showSlide(currentSlide);
+
+	// Function to move to the next slide
+	function nextSlide() {
+		currentSlide = (currentSlide + 1) % slides.length;
+		showSlide(currentSlide);
+	}
+
+	// Delay for 6 seconds before starting the slide change
+	setTimeout(() => {
+		setInterval(nextSlide, 6000); // Change slide every 6 seconds (6000 milliseconds)
+	}, 6000); // Initial delay of 6 seconds
+</script>
+			</div>
+			<div id="wrapper_header" class="clearfix" style="">
+				<style>
+	.nav {
+		width: 100%;
+		height: 40px;
+		/* Increased height */
+	}
+
+	.artmenu {
+		display: flex;
+		padding: 0;
+		list-style: none;
+		justify-content: center;
+		background: linear-gradient(to bottom, rgba(89, 153, 213, 1) 0%, rgba(89, 153, 213, 1) 14.28571492433548%, rgba(57, 111, 172, 1) 100%);
+		height: 100%;
+		/* Adjusted to 100% */
+	}
+
+	.artmenu li {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+		border: 1px solid black;
+		border-radius: 3px;
+		height: 100%;
+		/* Adjusted to 100% */
+		width: auto;
+		/* Set a specific width for each list item */
+		margin-right: 2px;
+		/* Adjusted gap between list items */
+		font-family: 'monospace';
+		font-size: 14px;
+		/* Increased font size */
+		transition: box-shadow 0.3s;
+	}
+
+	.artmenu li a {
+		display: flex;
+		/* Make the anchor a flex container */
+		align-items: center;
+		/* Center the content vertically within the anchor */
+		justify-content: center;
+		/* Center the content horizontally within the anchor */
+		height: 100%;
+		width: 100%;
+		text-decoration: none;
+		/* Remove underline */
+		color: inherit;
+		/* Inherit text color */
+	}
+
+	/* Add hover effect */
+	.artmenu li:hover {
+		box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+	}
+</style>
+
+<div id="wrapper_header" class="clearfix" style="margin-top: 14px;">
+	<div class="nav">
+		<ul class="artmenu" style="padding: 0px 20px; width:100%;">
+			<li style="width: 160px;"><a href="index.php" class="active" style="padding:0px 0px 0px 10px;"><i class="fas fa-home"></i></span></a></li>
+
+			<!--- Start New Menu --->
+			<li style='width: 160px;'><a href='#'>About Us</a><ul><li style='width: 100%;'><a href='index.php?pagetitle=mission_of_hydrology&subid=79&id=156'>Mission of Hydrology</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=vision_of_hydrology&subid=79&id=157'>Vision of Hydrology</a><ul></ul>
+									</li><li style='width: 100%;'><a href='#'>Current Employee Under</a><ul><li style='width: 100%;'><a href='index.php?pagetitle=chief_engineer-hydrology&sub2=166&SUBID=79&id=165'>Chief Engineer-Hydrology</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=processing_f.f._circle&sub2=167&SUBID=79&id=165'>Hydroinformatics and Flood Forecasting</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=surface_water-_hydrology&sub2=168&SUBID=79&id=165'>Surface Water- Hydrology</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=river_morphology-_hydrology&sub2=169&SUBID=79&id=165'>River Morphology- Hydrology</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=ground_water-_hydrology&sub2=170&SUBID=79&id=165'>Ground Water- Hydrology</a><ul></ul>
+									</li></ul>
+									</li><li style='width: 100%;'><a href='#'>Major Activities Under</a><ul><li style='width: 100%;'><a href='index.php?pagetitle=chief_engineer,_hydrology&sub2=160&SUBID=79&id=159'>Chief Engineer, Hydrology</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=pffc,_hydrology&sub2=161&SUBID=79&id=159'>HFFC, Hydrology</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=sarface_water,_hydrology&sub2=162&SUBID=79&id=159'>Surface Water, Hydrology</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=river_morphology,_hydrology&sub2=163&SUBID=79&id=159'>River Morphology, Hydrology</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=ground_water,_hydrology&sub2=164&SUBID=79&id=159'>Ground Water, Hydrology</a><ul></ul>
+									</li></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=organogram_of_hydrology&subid=79&id=184'>Organogram of Hydrology</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=chairman_message&subid=79&id=353'>Chairman Message</a><ul></ul>
+									</li></ul></li><li style='width: 160px;'><a href='#'>Online Data Request</a><ul><li style='width: 100%;'><a href='#'>Data Availability</a><ul><li style='width: 100%;'><a href='#'>Surface Water</a><ul><li style='width: 100%;'><a href='#'>Water Level</a><ul><li><a href='index.php?pagetitle=water_level&sub4=185&SUBID=131&id=125&id2=126&id3=308'>Manual</a></li><li><a href='index.php?pagetitle=water_level_auto&sub4=314&SUBID=131&id=125&id2=126&id3=308'>Real-Time</a></li><li><a href='index.php?pagetitle=water_level_coastal&sub4=503&SUBID=131&id=125&id2=126&id3=308'>Coastal</a></li></ul>
+							</li><li style='width: 100%;'><a href='#'>Rainfall</a><ul><li><a href='index.php?pagetitle=rainfall&sub4=186&SUBID=131&id=125&id2=126&id3=317'>Manual</a></li><li><a href='index.php?pagetitle=rainfall_auto&sub4=313&SUBID=131&id=125&id2=126&id3=317'>Real-Time</a></li></ul>
+							</li><li><a href='index.php?pagetitle=discharge&sub3=195&SUBID=131&id=125&id2=126'>Discharge</a><ul></ul>
+							</li><li><a href='index.php?pagetitle=salinity&sub3=187&SUBID=131&id=125&id2=126'>Salinity</a><ul></ul>
+							</li><li><a href='index.php?pagetitle=sediment&sub3=194&SUBID=131&id=125&id2=126'>Sediment</a><ul></ul>
+							</li><li><a href='index.php?pagetitle=evaporation&sub3=193&SUBID=131&id=125&id2=126'>Evaporation</a><ul></ul>
+							</li><li><a href='index.php?pagetitle=surface_water_quality&sub3=188&SUBID=131&id=125&id2=126'>Surface Water Quality</a><ul></ul>
+							</li><li><a href='index.php?pagetitle=sunshine&sub3=236&SUBID=131&id=125&id2=126'>Sunshine</a><ul></ul>
+							</li><li><a href='index.php?pagetitle=mdd&sub3=237&SUBID=131&id=125&id2=126'>MDD</a><ul></ul>
+							</li><li><a href='index.php?pagetitle=climatology&sub3=243&SUBID=131&id=125&id2=126'>Climatology</a><ul></ul>
+							</li><li><a href='index.php?pagetitle=tidal_discharge&sub3=244&SUBID=131&id=125&id2=126'>Tidal Discharge</a><ul></ul>
+							</li></ul>
+									</li><li style='width: 100%;'><a href='#'>Ground Water</a><ul><li style='width: 100%;'><a href='#'>Ground Water Table Daily</a><ul><li><a href='index.php?pagetitle=ground_water_daily_data_available&sub4=226&SUBID=131&id=125&id2=127&id3=309'>Manual</a></li><li><a href='index.php?pagetitle=ground_water_level&sub4=311&SUBID=131&id=125&id2=127&id3=309'>Real-Time</a></li></ul>
+							</li><li><a href='index.php?pagetitle=ground_water_weekly_data_available&sub3=191&SUBID=131&id=125&id2=127'>Ground Water Weekly</a><ul></ul>
+							</li><li><a href='index.php?pagetitle=ground_water_quality_data_available&sub3=190&SUBID=131&id=125&id2=127'>Ground Water Quality</a><ul></ul>
+							</li><li><a href='index.php?pagetitle=pump_test_data&sub3=220&SUBID=131&id=125&id2=127'>Pump Test</a><ul></ul>
+							</li><li><a href='index.php?pagetitle=lithology_data&sub3=230&SUBID=131&id=125&id2=127'>Lithology</a><ul></ul>
+							</li></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=river_morphology&sub2=223&SUBID=131&id=125'>River Morphology</a><ul></ul>
+									</li><li style='width: 100%;'><a href='#'>BM Pillar List</a><ul><li><a href='index.php?pagetitle=bm_sw_pillar_list&sub3=500&SUBID=131&id=125&id2=499'>Surface Water</a><ul></ul>
+							</li></ul>
+									</li></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=online_data_manual&subid=131&id=245'>Online Data Manual</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=registration&subid=131&id=76'>User Registration</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=rate_of_data&subid=131&id=225'>Rate of Data</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=data_application_form&subid=131&id=261'>Data Application Form</a><ul></ul>
+									</li><li style='width: 100%;'><a href='#'>Requst For Data</a><ul><li style='width: 100%;'><a href='index.php?pagetitle=request&sub2=224&SUBID=131&id=318'>Manual Data Request</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=auto&sub2=315&SUBID=131&id=318'>Real-Time</a><ul></ul>
+									</li></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=hydrological_data&subid=131&id=53'>Data Collection</a><ul></ul>
+									</li></ul></li><li style='width: 160px;'><a href='#'>Hydrograph</a><ul><li style='width: 100%;'><a href='#'>Surface Data view</a><ul><li style='width: 100%;'><a href='index.php?pagetitle=water_level_data_view&sub2=213&SUBID=132&id=134'>Water Level Data View</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=discharge_data_view&sub2=139&SUBID=132&id=134'>Discharge Data View</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=rainfall_data_view&sub2=180&SUBID=132&id=134'>Rainfall Data View</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=evaporation_data_view&sub2=138&SUBID=132&id=134'>Evaporation Data View</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=salinity_data_view&sub2=136&SUBID=132&id=134'>Salinity Data View</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=sediment_data_view&sub2=137&SUBID=132&id=134'>Sediment Data View</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=mdd_data_view&sub2=415&SUBID=132&id=134'>MDD Data View</a><ul></ul>
+									</li></ul>
+									</li><li style='width: 100%;'><a href='#'>Ground Water Data View</a><ul><li style='width: 100%;'><a href='index.php?pagetitle=ground_water_weekly_data_view&sub2=215&SUBID=132&id=140'>Ground Water Weekly Data View</a><ul></ul>
+									</li></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=river_morphology_data_view&subid=132&id=141'>River Morphology Data View</a><ul></ul>
+									</li></ul></li><li style='width: 160px;'><a href='#'>Hydrology Sample Data</a><ul><li style='width: 100%;'><a href='#'>Surface Water Data</a><ul><li style='width: 100%;'><a href='index.php?pagetitle=water_level_data&sub2=268&SUBID=264&id=266'>Water Level Data</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=discharge_data&sub2=270&SUBID=264&id=266'>Discharge Data</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=rainfall_data&sub2=269&SUBID=264&id=266'>Rainfall Data</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=evaporation_data&sub2=273&SUBID=264&id=266'>Evaporation Data</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=salinity_data&sub2=271&SUBID=264&id=266'>Salinity Data</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=sediment_data&sub2=272&SUBID=264&id=266'>Sediment Data</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=surface_water_quality_data&sub2=274&SUBID=264&id=266'>Surface Water Quality Data</a><ul></ul>
+									</li></ul>
+									</li><li style='width: 100%;'><a href='#'>Ground Water Data</a><ul><li style='width: 100%;'><a href='index.php?pagetitle=ground_water_weekly_data&sub2=278&SUBID=264&id=275'>Ground Water Weekly Data</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=ground_water_daily_data&sub2=276&SUBID=264&id=275'>Ground Water Daily Data</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=ground_water_quality_data&sub2=277&SUBID=264&id=275'>Ground Water Quality Data</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=ground_water_lithology_data&sub2=479&SUBID=264&id=275'>Ground Water Lithology Data</a><ul></ul>
+									</li></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=river_morphology_data&subid=264&id=280'>River Morphology Data</a><ul></ul>
+									</li></ul></li><li style='width: 160px;'><a href='#'>Hydro Map</a><ul><li style='width: 100%;'><a href='index.php?pagetitle=surface_water_map_test&subid=282&id=406'>Surface Water Map</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=ground_water_map_test&subid=282&id=416'>Ground Water Map</a><ul></ul>
+									</li><li style='width: 100%;'><a href='index.php?pagetitle=river_morphology_map_test&subid=282&id=404'>River Morphology Map</a><ul></ul>
+									</li></ul></li><li style='width: 160px;'><a href='./index.php?pagetitle=journals&id=57'></span></span>Hydrological Report</span></a><ul></ul></li><li style='width: 160px;'><a href='./index.php?pagetitle=photo_gallery&id=58'></span></span>Gallery</span></a><ul></ul></li><li style='width: 160px;'><a href='./index.php?pagetitle=feedback&id=316'></span></span>Feedback</span></a><ul></ul></li><li style='width: 160px;'><a href='./index.php?pagetitle=contact_us&id=102'></span></span>Contact Us</span></a><ul></ul></li>
+		</ul>
+		<!-- </div> -->
+	</div>
+</div>			</div>
+
+			<div id="wrapper_content" class="clearfix wrapper_centered">
+				<div id="component" style=" margin:5px 5px 5px 5px; width: 100%;">
+					<div class="users_wrap light clearfix" style="padding-top:5px;">
+						<div class="left_contents" style="width:22%; float:left; padding-left: 8px ">
+						</div>
+
+													<div id="keyword" style="width: 100%;float: left; padding-left: 12px; padding-right: 0px; border: 1px solid #EAEAEA;">
+								<!-- Include Bootstrap CSS -->
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+<!-- Load jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+<!-- Load Bootstrap JavaScript -->
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.5.0/font/bootstrap-icons.min.css">
+
+
+
+<style>
+	#loader {
+		position: fixed;
+		left: 0;
+		top: 0;
+		width: 100%;
+		height: 100%;
+		background-color: rgba(255, 255, 255, 0.8);
+		z-index: 9999;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+
+	.pulse-loader {
+		width: 100px;
+		height: 100px;
+		background-color: #3498db;
+		border-radius: 50%;
+		animation: pulse 1.5s infinite ease-in-out;
+	}
+
+	@keyframes pulse {
+		0% {
+			transform: scale(1);
+			opacity: 1;
+		}
+
+		50% {
+			transform: scale(1.5);
+			opacity: 0.5;
+		}
+
+		100% {
+			transform: scale(1);
+			opacity: 1;
+		}
+	}
+
+
+	/*end cover spin*/
+
+
+	* {
+		padding: 0;
+		margin: 0;
+		box-sizing: border-box;
+	}
+
+	body {
+		overflow-x: hidden;
+	}
+
+	.clicked {
+		border: 3px solid #4c88c4!important;
+		/* Adjust the border style as needed */
+	}
+
+	.water {
+		margin-left: 10px;
+		border: 1px solid #F0AD4E;
+		border-radius: 10px 15px 0px 0px;
+		padding-left: 10px;
+		background-color: #F0AD4E;
+		color: white;
+		font-size: 15px;
+		width: 100% !important;
+		padding-right: 270px;
+	}
+
+	.link {
+		border: 1px solid #F0AD4E;
+		border-radius: 10px 15px 0px 0px;
+		padding-left: 10px;
+		background-color: #E78E8C;
+		color: white;
+		font-size: 15px;
+		width: 100% !important;
+		padding-right: 414px;
+	}
+
+	.transparent>.widget-header>.widget-toolbar>.nav-tabs>li>a {
+		color: #1a2851;
+		font-size: 14px;
+		background-color: transparent;
+		border-right: 1px solid transparent;
+		border-left: 1px solid transparent;
+		font-weight: bold;
+	}
+
+	.table>thead>tr>th {
+		border-color: #ddd;
+		font-weight: 700;
+		color: #3A87AD;
+	}
+
+
+	/*map css start*/
+	#map {
+		width: 100%;
+		height: 100vh;
+	}
+
+	.map-info-box {
+		background-color: #fff;
+		border: 1px solid #d3d3d3;
+		width: 300px;
+		padding: 10px;
+		border-radius: 12px;
+		z-index: 500;
+		position: absolute;
+		right: 15px;
+		top: 30px;
+		cursor: auto;
+		display: none;
+		/* Initially hide the info box */
+	}
+
+	.close_btn {
+		display: none;
+		font-size: 25px;
+		font-weight: 600;
+		cursor: pointer;
+		float: right;
+	}
+
+	/*map css end*/
+
+	.leave-position {
+		position: relative;
+		bottom: 13px;
+		right: 1px;
+
+	}
+
+	.leave-position1 {
+		position: relative;
+		bottom: 5px;
+		left: -25px;
+
+	}
+
+	.sell-position {
+		position: relative;
+		bottom: 3px;
+		right: 38px;
+	}
+
+	.employee-position {
+		position: relative;
+		right: 20px;
+	}
+
+	.infobox-green {
+		color: #9abc32;
+		border-color: #9abc32;
+	}
+
+	.infobox {
+		width: 24%;
+		height: 70px;
+		margin-top: 5px;
+	}
+
+	.page-content {
+		padding: 0 !important;
+	}
+
+	.skin-1 .breadcrumbs {
+		padding: 0 !important;
+	}
+
+	.panel-heading table td {
+		font-size: 18px;
+	}
+
+	.panel-heading {
+		width: 400px;
+	}
+
+
+	.infobox-container {
+		font-size: 1.5em;
+		text-align: left;
+	}
+
+	.infobox>.infobox-data {
+		text-align: center !important;
+	}
+
+	.span3 {
+		width: 24%;
+	}
+
+	.span6 {
+		width: 48%;
+	}
+
+	.infobox-content {
+		font-size: 11px;
+		padding-top: 10px;
+	}
+
+	.white {
+		background: #FFF;
+		COLOR: #9abc32;
+	}
+
+	.infobox>.infobox-icon {
+		margin-left: 5px;
+		margin-top: 20px;
+	}
+
+	.infobox>.infobox-icon-sell {
+		margin-left: 5px;
+		margin-top: 20px;
+	}
+
+	.infobox {
+		padding: 0;
+	}
+
+	.infobox-icon {
+		width: 30px !important;
+		margin-top: 0;
+	}
+
+	.infobox-data {
+		width: 80px;
+	}
+
+	.infobox>.infobox-data {
+		display: inline-block;
+		border: 0;
+		border-top-width: 0;
+		font-size: 13px;
+		text-align: left;
+		line-height: 21px;
+		min-width: 80px;
+		padding-left: 0;
+		position: relative;
+		top: 0;
+	}
+
+	.infobox-green .fa {
+		font-size: 1.5em;
+
+	}
+
+	.infobox-blue .fa {
+		font-size: 1.5em;
+		color: #6FB3E0 !important;
+	}
+
+	.infobox-grey .fa {
+		font-size: 1.5em;
+		color: #999999 !important;
+	}
+
+	.infobox-green {
+		color: #9ABC32 !important;
+		border-color: #9ABC32 !important;
+	}
+
+	.infobox-blue {
+		color: #6FB3E0 !important;
+		border-color: #6FB3E0 !important;
+	}
+
+	.infobox-grey {
+		color: #999 !important;
+		border-color: #999 !important;
+	}
+
+	.f-28 {
+		font-size: 28px !important;
+	}
+
+	@media only screen and (max-width:1440px) {
+		.padding {
+			padding-right: 100px !important;
+
+		}
+	}
+
+	@media only screen and (max-width:1920px) {
+		.padding {
+			padding-right: 980px !important;
+
+		}
+	}
+
+	@media only screen and (max-width:1920px) {
+		.news {
+			width: 90% !important;
+
+		}
+	}
+
+	ul {
+		margin: 0;
+	}
+
+	ul li {
+		list-style: none;
+	}
+
+	.page-content {
+		padding: 8px 10px 24px;
+	}
+
+	.panel-body {
+		padding: 5px;
+	}
+
+	.panel-primary {
+		border-color: #FFF;
+	}
+
+	.carousel-fade .carousel-inner .item {
+		opacity: 0;
+		transition-property: opacity;
+	}
+
+	.carousel-fade .carousel-inner .active {
+		opacity: 1;
+	}
+
+	.carousel-fade .carousel-inner .active.left,
+	.carousel-fade .carousel-inner .active.right {
+		left: 0;
+		opacity: 0;
+		z-index: 1;
+	}
+
+	.carousel-fade .carousel-inner .next.left,
+	.carousel-fade .carousel-inner .prev.right {
+		opacity: 1;
+	}
+
+	.carousel-fade .carousel-control {
+		z-index: 2;
+	}
+
+	/*
+						WHAT IS NEW IN 3.3: "Added transforms to improve carousel performance in modern browsers."
+						now override the 3.3 new styles for modern browsers & apply opacity
+						*/
+	@media all and (transform-3d),
+	(-webkit-transform-3d) {
+
+		.carousel-fade .carousel-inner>.item.next,
+		.carousel-fade .carousel-inner>.item.active.right {
+			opacity: 0;
+			-webkit-transform: translate3d(0, 0, 0);
+			transform: translate3d(0, 0, 0);
+		}
+
+		.carousel-fade .carousel-inner>.item.prev,
+		.carousel-fade .carousel-inner>.item.active.left {
+			opacity: 0;
+			-webkit-transform: translate3d(0, 0, 0);
+			transform: translate3d(0, 0, 0);
+		}
+
+		.carousel-fade .carousel-inner>.item.next.left,
+		.carousel-fade .carousel-inner>.item.prev.right,
+		.carousel-fade .carousel-inner>.item.active {
+			opacity: 1;
+			-webkit-transform: translate3d(0, 0, 0);
+			transform: translate3d(0, 0, 0);
+		}
+	}
+
+	/* hover effect*/
+	/* styles.css */
+	.hover-effect {
+		/* Define the default styles */
+		/* background-color: #3498db; */
+		color: #666;
+		/* padding: 10px 20px; */
+		/* border: none; */
+		cursor: pointer;
+		transition: background-color 0.3s ease;
+		/* Add a smooth transition effect */
+
+		/* Define the hover styles */
+		/* These styles will be applied when the element is hovered */
+		/* For example, we'll change the background color and add a box shadow */
+		/* &:hover {
+        /* background-color: #2980b9; */
+		/* box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.3); */
+	}
+
+	/* } */
+
+	table {
+		font-size: 14px;
+	}
+
+	.highlighted {
+		background-color: yellow;
+		/* You can adjust the highlighting style */
+		/* Set your desired highlight background color */
+		color: #007bff;
+		border: 2px solid black;
+		/* Set your desired highlight text color */
+		/* Add any other styling you want for the highlighted state */
+	}
+
+	/*pop up start*/
+	.custom-table {
+		border-collapse: collapse;
+		width: max-content;
+		border: 1px solid #70a1ff;
+		font-size: 12px;
+	}
+
+	.custom-table td,
+	.custom-table th {
+		border: 1px solid #70a1ff;
+		color: #fff;
+		background: #3742fa;
+		text-align: left;
+		word-wrap: break-word;
+		/* Allow long words to be broken */
+		max-width: 150px;
+		/* Set maximum width for table cells */
+	}
+
+	/* .custom-table th {
+		background-color: #f2f2f2;
+	} */
+
+	/*pop up end*/
+	/*highlight start*/
+	.highlight {
+		background-color: yellow;
+	}
+</style>
+
+
+<div class='card'>
+			
+				<div class='card-body' style='padding: 0; margin-bottom: -16px;'>
+					
+					<div class='moduletable'>
+						<div class='moduletable_content'>			
+									<!-- <img src="GeoJson/Capture.PNG" alt=""> -->
+
+			<table class="table table-striped">
+				<tr>
+					<td style="padding: 0;">
+						<!-- <div id="map" style="width: 100%; height: 700px"></div> -->
+						<div class="row">
+							<div class="col-3">
+								<div>
+									<form>
+										<div class="form-group">
+											<!-- <label for="tabSelector">Select Station Type:</label> -->
+											<div style="color:#fff; font-size:15px; background-color:
+ 												#08457B;width:100%;padding:6px;"><b>List of Hydrological Information</b>
+											</div>
+											<select class="form-control" id="tabSelector" style="font-weight: bold;">
+												<option value="#comment-tab">Surface Water Manual</option>
+												<option value="#task-tab">Ground Water Manual</option>
+												<option value="#swa-tab">Surface Water Automated</option>
+												<option value="#gwa-tab">Ground Water Automated</option>
+												<option value="#member-tab">Morphology</option>
+												<option value="#bmpillar-tab">BM Pillar List</option>
+												<option value="#bmd-tab">Weather Station (BMD)</option>
+											</select>
+										</div>
+									</form>
+
+									<div class="tab-content mt-3">
+										<div id="comment-tab" class="tab-pane fade">
+											<div class="widget-box transparent">
+												<div class="widget-body">
+													<div class="widget-main no-padding">
+														<table class="table table-bordered table-striped">
+															<thead class="thin-border-bottom">
+																<tr style="color: black;">
+
+																	<!-- <th style="font-size:14px; width:200px; color: #000;">
+																		Surface Water
+																	</th> -->
+																	<!-- <th >
+																  <h5 style="color: #3A87AD;">Surface Water Manual</h5>
+																	</th> -->
+
+																	<div style="color:#fff; font-size:15px; background-color:
+ 												#08457B;width:100%;padding:6px;">
+																		<b>Surface Water Manual</b>
+																	</div>
+																</tr>
+															</thead>
+
+															<tbody>
+																<!-- Repeat this block for each type of station -->
+																<tr>
+																	<td class="clicked" onclick="handleButtonClick('waterlavel_mapinfo')"><i class='bi bi-geo-alt-fill' style='color: #4c88c4'></i> &nbsp;<b onclick="waterlavel_mapinfo()" class="hover-effect">Water Level Information</b></td>
+																	<!-- <td style="text-align:center;">
+																		<b></b>
+																	</td> -->
+																</tr>
+
+																<tr>
+																	<!-- <td><b onclick="rainfall_mapinfo()">Rainfall Information</b></td> -->
+																	<td onclick="handleButtonClick('rainfall_mapinfo')"><i class='bi bi-geo-alt-fill' style='color: #4c88c4'></i> &nbsp;<b onclick="rainfall_mapinfo()" class="hover-effect">Rainfall Information</b></td>
+																	<!-- <td><a onclick="rainfall_mapinfo()"><b>Rainfall Information</b></a></td> -->
+																	<!-- <td style="text-align:center;">
+																		<b></b>
+																	</td> -->
+																</tr>
+
+																<tr>
+
+																	<td onclick="handleButtonClick('show_observed_discharge_mapinfo')"><i class='bi bi-geo-alt-fill' style='color: #4c88c4'></i> &nbsp;<b onclick="show_observed_discharge_mapinfo()" class="hover-effect">Observed Discharge</b></td>
+																	
+																	<!-- <td style="text-align:center;">
+																		<b></b>
+																	</td> -->
+																</tr>
+
+																<tr>
+																	<td onclick="handleButtonClick('show_evaporation_mapinfo')"><i class='bi bi-geo-alt-fill' style='color: #4c88c4'></i> &nbsp;<b onclick="show_evaporation_mapinfo()" class="hover-effect">Evaporation Information</b></td>
+																	
+																	<!-- <td style="text-align:center;">
+																		<b></b>
+																	</td> -->
+																</tr>
+
+																<tr>
+																	<td onclick="handleButtonClick('show_observed_sediment_mapinfo')"><i class='bi bi-geo-alt-fill' style='color: #4c88c4'></i> &nbsp;<b onclick="show_observed_sediment_mapinfo()" class="hover-effect">Observed Sediment</b></td>
+																	
+																	<!-- <td style="text-align:center;">
+																		<b></b>
+																	</td> -->
+																</tr>
+																<tr>
+																	<td onclick="handleButtonClick('show_salinity_mapinfo')"><i class='bi bi-geo-alt-fill' style='color: #4c88c4'></i> &nbsp;<b onclick="show_salinity_mapinfo()" class="hover-effect">Salinity Information</b></td>
+
+																	<!-- <td style="text-align:center;">
+																		<b></b>
+																	</td> -->
+																</tr>
+																<tr>
+																	<td onclick="handleButtonClick('show_tidal_discharge_mapinfo')"><i class='bi bi-geo-alt-fill' style='color: #4c88c4'></i> &nbsp;<b onclick="show_tidal_discharge_mapinfo()" class="hover-effect">Tidal Discharge</b></td>
+
+																	<!-- <td style="text-align:center;">
+																		<b></b>
+																	</td> -->
+																</tr>
+																<tr>
+																	<td onclick="handleButtonClick('show_swq_mapinfo')"><i class='bi bi-geo-alt-fill' style='color: #4c88c4'></i> &nbsp;<b onclick="show_swq_mapinfo()" class="hover-effect">Surface Water Quality</b></td>
+																	
+																	<!-- <td style="text-align:center;">
+																		<b></b>
+																	</td> -->
+																</tr>
+																<tr>
+
+																	<td onclick="handleButtonClick('show_climatology_mapinfo')"><i class='bi bi-geo-alt-fill' style='color: #4c88c4'></i> &nbsp;<b onclick="show_climatology_mapinfo()" class="hover-effect">Climatology Information</b></td>
+
+																	<!-- <td style="text-align:center;">
+																		<b></b>
+																	</td> -->
+																</tr>
+																<tr>
+																	<td onclick="handleButtonClick('mdd_mapinfo')"><i class='bi bi-geo-alt-fill' style='color: #4c88c4'></i> &nbsp;<b onclick="mdd_mapinfo()" class="hover-effect">MDD Information</b></td>
+
+																	<!-- <td style="text-align:center;">
+																		<b></b>
+																	</td> -->
+																</tr>
+																<tr>
+																	<td onclick="handleButtonClick('sunshine_mapinfo')"><i class='bi bi-geo-alt-fill' style='color: #4c88c4'></i> &nbsp;<b onclick="sunshine_mapinfo()" class="hover-effect">Sunshine Data Information</b></td>
+
+																	<!-- <td style="text-align:center;">
+																		<b></b>
+																	</td> -->
+																</tr>
+
+																<!-- Repeat similar blocks for other types of stations -->
+
+															</tbody>
+														</table>
+													</div><!-- /.widget-main -->
+												</div><!-- /.widget-body -->
+											</div><!-- /.widget-box -->
+										</div>
+
+										<div id="task-tab" class="tab-pane">
+											<div class="widget-box transparent">
+												<div class="widget-body">
+													<div class="widget-main no-padding">
+														<table class="table table-bordered table-striped table-hover">
+															<thead class="thin-border-bottom">
+																<tr style="color: black;">
+																	<!-- <th>
+																		<h5 style="color: #3A87AD;">Ground Water Manual</h5>
+																	</th> -->
+																	<div class="" style="color:#fff; font-size:15px; background-color:
+ 												#08457B;width:100%;padding:6px;">
+																		<b>Ground Water Manual</b>
+																	</div>
+
+																	<!-- <th style="text-align:center;font-size:14px; color: #000;">
+																		Total Station
+																	</th> -->
+																</tr>
+															</thead>
+
+															<tbody>
+
+																<tr>
+																	<td onclick="handleButtonClick('show_gwd_mapinfo')"><i class='bi bi-geo-alt-fill' style='color: #4c88c4'></i> &nbsp;<b onclick="show_gwd_mapinfo()" class="hover-effect">Ground Water Daily</b></td>
+
+																	<!-- <td style="text-align:center;">
+																		<b></b>
+																	</td> -->
+																</tr>
+																<tr>
+																	<td onclick="handleButtonClick('show_gww_mapinfo')"><i class='bi bi-geo-alt-fill' style='color: #4c88c4'></i> &nbsp;<b onclick="show_gww_mapinfo()" class="hover-effect">Ground Water Weekly</b></td>
+
+																	<!-- <td style="text-align:center;">
+																		<b></b>
+																	</td> -->
+																</tr>
+																<tr>
+																	<td onclick="handleButtonClick('show_gwq_mapinfo')"><i class='bi bi-geo-alt-fill' style='color: #4c88c4'></i> &nbsp;<b onclick="show_gwq_mapinfo()" class="hover-effect">Ground Water Quality</b></td>
+
+																	<!-- <td style="text-align:center;">
+																		<b></b>
+																	</td> -->
+																</tr>
+															</tbody>
+														</table>
+													</div><!-- /.widget-main -->
+												</div><!-- /.widget-body -->
+											</div><!-- /.widget-box -->
+										</div>
+
+										<div id="swa-tab" class="tab-pane">
+											<div class="widget-box transparent">
+												<div class="widget-body">
+													<div class="widget-main no-padding">
+														<table class="table table-bordered table-striped table-hover">
+															<thead class="thin-border-bottom">
+																<tr>
+																	<!-- <th style="font-size:14px; color: #000;">
+																		
+																		SW Automated
+																	</th> -->
+																	<!-- <th>
+																		<h5 style="color: #3A87AD;">Surface Water Automated</h5>
+																	</th> -->
+																	<div class="" style="color:#fff; font-size:15px; background-color:
+ 												#08457B;width:100%;padding:6px;">
+																		<b>Surface Water Automated</b>
+																	</div>
+
+																	<!-- <th style="text-align:center;font-size:14px; color: #000;">
+																		Total Station
+																	</th> -->
+																</tr>
+															</thead>
+
+															<tbody>
+
+																<tr>
+																	<td onclick="handleButtonClick('surface_water_automated_waterlavel')"><i class='bi bi-geo-alt-fill' style='color: #4c88c4'></i> &nbsp;<b onclick="surface_water_automated_waterlavel()" class="hover-effect">Water Lavel</b></td>
+
+																	<!-- <td style="text-align:center;">
+																		<b></b>
+																	</td> -->
+																</tr>
+																<tr>
+																	<td onclick="handleButtonClick('coastal_automated_waterlevel')"><i class='bi bi-geo-alt-fill' style='color: #4c88c4'></i> &nbsp;<b onclick="coastal_automated_waterlevel()" class="hover-effect">Water Level (Coastal)</b></td>
+																</tr>
+																<tr>
+																	<td onclick="handleButtonClick('surface_water_automated_rainfall')"><i class='bi bi-geo-alt-fill' style='color: #4c88c4'></i> &nbsp;<b onclick="surface_water_automated_rainfall()" class="hover-effect">Rainfall</b></td>
+
+																	<!-- <td style="text-align:center;">
+																		<b></b>
+																	</td> -->
+																</tr>
+																
+															</tbody>
+														</table>
+													</div><!-- /.widget-main -->
+												</div><!-- /.widget-body -->
+											</div><!-- /.widget-box -->
+										</div>
+
+										<div id="gwa-tab" class="tab-pane">
+											<div class="widget-box transparents">
+												<div class="widget-body">
+													<diV class="widget-main no-padding">
+														<table class="table table-bordered table-striped table-hover">
+															<thead class="thin-border-bottom">
+																<tr>
+																	<!-- <th style="font-size:14px; color: #000;">
+																		GW Automated
+																	</th> -->
+
+																	<!-- <th>
+																		<h5 style="color: #3A87AD;">Ground Water Automated</h5>
+																	</th> -->
+																	<div class="" style="color:#fff; font-size:15px; background-color:
+ 												#08457B;width:100%;padding:6px;">
+																		<b>Ground Water Automated</b>
+																	</div>
+
+																	<!-- <th style="text-align:center; font-size:14px; color: #000;">
+																		Total Station
+																	</th> -->
+																</tr>
+															</thead>
+															<tbody>
+
+																<tr>
+																	<td onclick="handleButtonClick('ground_water_automated_watertable')"><i class='bi bi-geo-alt-fill' style='color: #4c88c4'></i> &nbsp;<b onclick="ground_water_automated_watertable()" class="hover-effect">Water Table</b></td>
+
+																	<!-- <td style="text-align:center;">
+																		<b></b>
+																	</td> -->
+																</tr>
+															</tbody>
+														</table>
+
+													</diV>
+												</div>
+											</div>
+										</div>
+										<div id="member-tab" class="tab-pane">
+											<div class="widget-box transparent">
+												<div class="widget-body">
+													<div class="widget-main no-padding">
+														<table class="table table-bordered table-striped">
+															<thead class="thin-border-bottom">
+																<tr>
+																	<!-- <th style="font-size:14px; color: #000;"> -->
+																	<!-- <i class="ace-icon fa fa-caret-right blue"></i> -->
+																	<!-- Morphology -->
+																	<!-- </th> -->
+																	<!-- <th>
+																		<h5 style="color: #3A87AD;">Morphology</h5>
+																	</th> -->
+																	<div class="" style="color:#fff; font-size:15px; background-color:
+ 												#08457B;width:100%;padding:6px;">
+																		<b>Morphology</b>
+																	</div>
+
+																	<!-- <th style="text-align:center; font-size:14px; color: #000;">
+																		Total Station
+																	</th> -->
+																</tr>
+															</thead>
+
+															<tbody>
+																<tr>
+																	<td onclick="handleButtonClick('show_morphology_mapinfo')"><i class='bi bi-geo-alt-fill' style='color: #4c88c4'></i> &nbsp;<b onclick="show_morphology_mapinfo()" class="hover-effect">Morphology Data</b></td>
+
+																	<!-- <td style="text-align:center;">
+																		<b></b>
+																	</td> -->
+																</tr>
+
+															</tbody>
+														</table>
+													</div><!-- /.widget-main -->
+												</div><!-- /.widget-body -->
+											</div><!-- /.widget-box -->
+										</div><!-- /.#member-tab -->
+										<div id="bmpillar-tab" class="tab-pane">
+											<div class="widget-box transparent">
+												<div class="widget-body">
+													<div class="widget-main no-padding">
+														<table class="table table-bordered table-striped">
+															<thead class="thin-border-bottom">
+																<tr>
+																	<!-- <th style="font-size:14px; color: #000;"> -->
+																	<!-- <i class="ace-icon fa fa-caret-right blue"></i> -->
+																	<!-- Morphology -->
+																	<!-- </th> -->
+																	<!-- <th>
+																		<h5 style="color: #3A87AD;">Morphology</h5>
+																	</th> -->
+																	<div class="" style="color:#fff; font-size:15px; background-color:
+ 												#08457B;width:100%;padding:6px;">
+																		<b>BM Pillar List</b>
+																	</div>
+
+																	<!-- <th style="text-align:center; font-size:14px; color: #000;">
+																		Total Station
+																	</th> -->
+																</tr>
+															</thead>
+
+															<tbody>
+																<tr>
+																	<td onclick="handleButtonClick('show_bmp_sw_mapinfo')">
+																		<i class='bi bi-geo-alt-fill' style='color: #4c88c4'></i> &nbsp;
+																		<b onclick="show_bmp_sw_mapinfo()" class="hover-effect">Surface Water</b>
+																	</td>
+																</tr>
+																<tr>
+																	<td onclick="handleButtonClick('show_bmp_gw_mapinfo')">
+																		<i class='bi bi-geo-alt-fill' style='color: #4c88c4'></i> &nbsp;
+																		<b onclick="show_bmp_gw_mapinfo()" class="hover-effect">Ground Water</b>
+																	</td>
+																</tr>
+																<tr>
+																	<td onclick="handleButtonClick('show_bmp_rm_mapinfo')">
+																		<i class='bi bi-geo-alt-fill' style='color: #4c88c4'></i> &nbsp;
+																		<b onclick="show_bmp_rm_mapinfo()" class="hover-effect">River Morphology</b>
+																	</td>
+																</tr>
+															</tbody>
+														</table>
+													</div><!-- /.widget-main -->
+												</div><!-- /.widget-body -->
+											</div><!-- /.widget-box -->
+										</div><!-- /.#bmpillar-tab -->
+										<div id="bmd-tab" class="tab-pane">
+											<div class="widget-box transparent">
+												<div class="widget-body">
+													<div class="widget-main no-padding">
+														<table class="table table-bordered table-striped">
+															<thead class="thin-border-bottom">
+																<tr>
+																	<!-- <th style="font-size:14px; color: #000;">
+																		<i class="ace-icon fa fa-caret-right blue"></i>
+																		BMD/DAE Automated
+																	</th> -->
+
+																	<!-- <th>
+																		<h5 style="color: #3A87AD;">Weather Station (BMD)</h5>
+																	</th> -->
+																	<div class="" style="color:#fff; font-size:15px; background-color:
+ 												#08457B;width:100%;padding:6px;">
+																		<b>Weather Station (BMD)</b>
+																	</div>
+
+																	<!-- <th style="text-align:center; font-size:14px; color: #000;">
+																		Total Station
+																	</th> -->
+																</tr>
+															</thead>
+
+															<tbody>
+																<tr>
+																	<td onclick="handleButtonClick('show_bmd_mapinfo')"><i class='bi bi-geo-alt-fill' style='color: #4c88c4'></i> &nbsp;<b onclick="show_bmd_mapinfo()" class="hover-effect">BMD Data</b></td>
+
+																	<!-- <td style="text-align:center;">
+																		<b></b>
+																	</td> -->
+																</tr>
+
+															</tbody>
+														</table>
+													</div><!-- /.widget-main -->
+												</div><!-- /.widget-body -->
+											</div><!-- /.widget-box -->
+										</div><!-- /.#member-tab -->
+									</div>
+								</div>
+
+								<div style="margin:0px 0px 0px 0px; width: 100%; background-color:#fff; ">
+
+									
+<!-- Add custom CSS for hover effect -->
+<style>
+    .menu-item {
+        color: #666 !important;
+        font-weight: 700;
+        font-size: 14px;
+        transition: color 0.3s ease; /* Smooth transition effect */
+    }
+
+    .menu-item:hover {
+        color: #666 !important; /* Hover color */
+    }
+
+    .dropdown-menu li a {
+        color: #666 !important;
+        transition: color 0.3s ease;
+    }
+
+    .dropdown-menu li a:hover {
+        color: #666 !important; /* Same hover effect for submenu */
+    }
+</style>
+
+<br />
+<div class="card" style="width: 100%">
+    <div class="card-header" style="background-color: #08457B; padding: 0;">
+        <h3 style="color: #FFF; font-weight: bold; padding-left: 5%;"><i class="fas fa-map-signs"></i> Other Menu</h3>
+    </div>
+    <div class="">
+        <ul style="list-style: none; padding-left: 0;">
+            <li><a href='./index.php?pagetitle=default_page&id=559' class='menu-item'>
+                        <i class='fas fa-external-link-alt' style='color: #4c88c4'></i> &nbsp; Water Level PWD TO MSL Conversion List
+                              </a></li><hr style='border-top: 0.5px solid #666; margin: 2px 0;'><li><a href='https://gwh2.bwdb.gov.bd/projects/login.php' target='_blank' class='menu-item'>
+                                <i class='fas fa-external-link-alt' style='color: #4c88c4'></i> &nbsp; GWH Automated Real Time Data
+                              </a></li><hr style='border-top: 0.5px solid #666; margin: 2px 0;'><li><a href='https://swh.bwdb.gov.bd/#/login?_k=69r2zq' target='_blank' class='menu-item'>
+                                <i class='fas fa-external-link-alt' style='color: #4c88c4'></i> &nbsp; SWH Automated Real Time Data
+                              </a></li><hr style='border-top: 0.5px solid #666; margin: 2px 0;'><li><a href='https://ffwc.gov.bd/' target='_blank' class='menu-item'>
+                                <i class='fas fa-external-link-alt' style='color: #4c88c4'></i> &nbsp; Flood Forecasting and Warning Center
+                              </a></li><hr style='border-top: 0.5px solid #666; margin: 2px 0;'><li><a href='https://nodi.bwdb.gov.bd/' target='_blank' class='menu-item'>
+                                <i class='fas fa-external-link-alt' style='color: #4c88c4'></i> &nbsp; Bangladesh River Information Management System (BRIMS)
+                              </a></li><hr style='border-top: 0.5px solid #666; margin: 2px 0;'><li><a href='https://hifm.bwdb.gov.bd/bwdb/' target='_blank' class='menu-item'>
+                                <i class='fas fa-external-link-alt' style='color: #4c88c4'></i> &nbsp; Hydrological Forecasting Model
+                              </a></li><hr style='border-top: 0.5px solid #666; margin: 2px 0;'><li><a href='https://103.141.9.234/hydro/index.php' target='_blank' class='menu-item'>
+                                <i class='fas fa-external-link-alt' style='color: #4c88c4'></i> &nbsp; Hydrological Information Management System
+                              </a></li><hr style='border-top: 0.5px solid #666; margin: 2px 0;'><li><a href='./index.php?pagetitle=online_data_request_manual&id=385' class='menu-item'>
+                        <i class='fas fa-external-link-alt' style='color: #4c88c4'></i> &nbsp; Online Data Request Manual
+                              </a></li><hr style='border-top: 0.5px solid #666; margin: 2px 0;'><li><a href='./index.php?pagetitle=manual_data_collection_procedure&id=181' class='menu-item'>
+                        <i class='fas fa-external-link-alt' style='color: #4c88c4'></i> &nbsp; Manual Data collection procedure
+                              </a></li><hr style='border-top: 0.5px solid #666; margin: 2px 0;'>        </ul>
+    </div>
+</div>
+<br />
+<div class="card" style="width: 100%">
+	<div class="card-header" style="background-color: #08457B;">
+		<h3 style="color: #FFF;font-weight: bold"><i class="fa fa-list-alt"></i> Notice</h3>
+	</div>
+	<div class="card-body" style="padding: 5px;">
+		<marquee id="news" scrollamount="1" scrolldelay="0" loop="infinite" onmousemove="this.setAttribute('scrollamount', 0, 0);" onmouseout="this.setAttribute('scrollamount', 1, 0);" direction="up" width="100%" height="100" class="content">
+					</marquee>
+	</div>
+</div>
+								</div>
+
+
+							</div>
+							<div class="col-9">
+							<div class="span12">
+    <div class="row-fluid" style="display: flex; align-items: center; justify-content: space-between;">
+        <!-- District Search Dropdown -->
+        <div class="span6" style="display: flex; align-items: center;">
+            <label style="color:#000000; margin-right: 10px; font-size:15px;">
+                <b>Search Geolocation By District</b>
+            </label>
+            <div class="controls" style="margin-top:-9px;">
+                <select name="mor_district" id="mor_district" class="chosen-select" onchange="load_morphology_district_no_by_district()">
+                    <option value="">--select district--</option>
+                    <option value="1">Bagerhat</option><option value="3">Bandarban</option><option value="4">Barguna</option><option value="6">Barisal</option><option value="9">Bhola</option><option value="10">Bogura</option><option value="12">Brahmanbaria</option><option value="13">Chandpur</option><option value="15">Chattogram</option><option value="18">Chuadanga</option><option value="19">Cumilla</option><option value="22">Coxs Bazar</option><option value="26">Dhaka</option><option value="27">Dinajpur</option><option value="29">Faridpur</option><option value="30">Feni</option><option value="32">Gaibandha</option><option value="33">Gazipur</option><option value="35">Gopalganj</option><option value="36">Habiganj</option><option value="38">Joypurhat</option><option value="39">Jamalpur</option><option value="41">Jessore</option><option value="42">Jhalokathi</option><option value="44">Jhenaidah</option><option value="46">Khagrachhari</option><option value="47">Khulna</option><option value="48">Kishoreganj</option><option value="49">Kurigram</option><option value="50">Kushtia</option><option value="51">Lakshmipur</option><option value="52">Lalmonirhat</option><option value="54">Madaripur</option><option value="55">Magura</option><option value="56">Manikganj</option><option value="57">Meherpur</option><option value="58">Moulvibazar</option><option value="59">Munshiganj</option><option value="61">Mymensingh</option><option value="64">Naogaon</option><option value="65">Narail</option><option value="67">Narayanganj</option><option value="68">Narsingdi</option><option value="69">Natore</option><option value="70">Nawabganj</option><option value="72">Netrokona</option><option value="73">Nilphamari</option><option value="75">Noakhali</option><option value="76">Pabna</option><option value="77">Panchagarh</option><option value="78">Patuakhali</option><option value="79">Pirojpur</option><option value="81">Rajshahi</option><option value="82">Rajbari</option><option value="84">Rangamati</option><option value="85">Rangpur</option><option value="86">Shariatpur</option><option value="87">Satkhira</option><option value="88">Sirajganj</option><option value="89">Sherpur</option><option value="90">Sunamganj</option><option value="91">Sylhet</option><option value="93">Tangail</option><option value="94">Thakurgaon</option>                </select>
+            </div>
+        </div>
+
+        <!-- Search By Geolocation ID -->
+        <div class="span6" style="display: flex; align-items: center; justify-content: flex-end;">
+            <label style="color:#000000; margin-right: 10px; font-size:15px; white-space: nowrap;">
+                <b>Search By Geolocation ID</b>
+            </label>
+            <div style="margin-top: -5px;">
+                <input type="text" id="search_id_for_geolocation" placeholder="Search here..." />
+                <button class="btn btn-primary" style="font-size: 13px; padding: 0px 21px 2px 16px; margin-bottom: 7px;margin-top: 3px;" onclick="search_id_geolocation_btn()">Go</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+								<!-- Loader HTML -->
+								<div id="loader" style="display:none;">
+									<div class="pulse-loader"></div>
+								</div>
+
+
+								<div id="main_map">
+
+								</div>
+							</div>
+						</div>
+					</td>
+				</tr>
+			</table>
+		
+			</div>
+			</div></div></div>		<div class="modal fade" id="feedbackModal" tabindex="-1" role="dialog" aria-labelledby="feedbackModalLabel" aria-hidden="true">
+				<div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 850px; max-height: 700px;">
+					<div class="modal-content">
+						<div class="modal-header">
+							<table style="width: 100%; margin-top: -15px;">
+								<tr>
+									<td style="text-align: right;">
+										<button style="margin-top: -5px; margin-right: -25px; color: #e60000 !important; font-weight: bold !important; font-size: 20px !important;" type="button" class="btn" data-dismiss="modal">
+											<i class="fa fa-window-close" aria-hidden="true"></i></button>
+									</td>
+								</tr>
+								<tr>
+									<td>
+										<h5 class="modal-title" id="feedbackModalLabel" style="font-weight: bold; color: #08457B;">পানি বিজ্ঞান তথ্য সেবা উন্নত করতে আপনার মূল্যবান মতামত প্রদান করুন&nbsp;
+											<span style="font-size: 18px !important;">[Please provide your valuable feedback to improve the Hydro-informatics data services]</span>
+										</h5>
+									</td>
+								</tr>
+							</table>
+						</div>
+						<div class="modal-body">
+							<div id="feebackModalBody" width="850" height="700">
+								<table style="width: 100%;">
+									<tr>
+										<td style="width: 100%;">
+											<table>
+												<tr><td style="font-weight: bold; padding-bottom: 5px; color: #08457B; font-size: 16px;">১. আপনার প্রতিষ্ঠান&nbsp;/&nbsp;পেশা&nbsp;[Your Organization / Occupation]</td></tr>
+												<tr><td style="padding-bottom: 5px; font-size: 14px;"><input type="radio" name="job" id="job_1" value="1">&nbsp;সরকারী&nbsp;/&nbsp;স্বায়ত্তশাসিত প্রতিষ্ঠানে চাকুরিজীবী&nbsp;[Government&nbsp;/&nbsp;Autonomous Institutions' Employee]</td></tr>
+												<tr><td style="padding-bottom: 5px; font-size: 14px;"><input type="radio" name="job" id="job_2" value="2">&nbsp;বেসরকারী&nbsp;/&nbsp;স্ব-নিয়ন্ত্রিত প্রতিষ্ঠানে চাকুরিজীবী&nbsp;[Private&nbsp;/&nbsp;Self-regulating Establishments' Employee]</td></tr>
+												<tr><td style="padding-bottom: 5px; font-size: 14px;"><input type="radio" name="job" id="job_3" value="3">&nbsp;পানি বিশেষজ্ঞ&nbsp;[Hydrologist]</td></tr>
+												<tr><td style="padding-bottom: 5px; font-size: 14px;"><input type="radio" name="job" id="job_4" value="4">&nbsp;শিক্ষক&nbsp;/&nbsp;গবেষক&nbsp;/&nbsp;নকশাকার&nbsp;/&nbsp;পরিকল্পনাকারী&nbsp;[Teacher&nbsp;/&nbsp;Reseacher&nbsp;/&nbsp;Designer&nbsp;/&nbsp;Planner]</td></tr>
+												<tr><td style="padding-bottom: 5px; font-size: 14px;"><input type="radio" name="job" id="job_5" value="5">&nbsp;ছাত্র&nbsp;/&nbsp;ছাত্রী&nbsp;[Students]</td></tr>
+												<tr><td style="padding-bottom: 5px; font-size: 14px;"><input type="radio" name="job" id="job_6" value="6">&nbsp;অন্যান্য&nbsp;[Others]</td></tr>
+											</table>
+										</td>
+									</tr>
+									<tr><td style="width: 100%; height: 15px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
+									<tr>
+										<td style="width: 100%;">
+											<table>
+												<tr><td style="font-weight: bold; padding-bottom: 5px; color: #08457B; font-size: 16px;">২. পানি বিজ্ঞান পোর্টাল পরিদর্শনের উদ্দেশ্য&nbsp;[
+													Purpose of Visiting Water Science Portal]</td></tr>
+												<tr><td style="padding-bottom: 5px; font-size: 14px;"><input type="checkbox" name="purpose" id="purpose_1" value="1"/>&nbsp;পানি বিজ্ঞান তথ্য-উপাত্ত বিষয়ে পরামর্শ গ্রহণ&nbsp;[Consultation on Hydro-informatics data]</td></tr>
+												<tr><td style="padding-bottom: 5px; font-size: 14px;"><input type="checkbox" name="purpose" id="purpose_2" value="2"/>&nbsp;পানি বিজ্ঞান তথ্য-উপাত্ত ক্রয়&nbsp;[Hydro-informatics data Purchase]</td></tr>
+												<tr><td style="padding-bottom: 5px; font-size: 14px;"><input type="checkbox" name="purpose" id="purpose_3" value="3"/>&nbsp;বন্যা পূর্বাভাস সম্পর্কিত পরামর্শ গ্রহণ&nbsp;[Receive flood forecast advice]</td></tr>
+												<tr><td style="padding-bottom: 5px; font-size: 14px;"><input type="checkbox" name="purpose" id="purpose_4" value="4"/>&nbsp;নদ-নদী বিষয়ক পরামর্শ গ্রহণ&nbsp;[Receive River related advice]</td></tr>
+												<tr><td style="padding-bottom: 5px; font-size: 14px;"><input type="checkbox" name="purpose" id="purpose_5" value="5"/>&nbsp;অন্যান্য&nbsp;[Others]</td></tr>
+											</table>
+										</td>
+									</tr>
+									<tr><td style="width: 100%; height: 15px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
+									<tr>
+										<td style="width: 100%;">
+											<table>
+												<tr><td style="font-weight: bold; padding-bottom: 5px; color: #08457B; font-size: 16px;">৩. আপনি কি পানি বিজ্ঞান পোর্টাল সেবায় সন্তুষ্ট&nbsp;[
+													Are you satisfied with the water science portal service?]</td></tr>
+												<tr><td style="padding-bottom: 5px; font-size: 14px;"><input type="radio" name="opinion_radio" id="yes" value="1">&nbsp;হ্যাঁ&nbsp;[Yes]</td></tr>
+												<tr><td style="padding-bottom: 5px; font-size: 14px;"><input type="radio" name="opinion_radio" id="no" value="0">&nbsp;না&nbsp;[No]</td></tr>
+											</table>
+										</td>
+									</tr>
+									<tr><td style="width: 100%; height: 15px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
+									<tr>
+										<td style="width: 100%;">
+											<table>
+												<tr><td style="font-weight: bold; padding-bottom: 5px; color: #08457B; font-size: 16px;">৪. অন্যান্য মতামত (যদি থাকে)&nbsp;[Other opinions (if any)]</td></tr>
+												<tr>
+													<td>
+														<input type="text" style="width: 800px; height: 70px;" id="other_opinion" name="other_opinion"/>
+													</td>
+												</tr>
+											</table>
+										</td>
+									</tr>
+								</table>
+							</div>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn" data-dismiss="modal" style="background-color: #08457B !important; border-color: #08457B !important; color: #ffff !important;" onclick="save_survey_info()">জমা দিন&nbsp;[Submit]</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+		<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-ajax/2.1.0/leaflet.ajax.min.js" integrity="sha512-Abr21JO2YqcJ03XGZRPuZSWKBhJpUAR6+2wH5zBeO4wAw4oksr8PRdF+BKIRsxvCdq+Mv4670rZ+dLnIyabbGw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+		<script src="https://www.gstatic.com/charts/loader.js"></script>
+		<!-- Bootstrap JavaScript library -->
+		<!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script> -->
+
+		<script>
+			document.addEventListener('DOMContentLoaded', function() {
+				$('#feedbackModal').modal('show');
+				// This code will run after the DOM is fully loaded
+				// handleButtonClick('waterlavel_mapinfo');
+				waterlavel_mapinfo(); // Call your function here
+			});
+		</script>
+		<script>
+			function save_survey_info(){
+				//alert('save_survey_info');
+				var job_radio = document.getElementsByName("job");
+				var job_input = ""; 
+				for (var i = 0; i < job_radio.length; i++) {
+					if (job_radio[i].checked) {
+						job_input = job_radio[i].value;
+						break;
+					}
+				}
+				var purpose_chk_list = document.getElementsByName("purpose");
+				var purpose_list = []; 
+				for (var i = 0; i < purpose_chk_list.length; i++) {
+					if (purpose_chk_list[i].checked) {
+						purpose_list.push(purpose_chk_list[i].value);
+					}
+				}
+				var opinion_radio = document.getElementsByName("opinion_radio");
+				var opinion_input = ""; 
+				for (var i = 0; i < opinion_radio.length; i++) {
+					if (opinion_radio[i].checked) {
+						opinion_input = opinion_radio[i].value;
+						break;
+					}
+				}
+				var other_opinion = encodeURIComponent($.trim($('#other_opinion').val()));
+				var datastr = "job_input="+job_input+"&purpose_list="+purpose_list+"&opinion_input="+opinion_input+"&other_opinion="+other_opinion;
+				$.ajax({
+					type: 'post',
+					url: 'includes/user_survey_submit.php',
+					data: datastr,
+					cache: false,
+					success: function(st) {
+					//	alert(st);
+					}
+				});
+			}
+		</script>
+
+		<!-- <script>
+			document.addEventListener('DOMContentLoaded', function() {
+				// This code will run after the DOM is fully loaded
+				var selectElement = document.getElementById('tabSelector');
+				var selectedTabId = selectElement.value;
+
+				// Programmatically click on the <b> tag within the first <td> element within the corresponding tab content
+				var firstBTag = document.querySelector(selectedTabId + ' td:first-child b');
+
+				// Check if the <b> tag within the first <td> element is found
+				if (firstBTag) {
+					// Add the border class to the first <b> tag
+					firstBTag.classList.add('clicked');
+
+					// Programmatically trigger a click event on the <b> tag
+					firstBTag.click();
+				} else {
+					// Handle the case when the <b> tag within the first <td> element is not found
+					console.error("First <b> tag within the first <td> element not found in the selected tab content");
+				}
+			});
+		</script> -->
+
+		<script>
+			let rainMapInfoBox;
+			let odMapInfoBox;
+			let salinityMapInfoBox;
+			let osMapInfoBox;
+			let waterlavelMapInfoBox;
+			let climatologyMapInfoBox;
+			let evaporationMapInfoBox;
+			let tidalMapInfoBox;
+			let swqMapInfoBox;
+			let mddMapInfoBox;
+			let sunshineMapInfoBox;
+			let morphologyMapInfoBox;
+			let gwdMapInfoBox;
+			let gwqMapInfoBox;
+			let gwwMapInfoBox;
+			let swaWaterlevelMapInfoBox;
+			let swaRainfallMapInfoBox;
+			let gwaWatertableMapInfoBox;
+			let bmdAutomatedMapInfoBox;
+			let bmplswMapInfoBox;
+			let bmplgwMapInfoBox;
+			let bmplrmMapInfoBox;
+			let coastalWaterLevelMapInfoBox;
+			let activeMarker = null; // Keep track of the active marker
+			// let highlightedButton = null;
+
+
+
+			// Function to close the map-info-box
+			function closeWaterLabelMapInfoBox() {
+				waterlavelMapInfoBox.style.display = 'none';
+			}
+
+			function handleButtonClick(buttonid) {
+
+				var datastr = "oparession=" + buttonid;
+			  // alert(datastr);
+				$('#mor_district').val('');
+
+				var mor_district = $("#mor_district").val();
+
+				 $('#loader').show();
+				$.ajax({
+					url: 'includes/home_page_map_load.php',
+					type: 'POST',
+					data: datastr,
+					success: function(data) {
+						
+						// alert(data);
+						$('#loader').hide();
+						$("#main_map").html(data);
+						$("#search_id_for_geolocation").val('');
+
+					}
+				});
+			}
+			//water lavel end
+			/*function show_bmp_sw_mapinfo() {
+				var oparession = "bmp_sw_mapinfo";
+				var mor_district = $("#mor_district").val();
+				var datastr = "oparession=" + oparession + "&district_id=" + mor_district;
+				//  alert(datastr);
+				// $('#loader').show();
+				$.ajax({
+					url: 'includes/home_page_map_load.php',
+					type: 'POST',
+					data: datastr,
+					success: function(data) {
+						//  alert(data);
+						// $('#loader').hide();
+						$("#main_map").html(data);
+
+					}
+				});
+
+			}*/
+			
+			function waterlavel_mapinfo() {
+				var oparession = "waterlavel_mapinfo";
+				var mor_district = $("#mor_district").val();
+				var datastr = "oparession=" + oparession + "&district_id=" + mor_district;
+				//  alert(datastr);
+				// $('#loader').show();
+				$.ajax({
+					url: 'includes/home_page_map_load.php',
+					type: 'POST',
+					data: datastr,
+					success: function(data) {
+						//  alert(data);
+						// $('#loader').hide();
+						$("#main_map").html(data);
+
+					}
+				});
+
+			}
+
+			function load_morphology_district_no_by_district() {
+
+				var mor_district = $("#mor_district").val();
+				var date_operation = $("#date_operation").val();
+
+				var datastr = "district_id=" + mor_district + "&oparession=" + date_operation;
+				//  alert(datastr);
+				$('#loader').show();
+				$.ajax({
+					url: 'includes/home_page_map_load.php',
+					type: 'POST',
+					data: datastr,
+					success: function(data) {
+						//  alert(data);
+						$('#loader').hide();
+						$("#main_map").html(data);
+
+					}
+				});
+
+			}
+
+			function search_id_geolocation_btn(){
+
+				var search_id_for_geolocation = $("#search_id_for_geolocation").val();
+				var date_operation = $("#date_operation").val();
+
+				var datastr = "search_id_for_geolocation=" + search_id_for_geolocation + "&oparession=" + date_operation;
+				// alert(datastr);
+				$('#loader').show();
+				$.ajax({
+					url: 'includes/home_page_map_load.php',
+					type: 'POST',
+					data: datastr,
+					success: function(data) {
+						// alert(data);
+						$('#loader').hide();
+						if(data==1){
+            alert("This station ID does not exist")
+						}else{
+						$("#main_map").html(data);
+						}
+					
+
+					}
+				});
+
+			
+			}
+
+
+
+			// function rainfall_mapinfo() {
+
+			// 	var oparession = "rainfall_mapinfo";
+			// 	var datastr = "oparession=" + oparession;
+			// 	//  alert(datastr);
+			// 	$.ajax({
+			// 		url: 'includes/home_page_map_load.php',
+			// 		type: 'POST',
+			// 		data: datastr,
+			// 		success: function(data) {
+			// 			// alert(data);
+			// 			$("#main_map").html(data);
+
+			// 		}
+			// 	});
+
+			// }
+
+			// function show_observed_discharge_mapinfo() {
+
+			// 	var oparession = "show_observed_discharge_mapinfo";
+			// 	var datastr = "oparession=" + oparession;
+			// 	//  alert(datastr);
+			// 	$.ajax({
+			// 		url: 'includes/home_page_map_load.php',
+			// 		type: 'POST',
+			// 		data: datastr,
+			// 		success: function(data) {
+			// 			// alert(data);
+			// 			$("#main_map").html(data);
+
+			// 		}
+			// 	});
+
+			// }
+
+			// function show_evaporation_mapinfo() {
+
+			// 	var oparession = "show_evaporation_mapinfo";
+			// 	var datastr = "oparession=" + oparession;
+			// 	//  alert(datastr);
+			// 	$.ajax({
+			// 		url: 'includes/home_page_map_load.php',
+			// 		type: 'POST',
+			// 		data: datastr,
+			// 		success: function(data) {
+			// 			// alert(data);
+			// 			$("#main_map").html(data);
+
+			// 		}
+			// 	});
+
+			// }
+
+			// function show_observed_sediment_mapinfo() {
+
+			// 	var oparession = "show_observed_sediment_mapinfo";
+			// 	var datastr = "oparession=" + oparession;
+			// 	//  alert(datastr);
+			// 	$.ajax({
+			// 		url: 'includes/home_page_map_load.php',
+			// 		type: 'POST',
+			// 		data: datastr,
+			// 		success: function(data) {
+			// 			// alert(data);
+			// 			$("#main_map").html(data);
+
+			// 		}
+			// 	});
+
+			// }
+
+			// function show_salinity_mapinfo() {
+
+			// 	var oparession = "show_salinity_mapinfo";
+			// 	var datastr = "oparession=" + oparession;
+			// 	//  alert(datastr);
+			// 	$.ajax({
+			// 		url: 'includes/home_page_map_load.php',
+			// 		type: 'POST',
+			// 		data: datastr,
+			// 		success: function(data) {
+			// 			// alert(data);
+			// 			$("#main_map").html(data);
+
+			// 		}
+			// 	});
+
+			// }
+
+			// function show_tidal_discharge_mapinfo() {
+
+			// 	var oparession = "show_tidal_discharge_mapinfo";
+			// 	var datastr = "oparession=" + oparession;
+			// 	//  alert(datastr);
+			// 	$.ajax({
+			// 		url: 'includes/home_page_map_load.php',
+			// 		type: 'POST',
+			// 		data: datastr,
+			// 		success: function(data) {
+			// 			// alert(data);
+			// 			$("#main_map").html(data);
+
+			// 		}
+			// 	});
+
+			// }
+
+
+			// function show_swq_mapinfo() {
+
+			// 	var oparession = "show_swq_mapinfo";
+			// 	var datastr = "oparession=" + oparession;
+			// 	//  alert(datastr);
+			// 	$.ajax({
+			// 		url: 'includes/home_page_map_load.php',
+			// 		type: 'POST',
+			// 		data: datastr,
+			// 		success: function(data) {
+			// 			// alert(data);
+			// 			$("#main_map").html(data);
+
+			// 		}
+			// 	});
+
+			// }
+
+			// function show_climatology_mapinfo() {
+
+			// 	var oparession = "show_climatology_mapinfo";
+			// 	var datastr = "oparession=" + oparession;
+			// 	//  alert(datastr);
+			// 	$.ajax({
+			// 		url: 'includes/home_page_map_load.php',
+			// 		type: 'POST',
+			// 		data: datastr,
+			// 		success: function(data) {
+			// 			// alert(data);
+			// 			$("#main_map").html(data);
+
+			// 		}
+			// 	});
+
+			// }
+
+			// function mdd_mapinfo() {
+
+			// 	var oparession = "mdd_mapinfo";
+			// 	var datastr = "oparession=" + oparession;
+			// 	//  alert(datastr);
+			// 	$.ajax({
+			// 		url: 'includes/home_page_map_load.php',
+			// 		type: 'POST',
+			// 		data: datastr,
+			// 		success: function(data) {
+			// 			// alert(data);
+			// 			$("#main_map").html(data);
+
+			// 		}
+			// 	});
+
+			// }
+
+			// function sunshine_mapinfo() {
+
+			// 	var oparession = "sunshine_mapinfo";
+			// 	var datastr = "oparession=" + oparession;
+			// 	//  alert(datastr);
+			// 	$.ajax({
+			// 		url: 'includes/home_page_map_load.php',
+			// 		type: 'POST',
+			// 		data: datastr,
+			// 		success: function(data) {
+			// 			// alert(data);
+			// 			$("#main_map").html(data);
+
+			// 		}
+			// 	});
+
+			// }
+
+			// function show_morphology_mapinfo() {
+
+			// 	var oparession = "show_morphology_mapinfo";
+			// 	var datastr = "oparession=" + oparession;
+			// 	//  alert(datastr);
+			// 	$.ajax({
+			// 		url: 'includes/home_page_map_load.php',
+			// 		type: 'POST',
+			// 		data: datastr,
+			// 		success: function(data) {
+			// 			// alert(data);
+			// 			$("#main_map").html(data);
+
+			// 		}
+			// 	});
+
+			// }
+
+			// function show_gwd_mapinfo() {
+
+			// 	var oparession = "show_gwd_mapinfo";
+			// 	var datastr = "oparession=" + oparession;
+			// 	//  alert(datastr);
+			// 	$.ajax({
+			// 		url: 'includes/home_page_map_load.php',
+			// 		type: 'POST',
+			// 		data: datastr,
+			// 		success: function(data) {
+			// 			// alert(data);
+			// 			$("#main_map").html(data);
+
+			// 		}
+			// 	});
+
+			// }
+
+			// function show_gww_mapinfo() {
+
+			// 	var oparession = "show_gww_mapinfo";
+			// 	var datastr = "oparession=" + oparession;
+			// 	//  alert(datastr);
+			// 	$.ajax({
+			// 		url: 'includes/home_page_map_load.php',
+			// 		type: 'POST',
+			// 		data: datastr,
+			// 		success: function(data) {
+			// 			// alert(data);
+			// 			$("#main_map").html(data);
+
+			// 		}
+			// 	});
+
+			// }
+
+			// function show_gwq_mapinfo() {
+
+			// 	var oparession = "show_gwq_mapinfo";
+			// 	var datastr = "oparession=" + oparession;
+			// 	//  alert(datastr);
+			// 	$.ajax({
+			// 		url: 'includes/home_page_map_load.php',
+			// 		type: 'POST',
+			// 		data: datastr,
+			// 		success: function(data) {
+			// 			// alert(data);
+			// 			$("#main_map").html(data);
+
+			// 		}
+			// 	});
+
+			// }
+
+			// function surface_water_automated_waterlavel() {
+
+			// 	var oparession = "surface_water_automated_waterlavel";
+			// 	var datastr = "oparession=" + oparession;
+			// 	//  alert(datastr);
+			// 	$.ajax({
+			// 		url: 'includes/home_page_map_load.php',
+			// 		type: 'POST',
+			// 		data: datastr,
+			// 		success: function(data) {
+			// 			// alert(data);
+			// 			$("#main_map").html(data);
+
+			// 		}
+			// 	});
+
+			// }
+
+			// function surface_water_automated_rainfall() {
+
+			// 	var oparession = "surface_water_automated_rainfall";
+			// 	var datastr = "oparession=" + oparession;
+			// 	//  alert(datastr);
+			// 	$.ajax({
+			// 		url: 'includes/home_page_map_load.php',
+			// 		type: 'POST',
+			// 		data: datastr,
+			// 		success: function(data) {
+			// 			// alert(data);
+			// 			$("#main_map").html(data);
+
+			// 		}
+			// 	});
+
+			// }
+
+			// function ground_water_automated_watertable() {
+
+			// 	var oparession = "ground_water_automated_watertable";
+			// 	var datastr = "oparession=" + oparession;
+			// 	//  alert(datastr);
+			// 	$.ajax({
+			// 		url: 'includes/home_page_map_load.php',
+			// 		type: 'POST',
+			// 		data: datastr,
+			// 		success: function(data) {
+			// 			// alert(data);
+			// 			$("#main_map").html(data);
+
+			// 		}
+			// 	});
+
+			// }
+
+			// function show_bmd_mapinfo() {
+
+			// 	var oparession = "show_bmd_mapinfo";
+			// 	var datastr = "oparession=" + oparession;
+			// 	//  alert(datastr);
+			// 	$.ajax({
+			// 		url: 'includes/home_page_map_load.php',
+			// 		type: 'POST',
+			// 		data: datastr,
+			// 		success: function(data) {
+			// 			// alert(data);
+			// 			$("#main_map").html(data);
+
+			// 		}
+			// 	});
+
+			// }
+
+			// Function to close the map-info-box
+			function closeRainMapInfoBox() {
+				rainMapInfoBox.style.display = 'none';
+			}
+			//rainfall end
+
+
+			// Function to close the map-info-box
+			function closeOdLabelMapInfoBox() {
+				odMapInfoBox.style.display = 'none';
+			}
+
+			//observed discharge end
+			//morphology start
+
+			function closeEvaLabelMapInfoBox() {
+				evaporationMapInfoBox.style.display = 'none';
+			}
+
+			function closeOsLabelMapInfoBox() {
+				osMapInfoBox.style.display = 'none';
+			}
+			//observed sediment end
+
+			function closeSalLabelMapInfoBox() {
+				salinityMapInfoBox.style.display = 'none';
+			}
+			//salinity end
+
+
+			function closeTidalLabelMapInfoBox() {
+				tidalMapInfoBox.style.display = 'none';
+			}
+			//tidal end
+
+			//surface water  quality start
+
+
+
+
+			// Function to close the map-info-box
+			function closeSwqLabelMapInfoBox() {
+				swqMapInfoBox.style.display = 'none';
+			}
+			//surface water end
+
+			function closeCliLabelMapInfoBox() {
+				climatologyMapInfoBox.style.display = 'none';
+			}
+			//climatology end
+
+			//mdd start
+
+			// Function to close the map-info-box
+			function closeMddLabelMapInfoBox() {
+				mddMapInfoBox.style.display = 'none';
+			}
+			//mdd end
+
+			//sunshine start
+
+
+			// Function to close the map-info-box
+			function closeSunLabelMapInfoBox() {
+				sunshineMapInfoBox.style.display = 'none';
+			}
+			//sunshine end
+
+			// Function to close the map-info-box
+			function closeMorLabelMapInfoBox() {
+
+				morphologyMapInfoBox.style.display = 'none';
+			}
+			//morphology end
+			//gw daily start
+
+
+			// Function to close the map-info-box
+
+			function closeGwdLabelMapInfoBox() {
+				gwdMapInfoBox.style.display = 'none';
+			}
+			//gw daily end
+			//gw quality start
+
+			// Function to close the map-info-box
+			function closeGwqLabelMapInfoBox() {
+				gwqMapInfoBox.style.display = 'none';
+			}
+			//gw quality end
+			//gw weekly start
+
+			// Function to close the map-info-box
+
+			function closeGwwLabelMapInfoBox() {
+				gwwMapInfoBox.style.display = 'none';
+			}
+			// gw weekly end
+
+
+			//surface water automated rainfall start
+
+			// Function to close the map-info-box
+			function closeSwaRainfallLabelMapInfoBox() {
+				swaRainfallMapInfoBox.style.display = 'none';
+			}
+
+			//surface water automated rainfall end
+
+
+			// Function to close the map-info-box
+			function closeSwaWaterLabelMapInfoBox() {
+				swaWaterlevelMapInfoBox.style.display = 'none';
+			}
+
+			//surface water automated waterlevel end
+
+			//      //ground water automated water table start
+			// Function to close the map-info-box
+			function closeGwaWaterTableMapInfoBox() {
+				gwaWatertableMapInfoBox.style.display = 'none';
+			}
+
+
+			//      //ground water automated water table start
+			// Function to close the map-info-box
+			function closeBmdMapInfoBox() {
+				bmdAutomatedMapInfoBox.style.display = 'none';
+			}
+			function closeBmplswMapInfoBox() {
+				bmplswMapInfoBox.style.display = 'none';
+			}
+			function closeBmplgwMapInfoBox() {
+				bmplgwMapInfoBox.style.display = 'none';
+			}
+			function closeBmplrmMapInfoBox() {
+				bmplrmMapInfoBox.style.display = 'none';
+			}
+
+			// document.addEventListener('DOMContentLoaded', function() {
+			// 	let highlightedButton = null;
+
+			// 	function highlightButton(button) {
+			// 		if (highlightedButton) {
+			// 			highlightedButton.classList.remove('highlighted');
+			// 		}
+			// 		highlightedButton = button;
+			// 		button.classList.add('highlighted');
+			// 	}
+
+			// 	window.handleButtonClick = function(buttonId) {
+			// 		const button = document.getElementById(buttonId);
+			// 		if (button) {
+			// 			// Your existing code for button functionality
+
+			// 			// Highlight the clicked button and remove highlighting from the previous one
+			// 			highlightButton(button);
+			// 		}
+			// 	};
+
+			// 	// Your other script logic
+			// });
+
+			// function handleButtonClick(elementId) {
+			// 	// Remove the 'clicked' class from all previously clicked <td> elements
+			// 	var previouslyClickedTds = document.querySelectorAll('.clicked');
+			// 	previouslyClickedTds.forEach(function(td) {
+			// 		td.classList.remove('clicked');
+			// 	});
+
+			// 	// Get the clicked element by ID
+			// 	var clickedElement = document.getElementById(elementId);
+
+			// 	// Check if the clicked element is a <b> tag
+			// 	if (clickedElement && clickedElement.tagName.toLowerCase() === 'b') {
+			// 		// If the clicked element is a <b> tag, select its parent <td>
+			// 		var parentTd = clickedElement.parentNode;
+			// 		if (parentTd && parentTd.tagName.toLowerCase() === 'td') {
+			// 			parentTd.classList.add('clicked');
+			// 		}
+			// 	} else if (clickedElement && clickedElement.tagName.toLowerCase() === 'td') {
+			// 		// If the clicked element is already a <td>, add the 'clicked' class directly
+			// 		clickedElement.classList.add('clicked');
+			// 	}
+			// }
+		</script>
+
+		<!-- <script>
+			function highlightButton(buttonId) {
+				// Remove highlighting from all buttons
+				const allButtons = document.querySelectorAll('.map-info-btn');
+				allButtons.forEach(button => button.classList.remove('highlighted'));
+
+				// Highlight the clicked button
+				const clickedButton = document.getElementById(buttonId);
+				clickedButton.classList.add('highlighted');
+			}
+		</script> -->
+
+		<!-- <script src="../js/water_level_map.js"></script> -->
+
+		<script>
+			$(document).ready(function() {
+				// Handle dropdown change event
+				$('#tabSelector').change(function() {
+					var selectedTab = $(this).val();
+
+					// Hide all tab panes
+					$('.tab-pane').removeClass('show active');
+
+					// Show the selected tab pane
+					$(selectedTab).addClass('show active');
+				});
+
+				// Trigger change event on page load to show default tab
+				$('#tabSelector').trigger('change');
+
+				// Use Bootstrap Tab API to activate the default tab
+				var defaultTab = $('#tabSelector').val();
+				$('a[data-target="' + defaultTab + '"]').tab('show');
+			});
+		</script>
+
+		<script>
+			function toggleFullScreen(main_map) {
+				var element = document.getElementById(main_map);
+
+				if (!document.fullscreenElement) {
+					// Enter full-screen mode
+					if (element.requestFullscreen) {
+						element.requestFullscreen().then(() => {
+							setFullscreenStyles(true); // Apply fullscreen styles
+							updateFullscreenButtonContent(true); // Change button content to "Minimize"
+						});
+					} else if (element.mozRequestFullScreen) {
+						element.mozRequestFullScreen();
+						setFullscreenStyles(true); // Apply fullscreen styles
+						updateFullscreenButtonContent(true); // Change button content to "Minimize"
+					} else if (element.webkitRequestFullscreen) {
+						element.webkitRequestFullscreen();
+						setFullscreenStyles(true); // Apply fullscreen styles
+						updateFullscreenButtonContent(true); // Change button content to "Minimize"
+					} else if (element.msRequestFullscreen) {
+						element.msRequestFullscreen();
+						setFullscreenStyles(true); // Apply fullscreen styles
+						updateFullscreenButtonContent(true); // Change button content to "Minimize"
+					}
+				} else {
+					// Exit full-screen mode
+					if (document.exitFullscreen) {
+						document.exitFullscreen();
+					} else if (document.mozCancelFullScreen) {
+						document.mozCancelFullScreen();
+					} else if (document.webkitExitFullscreen) {
+						document.webkitExitFullscreen();
+					} else if (document.msExitFullscreen) {
+						document.msExitFullscreen();
+					}
+
+					setFullscreenStyles(false); // Reset styles to default
+					updateFullscreenButtonContent(false); // Change button content to "Full-screen"
+				}
+			}
+
+			// Listen for the fullscreenchange event
+			document.addEventListener('fullscreenchange', handleFullscreenChange);
+			document.addEventListener('mozfullscreenchange', handleFullscreenChange);
+			document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+			document.addEventListener('MSFullscreenChange', handleFullscreenChange);
+
+			function handleFullscreenChange() {
+				// Check if the document is currently in fullscreen mode
+				var isFullscreen = document.fullscreenElement || document.mozFullScreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+
+				// Apply or reset styles based on fullscreen mode
+				setFullscreenStyles(isFullscreen);
+				updateFullscreenButtonContent(isFullscreen);
+			}
+
+			function setFullscreenStyles(isFullscreen) {
+				// Get all elements with the class "fullscreen-child"
+				var fullscreenChildren = document.getElementsByClassName('fullscreen-child');
+
+				// Apply or reset styles based on fullscreen mode
+				for (var i = 0; i < fullscreenChildren.length; i++) {
+					if (isFullscreen) {
+						fullscreenChildren[i].style.width = '100%';
+						fullscreenChildren[i].style.height = '100%';
+					} else {
+						// Adjust these values based on your default styles
+						fullscreenChildren[i].style.width = '100%';
+						fullscreenChildren[i].style.height = '980px';
+					}
+				}
+			}
+
+			function updateFullscreenButtonContent(isFullscreen) {
+				// Get the fullscreen button
+				var fullscreenButton = document.querySelector('.fullscreen-btn');
+
+				// Change button content based on fullscreen mode
+				if (isFullscreen) {
+					fullscreenButton.innerHTML = '<svg xmlns="https://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-zoom-out" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.5 12a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11zm-.5-7a.5.5 0 0 0-1 0v2.793L6.354 8.146a.5.5 0 0 0-.708.708l2.5 2.5a.5.5 0 0 0 .708 0l2.5-2.5a.5.5 0 1 0-.708-.708L9 7.293V5.5z"/><path fill-rule="evenodd" d="M3.5 12a.5.5 0 0 0 1 0V9.207L6.354 11.5a.5.5 0 0 0 .708 0l2.5-2.5a.5.5 0 0 0-.708-.708L5 8.793V6.5a.5.5 0 0 0-1 0v2z"/></svg> Minimize';
+				} else {
+					fullscreenButton.innerHTML = '<svg xmlns="https://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-zoom-in" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M6.5 12a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11M13 6.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0" /><path d="M10.344 11.742c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1 6.538 6.538 0 0 1-1.398 1.4z" /><path fill-rule="evenodd" d="M6.5 3a.5.5 0 0 1 .5.5V6h2.5a.5.5 0 0 1 0 1H7v2.5a.5.5 0 0 1-1 0V7H3.5a.5.5 0 0 1 0-1H6V3.5a.5.5 0 0 1 .5-.5" /></svg> Full-screen';
+				}
+			}
+		</script>
+
+		<!-- <script>
+			var clickedTd = null; // Variable to store the parent td of the clicked b tag
+
+			function toggleFullScreen(main_map) {
+				var element = document.getElementById(main_map);
+
+				if (!document.fullscreenElement) {
+					// Enter full-screen mode
+					if (element.requestFullscreen) {
+						element.requestFullscreen().then(() => {
+							setFullscreenStyles(true); // Apply fullscreen styles
+							updateFullscreenButtonContent(true); // Change button content to "Minimize"
+						});
+					} else if (element.mozRequestFullScreen) {
+						element.mozRequestFullScreen();
+						setFullscreenStyles(true); // Apply fullscreen styles
+						updateFullscreenButtonContent(true); // Change button content to "Minimize"
+					} else if (element.webkitRequestFullscreen) {
+						element.webkitRequestFullscreen();
+						setFullscreenStyles(true); // Apply fullscreen styles
+						updateFullscreenButtonContent(true); // Change button content to "Minimize"
+					} else if (element.msRequestFullscreen) {
+						element.msRequestFullscreen();
+						setFullscreenStyles(true); // Apply fullscreen styles
+						updateFullscreenButtonContent(true); // Change button content to "Minimize"
+					}
+				} else {
+					// Exit full-screen mode
+					if (document.exitFullscreen) {
+						document.exitFullscreen();
+					} else if (document.mozCancelFullScreen) {
+						document.mozCancelFullScreen();
+					} else if (document.webkitExitFullscreen) {
+						document.webkitExitFullscreen();
+					} else if (document.msExitFullscreen) {
+						document.msExitFullscreen();
+					}
+
+					setFullscreenStyles(false); // Reset styles to default
+					updateFullscreenButtonContent(false); // Change button content to "Full-screen"
+
+					// Add the 'clicked' class back to the previously clicked <td> when exiting full-screen
+					if (clickedTd) {
+						clickedTd.classList.add('clicked');
+					}
+				}
+			}
+
+			// Listen for the fullscreenchange event
+			document.addEventListener('fullscreenchange', handleFullscreenChange);
+			document.addEventListener('mozfullscreenchange', handleFullscreenChange);
+			document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+			document.addEventListener('MSFullscreenChange', handleFullscreenChange);
+
+			function handleFullscreenChange() {
+				// Check if the document is currently in fullscreen mode
+				var isFullscreen = document.fullscreenElement || document.mozFullScreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+
+				// Apply or reset styles based on fullscreen mode
+				setFullscreenStyles(isFullscreen);
+				updateFullscreenButtonContent(isFullscreen);
+
+				// Store the parent td of the clicked b tag when entering full-screen mode
+				if (isFullscreen) {
+					var clickedBTag = document.querySelector('b.clicked');
+					if (clickedBTag) {
+						clickedTd = clickedBTag.parentNode;
+					}
+				}
+			}
+
+			function setFullscreenStyles(isFullscreen) {
+				// Get all elements with the class "fullscreen-child"
+				var fullscreenChildren = document.getElementsByClassName('fullscreen-child');
+
+				// Apply or reset styles based on fullscreen mode
+				for (var i = 0; i < fullscreenChildren.length; i++) {
+					if (isFullscreen) {
+						fullscreenChildren[i].style.width = '100%';
+						fullscreenChildren[i].style.height = '100%';
+					} else {
+						// Adjust these values based on your default styles
+						fullscreenChildren[i].style.width = '100%';
+						fullscreenChildren[i].style.height = '680px';
+					}
+				}
+			}
+
+			function updateFullscreenButtonContent(isFullscreen) {
+				// Get the fullscreen button
+				var fullscreenButton = document.querySelector('.fullscreen-btn');
+
+				// Change button content based on fullscreen mode
+				if (isFullscreen) {
+					fullscreenButton.innerHTML = '<svg xmlns="https://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-zoom-out" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.5 12a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11zm-.5-7a.5.5 0 0 0-1 0v2.793L6.354 8.146a.5.5 0 0 0-.708.708l2.5 2.5a.5.5 0 0 0 .708 0l2.5-2.5a.5.5 0 1 0-.708-.708L9 7.293V5.5z"/><path fill-rule="evenodd" d="M3.5 12a.5.5 0 0 0 1 0V9.207L6.354 11.5a.5.5 0 0 0 .708 0l2.5-2.5a.5.5 0 0 0-.708-.708L5 8.793V6.5a.5.5 0 0 0-1 0v2z"/></svg> Minimize';
+				} else {
+					fullscreenButton.innerHTML = '<svg xmlns="https://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-zoom-in" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M6.5 12a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11M13 6.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0" /><path d="M10.344 11.742c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1 6.538 6.538 0 0 1-1.398 1.4z" /><path fill-rule="evenodd" d="M6.5 3a.5.5 0 0 1 .5.5V6h2.5a.5.5 0 0 1 0 1H7v2.5a.5.5 0 0 1-1 0V7H3.5a.5.5 0 0 1 0-1H6V3.5a.5.5 0 0 1 .5-.5" /></svg> Full-screen';
+				}
+			}
+		</script> -->
+
+
+		<script>
+			// Add event listener to the select element
+			document.getElementById('tabSelector').addEventListener('change', function() {
+				// Get the selected tab content ID
+				var selectedTabId = this.value;
+
+				// Remove the border class from all previously clicked <td> elements
+				var previouslyClickedTds = document.querySelectorAll('.clicked');
+				previouslyClickedTds.forEach(function(td) {
+					td.classList.remove('clicked');
+				});
+
+				// Programmatically click on the first <td> element within the corresponding tab content
+				var firstTd = document.querySelector(selectedTabId + ' td:first-child');
+
+				// Check if the first <td> element is found
+				if (firstTd) {
+					// Find the <b> tag within the first <td> element
+					var firstBTag = firstTd.querySelector('b');
+
+					// Check if the <b> tag is found
+					if (firstBTag) {
+						// Programmatically trigger a click event on the <b> tag
+						firstBTag.click();
+					} else {
+						console.error("B tag not found within the first <td> element in the selected tab content");
+					}
+
+					// Add the border class to the first <td> element
+					firstTd.classList.add('clicked');
+				} else {
+					// Handle the case when the first <td> element is not found
+					console.error("First <td> element not found in the selected tab content");
+				}
+			});
+		</script>
+
+		<script>
+			document.addEventListener('DOMContentLoaded', function() {
+				// Add event listener to all <b> tags
+				var bTags = document.querySelectorAll('td b');
+				bTags.forEach(function(bTag) {
+					bTag.addEventListener('click', function(event) {
+						// Check if the clicked element or its parent is the full-screen button
+						var isFullscreenButton = event.target.classList.contains('fullscreen-btn') || event.target.parentNode.classList.contains('fullscreen-btn');
+
+						if (!isFullscreenButton) {
+							// Remove the 'clicked' class from all previously clicked <td> elements
+							var previouslyClickedTds = document.querySelectorAll('.clicked');
+							previouslyClickedTds.forEach(function(td) {
+								td.classList.remove('clicked');
+							});
+
+							// Get the parent <td> element
+							var parentTd = bTag.parentNode;
+
+							// Check if the parent element is a <td>
+							if (parentTd && parentTd.tagName.toLowerCase() === 'td') {
+								// Add the 'clicked' class to the parent <td>
+								parentTd.classList.add('clicked');
+							}
+						}
+					});
+				});
+			});
+		</script>							</div>
+
+											</div>
+				</div>
+			</div>
+			<style>
+    .footer-content {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+    }
+
+    .plugin,
+    .plugin button,
+    .plugin input,
+    .plugin label,
+    .plugin select,
+    .plugin td,
+    .plugin textarea {
+        font-size: 12px;
+    }
+
+    .footer-content {
+        position: relative;
+    }
+
+    #informations {
+        position: relative;
+        z-index: 1;
+    }
+
+    .views-field-field-image {
+        position: relative;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .copyright-content {
+        /* padding: 5px 438px 0px 0; */
+        width: 100%;
+    }
+</style>
+<style>
+    .menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        /* Adjust alignment as needed */
+        padding: 0;
+        list-style: none;
+        margin: 0;
+
+    }
+
+    .menu li {
+        flex: 1 0 auto;
+        /* Allow items to grow */
+        text-align: center;
+        /* Adjust alignment as needed */
+
+    }
+
+    .menu li a {
+        font-size: 15px;
+    }
+
+    a:active,
+    a:link,
+    a:visited {
+        color: #f1f1f1;
+    }
+
+    ul li a:hover {
+        color: #fff !important;
+    }
+
+    .footer-logo {
+        width: 65%;
+        /* Adjust as needed */
+        height: auto;
+    }
+</style>
+
+<div class="region region-footer">
+    <div id="block-cmf-content-footer-region-block" class="block block-cmf-content">
+
+        <div class="content" style="width:100%; height:auto;">
+            <div class="wrapper footer-wrapper">
+                <div class="footer-top-wrapper" style="background: #071e3d; border-bottom: 0px;">
+                    <table style="width: 100%; color: white; border-collapse: collapse; padding: 20px 0;">
+                        <tr>
+                            <!-- Left Section -->
+                            <td style="width: 25%; vertical-align: top; padding-left:1%;">
+                                <h5 style="color: white;">About Us</h5>
+                                <p style="color: white; text-align: justify;">
+                                    Hydroinformatics and flood forecasting circle analyzes hydrological and hydrogeological data for quality control and flood forecasting, providing timely warnings to relevant authorities and the media. It publishes monthly flood and groundwater reports, coordinates with agencies on studies and research, and develops technologies for integrated water use.
+                                </p>
+                            </td>
+                            <td style="width: 1%;">
+
+                            </td>
+                            <!-- Middle Section (Important Links) -->
+                            <td style="width: 20%; vertical-align: top;">
+                                <h5 style="color: white;">Important Links</h5>
+                                <ul style="list-style: none; padding: 0; line-height: 1.5;">
+
+                                  <li>
+                                        <i class='fas fa-external-link-alt' style="color: white;"></i>
+                                        <u style="color:#f1f1f1">
+                                            <a target="_blank" href="https://bwdb.gov.bd/" title="Bangladesh Water Development Board" style="color: white;">Bangladesh Water Development Board</a>
+                                        </u>
+                                    </li>
+                                    <li>
+                                        <i class='fas fa-external-link-alt' style="color: white;"></i>
+                                        <u style="color:#f1f1f1">
+                                            <a target="_blank" href="http://ffwc.gov.bd/" title="Flood Forecasting & Warning Centre" style="color: white;">Flood Forecasting & Warning Centre</a>
+                                        </u>
+                                    </li>
+                                   
+                                    <li>
+                                        <i class='fas fa-external-link-alt' style="color: white;"></i>
+                                        <u style="color:#f1f1f1">
+                                            <a target="_blank" href="https://mowr.gov.bd/" title="Ministry of Water Resources" style="color: white;">Ministry of Water Resources</a>
+                                        </u>
+
+                                    </li>
+                                </ul>
+                            </td>
+
+
+                            <!-- Right Section (Contact Us) -->
+                            <td style="width: 20%; text-align: center; vertical-align: top;">
+                                <h5 style="color: white;">Contact Us</h5>
+                                <p style="color: white;">
+
+
+                                    Hydroinformatics and Flood Forecasting Circle,
+                                    Bangladesh Water Development Board,
+                                    72-Green Road, Dhaka-1215, Bangladesh.<br>
+                                    Email: se.pffc@bwdb.gov.bd, ser58@bwdb.gov.bd<br>
+                                    Phone: +88-02-58151530, +88-02-222230358,58<br>
+									Mobile :01765-527070
+                                </p>
+                            </td>
+
+                            <!-- Flag Counter Section -->
+                            <td style="width: 20%; vertical-align: top;">
+                                <a href="https://info.flagcounter.com/2gF2">
+                                    <img src="https://s11.flagcounter.com/count2/2gF2/bg_071e3d/txt_FFFFFF/border_071e3d/columns_3/maxflags_12/viewers_0/labels_1/pageviews_1/flags_0/percent_0/" alt="Flag Counter" border="0">
+                                </a>
+                            </td>
+                        </tr>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- footer bottom -->
+        <div class="footer-bottom" style="background-color: #08457B;">
+            <div style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
+                <!-- Logo Section -->
+                <div style="">
+                    <img src="images/footer_logo_mange.png" alt="Your Logo" class="footer-logo">
+                </div>
+
+                <!-- Copyright Section -->
+                <div style="flex-grow: 1; text-align: center; font-size: 13px;">
+                    <span style="color: white; margin-top: 0.6%; margin-left: -18%;">Copyright © <span style="color: white;" id="currentYear"></span> All Rights Reserved by BWDB</span>
+                </div>
+
+                <!-- Information Section -->
+                <div id="informations" style="color: white; font-size: 13px;">
+                    Designed By
+                    <a href="http://www.leotechbd.com/" target="_blank">
+                        <div style="background-color: white; display: inline-block;">
+                            <img src="images/leotech-logo.png" alt="Leotech Logo" title="http://www.leotechbd.com/" style="vertical-align: middle; width: 105px; height: 35px; margin-right: 5px;">
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+<script>
+    // Get the current year and set it in the span element
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+</script>
+<script>
+    // Function to generate a UUID (unique identifier)
+    function generateUUID() {
+        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+            var r = Math.random() * 16 | 0,
+                v = c === 'x' ? r : (r & 0x3 | 0x8);
+            return v.toString(16);
+        });
+    }
+
+    // Function to get or generate the visitor ID
+    function getVisitorID() {
+        // Check if a unique visitor ID is stored in localStorage
+        let visitorID = localStorage.getItem('visitorID');
+
+        // If not, generate one and store it in localStorage
+        if (!visitorID) {
+            visitorID = generateUUID();
+            localStorage.setItem('visitorID', visitorID);
+        }
+
+        return visitorID;
+    }
+
+    // Get the visitor ID
+    var visitorID = getVisitorID();
+
+    // Use jQuery AJAX to send the visitor ID to PHP
+    var datastr = "visitorID=" + encodeURIComponent(visitorID);
+
+    $.ajax({
+        type: "POST",
+        url: "includes/track_visitor.php",
+        data: datastr,
+        success: function(response) {
+            console.log(response);
+            console.log('svsd');
+            
+            var parts = response.split('#'); // Splits the string at the '#' character
+
+            // Update the counts in the UI
+            $("#todayCount").text(parts[0]);
+            $("#yesterdayCount").text(parts[1]);
+        },
+        error: function() {
+            console.log("Error in tracking visitors.");
+        }
+    });
+</script>		</div>
+	</body>
+
+	</html>

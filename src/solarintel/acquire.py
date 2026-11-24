@@ -51,11 +51,17 @@ def get(url: str, params, out: Path, retries: int = 5, verify: bool = True, time
     if out.exists() and out.stat().st_size > 0:
         return out
     last = None
-    for a in range(retries):
+    n429 = 0
+    a = 0
+    while a < retries:
         try:
             r = requests.get(url, params=params, headers=UA, timeout=timeout, verify=verify)
-            if r.status_code == 429:
-                time.sleep(30 * (a + 1)); continue
+            if r.status_code == 429 and n429 < 8:   # quota exhausted: wait patiently, do not count as a retry
+                n429 += 1
+                last = f"HTTP 429 (rate limit) x{n429}"
+                print("429 rate limit; waiting 10 min", out.name)
+                time.sleep(600); continue
+            a += 1
             r.raise_for_status()
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_bytes(r.content)
@@ -67,7 +73,8 @@ def get(url: str, params, out: Path, retries: int = 5, verify: bool = True, time
             return out
         except Exception as exc:  # noqa: BLE001
             last = exc
-            time.sleep(5 * (a + 1))
+            a += 1
+            time.sleep(5 * a)
     print("FAILED", url, last)
     _log({"file": str(out.relative_to(ROOT)).replace("\\", "/"), "url": url, "status": f"FAILED: {last}"[:300],
           "retrieved_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")})
@@ -114,6 +121,18 @@ def era5land():
             time.sleep(2)
 
 
+def era5():
+    """ERA5 (0.25°) daily precipitation, shortwave and 10-m wind: Open-Meteo's ERA5-Land archive returns null
+    for these variables (checked 2026-11-24), so they are taken from ERA5."""
+    for name, (lat, lon) in upazila_centroids().items():
+        get("https://archive-api.open-meteo.com/v1/archive",
+            {"latitude": lat, "longitude": lon, "start_date": START, "end_date": END,
+             "daily": "precipitation_sum,shortwave_radiation_sum,wind_speed_10m_mean,et0_fao_evapotranspiration",
+             "models": "era5", "timezone": "Asia/Dhaka", "wind_speed_unit": "ms"},
+            RAW / "era5" / f"daily_{slug(name)}.json")
+        time.sleep(2)
+
+
 # ---------------------------------------------------------------- CHIRPS v3 monthly (COG window reads)
 def chirps():
     import numpy as np
@@ -151,15 +170,32 @@ def chirps():
 
 # ---------------------------------------------------------------- SoilGrids 2.0
 def soil():
-    for name in SITES:
-        lat, lon = upazila_centroids()[name]
-        params = [("lon", lon), ("lat", lat)] + [("property", p) for p in
-                  ["clay", "sand", "silt", "bdod", "soc", "phh2o", "wv0033", "wv1500", "cec"]] + \
-                 [("depth", d) for d in ["0-5cm", "5-15cm", "15-30cm", "30-60cm"]] + [("value", "mean"),
-                                                                                       ("value", "Q0.05"), ("value", "Q0.95")]
-        get("https://rest.isric.org/soilgrids/v2.0/properties/query", params, RAW / "soilgrids" / f"{slug(name)}.json",
-            timeout=300)
-        time.sleep(5)
+    """SoilGrids 2.0 point values read from ISRIC's public VRT/COG files (REST API timed out repeatedly).
+    Values are stored raw (mapped units, before conversion factors) with their scale documented."""
+    import rasterio
+    from rasterio.warp import transform
+    opts = dict(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", GDAL_HTTP_MAX_RETRY="5", GDAL_HTTP_RETRY_DELAY="10")
+    out = RAW / "soilgrids" / "sites_point_values.json"
+    res = json.loads(out.read_text()) if out.exists() else {}
+    cs = upazila_centroids()
+    lats, lons = [cs[s][0] for s in SITES], [cs[s][1] for s in SITES]
+    for prop in ["clay", "sand", "silt", "bdod", "soc", "wv0033", "wv1500"]:
+        for depth in ["0-5cm", "5-15cm", "15-30cm"]:
+            key = f"{prop}_{depth}_mean"
+            if key in res:
+                continue
+            url = f"https://files.isric.org/soilgrids/latest/data/{prop}/{key}.vrt"
+            with rasterio.Env(**opts), rasterio.open("/vsicurl/" + url) as src:
+                xs, ys = transform("EPSG:4326", src.crs, lons, lats)
+                vals = [int(v[0]) for v in src.sample(list(zip(xs, ys)))]
+            res[key] = dict(zip(SITES, vals))
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps(res, indent=1))
+            _log({"file": str(out.relative_to(ROOT)).replace("\\", "/"), "url": url, "layer": key,
+                  "retrieved_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                  "values_raw": res[key],
+                  "units_note": "SoilGrids mapped units: clay/sand/silt g/kg; bdod cg/cm3; soc dg/kg; wv0033/wv1500 10^-3 cm3/cm3"})
+            print("soil", key, res[key])
 
 
 # ---------------------------------------------------------------- archived NWP forecasts (Open-Meteo Previous Runs)
@@ -221,7 +257,7 @@ def docs():
 
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
-    steps = {"elev": elev, "soil": soil, "power": power, "era5land": era5land, "nwp": nwp, "docs": docs, "chirps": chirps}
+    steps = {"elev": elev, "soil": soil, "power": power, "era5land": era5land, "era5": era5, "nwp": nwp, "docs": docs, "chirps": chirps}
     for k, fn in steps.items():
         if what in ("all", k):
             print("==", k); fn()

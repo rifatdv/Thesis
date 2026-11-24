@@ -1,0 +1,92 @@
+{
+ "clay_0-5cm_mean": {
+  "Porsha": 395,
+  "Niamatpur": 385,
+  "Naogaon Sadar": 433,
+  "Atrai": 449
+ },
+ "clay_5-15cm_mean": {
+  "Porsha": 406,
+  "Niamatpur": 395,
+  "Naogaon Sadar": 461,
+  "Atrai": 463
+ },
+ "clay_15-30cm_mean": {
+  "Porsha": 434,
+  "Niamatpur": 409,
+  "Naogaon Sadar": 438,
+  "Atrai": 456
+ },
+ "sand_0-5cm_mean": {
+  "Porsha": 233,
+  "Niamatpur": 201,
+  "Naogaon Sadar": 208,
+  "Atrai": 217
+ },
+ "sand_5-15cm_mean": {
+  "Porsha": 230,
+  "Niamatpur": 197,
+  "Naogaon Sadar": 201,
+  "Atrai": 214
+ },
+ "sand_15-30cm_mean": {
+  "Porsha": 219,
+  "Niamatpur": 192,
+  "Naogaon Sadar": 207,
+  "Atrai": 213
+ },
+ "silt_0-5cm_mean": {
+  "Porsha": 372,
+  "Niamatpur": 414,
+  "Naogaon Sadar": 359,
+  "Atrai": 334
+ },
+ "silt_5-15cm_mean": {
+  "Porsha": 364,
+  "Niamatpur": 407,
+  "Naogaon Sadar": 338,
+  "Atrai": 323
+ },
+ "silt_15-30cm_mean": {
+  "Porsha": 347,
+  "Niamatpur": 400,
+  "Naogaon Sadar": 355,
+  "Atrai": 330
+ },
+ "bdod_0-5cm_mean": {
+  "Porsha": 131,
+  "Niamatpur": 129,
+  "Naogaon Sadar": 129,
+  "Atrai": 131
+ },
+ "bdod_5-15cm_mean": {
+  "Porsha": 133,
+  "Niamatpur": 131,
+  "Naogaon Sadar": 133,
+  "Atrai": 131
+ },
+ "bdod_15-30cm_mean": {
+  "Porsha": 133,
+  "Niamatpur": 133,
+  "Naogaon Sadar": 137,
+  "Atrai": 134
+ },
+ "soc_0-5cm_mean": {
+  "Porsha": 201,
+  "Niamatpur": 199,
+  "Naogaon Sadar": 208,
+  "Atrai": 242
+ },
+ "soc_5-15cm_mean": {
+  "Porsha": 135,
+  "Niamatpur": 144,
+  "Naogaon Sadar": 143,
+  "Atrai": 164
+ },
+ "soc_15-30cm_mean": {
+  "Porsha": 92,
+  "Niamatpur": 99,
+  "Naogaon Sadar": 100,
+  "Atrai": 97
+ }
+}
