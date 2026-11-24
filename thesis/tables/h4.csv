@@ -1,0 +1,13 @@
+Season,Strategy,Min. multiple (median ≤2 d),Min. PV (kWp ha⁻¹),Min. multiple (mean ≤2 d)
+Aus,CF,0.8,2.7,1.1
+Aus,AWD,0.9,3.04,1.1
+Aus,AWD-R,0.9,3.04,1.1
+Aus,SA-MPC,0.8,2.7,1.1
+Aman,CF,0.5,1.69,0.5
+Aman,AWD,0.5,1.69,0.5
+Aman,AWD-R,0.5,1.69,0.5
+Aman,SA-MPC,0.5,1.69,0.5
+Boro,CF,1.1,3.72,1.2
+Boro,AWD,1.1,3.72,1.6
+Boro,AWD-R,1.1,3.72,1.4
+Boro,SA-MPC,1.2,4.06,1.4

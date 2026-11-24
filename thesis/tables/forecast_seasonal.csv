@@ -1,0 +1,9 @@
+Target,Model,Aman (Jul-Nov),Aus (Apr-Jul),Boro (Dec-Apr)
+Rain amount,Random forest,0.393,0.306,0.154
+Rain amount,XGBoost,0.421,0.301,0.129
+Rain occurrence,Logistic,0.29,0.254,0.232
+Rain occurrence,Random forest,0.312,0.264,0.272
+Rain occurrence,XGBoost,0.312,0.264,0.287
+Irradiance,Persistence,0.009,-0.036,0.18
+Irradiance,Random forest,0.361,0.305,0.387
+Irradiance,XGBoost,0.383,0.284,0.375

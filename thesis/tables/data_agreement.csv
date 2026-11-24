@@ -1,0 +1,11 @@
+Quantity,Value
+Daily rainfall correlation (r),0.63
+Monthly rainfall correlation (r),0.88
+"Mean annual rainfall, POWER (mm)",1512
+"Mean annual rainfall, ERA5 (mm)",1784
+Wet-day (≥1 mm) frequency POWER / ERA5,0.436 / 0.439
+POWER wet days also wet in ERA5,0.860
+Daily irradiance correlation (r),0.74
+"Annual irradiance trend, Kendall τ (p)",-0.60 (0.0000)
+PV yield trend (kWh kWp⁻¹ yr⁻¹ per year),-5.4
+Mean PV DC yield 2001–2014 / 2015–2025 (kWh kWp⁻¹),1476 / 1400
