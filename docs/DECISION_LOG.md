@@ -112,3 +112,25 @@ latency setting, model families, grid, seed, split, and the execution environmen
 checkpoints raise `StaleCheckpoint`. Writes are atomic (process-unique temp file + fsync + `os.replace`). The pre-existing
 cpu outputs were "adopted" (provenance attached, payload verified bit-identical to a backup). Single-writer rule: one
 Claude session only (user instruction, 2026-11-25).
+
+## D-6B-005 — OPEN ISSUE: pump start-up power is a lookup-table artefact (2026-11-25)
+Found by `experiments/e03b_pump_simulation.py` before any scheduling run and before any test outcome. In `pump.Pump`
+the electrical input is rho·g·Q·H/(eta_p·eta_motor·eta_vfd), which tends to 0 as Q tends to 0. The model has no
+shut-off (no-flow) power, so the "minimum operating power" is set by the first non-zero point of the 400-point
+`curve()` table. Niamatpur design pump at 15 m static head: start power 2,442 / 2,294 / 1,137 / 360 W for 50 / 400 /
+4,000 / 40,000 table points. Simulated 2015–2025 volume changes by +2.7 % and pumping hours by +84 % between 400 and
+40,000 points. The sizing results (e03, D-2A-005..008) used 400 points. **Not changed yet.** A physical fix needs a
+shut-off power assumption, and no verified source has been read for it. Decision required from the author before
+e04 scheduling: (a) add a no-flow shaft-power term with a sourced shut-off power fraction, or (b) keep the model and
+report the 400-point threshold as an explicit, resolution-dependent assumption with sensitivity.
+Also found: the 12 m design pump cannot deliver at 25 m groundwater (static head 28 m > shut-off head 22.1 m). This is
+reported as infeasible in `results/tables/e03b_min_operating_power.csv`, not raised as an error.
+
+## D-6B-006 — SMAP and IMERG through NASA POWER: probe result (2026-11-25)
+The POWER methodology page lists "High-Resolution Sources" (SMAP L4 soil moisture ~9 km from 2015-03-31; IMERG
+0.1° precipitation) served through dedicated API parameters. A probe of the POWER Daily API (v2.10.5) at Porsha
+(88.518 E, 24.992 N) gave: `SFMC`/`RZMC`/`PRMC` (surface / root-zone / profile soil moisture) = fill value -999
+for 2015-03-29..04-05 (LST) and 2016-07-01..05 (UTC), so **SMAP remains unavailable** to this study. `IMERG_PRECTOT`
+returned values with the UTC time standard only (header `sources: ['IMERG']`). IMERG is **not** added to the frozen
+model inputs, because that would change the registered data design after model training. It may be used only as an
+independent, labelled cross-check of the reference rainfall. Probe files are not part of `datasets/raw`.
