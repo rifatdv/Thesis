@@ -89,3 +89,26 @@ Responds to the open checks in D-6B-003. Decided before any scheduling (validati
 
 ## D-2A-008 — Sizing reliability against time-varying demand (2026-11-24, session 2a)
 Decided after seeing training-year sizing outputs only; no scheduling, validation or test outcome existed. The previous test compared each 7-day PV-limited capacity with 7 × the *peak* design volume on every design day, including low-demand January and early-season days. That overstated requirements, because peak demand occurs only late in the season. The test now compares each 7-day capacity with the crop's gross requirement for the same 7-day window ((Kc·ET0 + S+P)/η_app, no rainfall credit, training years), and requires this on ≥ 90 % of windows. The analytical method is unchanged. Effect at 12 m groundwater depth: governing array 16–17 modules (6.4–6.8 kWp ha⁻¹, Aus); land-preparation windows (D-2A-007) recomputed: Aus 7–9, Aman 8, Boro 13–14 days.
+
+## D-6B-004 — Checkpoint integrity incident, data freeze and checkpoint provenance (2026-11-25)
+**Incident.** On 2026-11-24 two Claude sessions ran `e02_forecast.py` cpu concurrently (14:24–14:52). Both wrote the
+same lead checkpoints through one shared temporary filename, and both wrote `run_idealised_cpu.pkl` non-atomically.
+During that window the processed site files were rewritten (14:28–14:32) by a repeated `e01_data.py` run.
+**Evidence.** (1) Structural audit (`experiments/audit_forecast_checkpoints.py`): all 14 lead checkpoints load and are
+internally consistent, and both aggregates equal the concatenation of their leads. PASS. (2) Independent recompute
+on the current data of 6 of 14 checkpoints (idealised and operational leads 1, 2, 7). Lead 1 was computed before
+the data rewrite. Observations, climatology, persistence, logistic and ridge outputs are bit-identical. Only
+random-forest predictions differ, by at most 1.1e-14 (8.16 % of rows at idealised lead 2), and the chosen
+hyper-parameters are identical. (3) Root cause, shown directly: one fitted sklearn 1.9.1 RandomForest predicting the
+same input repeatedly with `n_jobs=-1` differs by up to 1.3e-15 between calls (thread-order summation of tree
+outputs). With `n_jobs=1` repeated predictions are bit-identical.
+**Decision.** The cpu outputs are valid and kept; nothing is recomputed. Exact comparison applies to deterministic
+outputs. Parallel-RF outputs are compared with atol = 1e-10, about 10^4 times the observed noise and far below any
+reported metric precision.
+**Safeguards (implemented, 45 tests pass).** Processed datasets frozen in
+`datasets/metadata/processed_freeze_sha256.json` (raw files: `raw_sha256.json`); `e02` refuses to run if inputs
+differ. Every checkpoint/aggregate stores provenance: data SHA-256 of the exact model inputs, `COMPUTE_VERSION`,
+latency setting, model families, grid, seed, split, and the execution environment. Mismatched or provenance-less
+checkpoints raise `StaleCheckpoint`. Writes are atomic (process-unique temp file + fsync + `os.replace`). The pre-existing
+cpu outputs were "adopted" (provenance attached, payload verified bit-identical to a backup). Single-writer rule: one
+Claude session only (user instruction, 2026-11-25).
