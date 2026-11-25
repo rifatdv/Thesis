@@ -246,6 +246,8 @@
   "D-6B-007 \u2014 Resolution of D-6B-005: explicit pump start-up threshold (2026-11-25, author decision)",
   "D-6B-008 \u2014 Scheduling experiment made resumable; pump start-up sensitivity added (2026-11-25)",
   "D-6B-009 \u2014 Correction to D-6B-004: aggregate-vs-lead comparison was not exact (2026-11-25)",
-  "D-6B-010 \u2014 Scheduling sections run in parallel processes (2026-11-25)"
+  "D-6B-010 \u2014 Scheduling sections run in parallel processes (2026-11-25)",
+  "D-6B-011 \u2014 Documentation correction: advisor fallback (2026-11-25)",
+  "D-6B-012 \u2014 Bug fix: rainfall-aware strategy in the NWP-driven arm never irrigated (2026-11-25)"
  ]
 }
