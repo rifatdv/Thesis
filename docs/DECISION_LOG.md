@@ -134,3 +134,22 @@ for 2015-03-29..04-05 (LST) and 2016-07-01..05 (UTC), so **SMAP remains unavaila
 returned values with the UTC time standard only (header `sources: ['IMERG']`). IMERG is **not** added to the frozen
 model inputs, because that would change the registered data design after model training. It may be used only as an
 independent, labelled cross-check of the reference rainfall. Probe files are not part of `datasets/raw`.
+
+## D-6B-007 — Resolution of D-6B-005: explicit pump start-up threshold (2026-11-25, author decision)
+Decided by the author (option "explicit start threshold") before any scheduling run or test-period simulation.
+`Pump.start_power_w(H_static)` = P_in at the speed step (n_max − n_min)/399 above n_min = sqrt(H_static/H0), times
+`start_scale` (default 1). This reproduces the original 400-point table bit for bit (verified at 9/15/21/28 m static
+head; sizing and `models/system_design.json` remain valid without re-running). The threshold no longer depends on
+the interpolation resolution: Niamatpur pumping hours 2015–2025 are 22,749 at both 400 and 40,000 points, where
+the old code gave 22,749 vs 41,839. The threshold is an **assumption without a physical source** (the model has no
+no-flow shaft power). Its consequence that start-up power at 21 m is below that at 15 m is a property of this
+assumption, not a measured behaviour. Sensitivity: `start_scale` ∈ {0.5, 1.5} in the scheduling sensitivity analysis.
+Regression test: `tests/test_physics.py::test_pump_start_threshold_resolution_independent_and_scalable`.
+
+## D-6B-008 — Scheduling experiment made resumable; pump start-up sensitivity added (2026-11-25)
+Before the first scheduling run. `e04_scheduling.py` writes `results/scheduling/provenance.json` (SHA-256 of
+the frozen-data manifest, scheduler forecast set, system design and the simulation source files). It refuses to mix
+outputs if these change. Each section (validation tuning, frozen test, NWP arm, all-years, each sensitivity scenario,
+ablation) is written atomically and reloaded on resume, so no section is run twice. Two sensitivity scenarios were
+added for D-6B-007: pump start-up threshold x0.5 and x1.5. No strategy, metric, tuning grid or selection rule was
+changed.
