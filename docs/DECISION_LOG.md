@@ -105,7 +105,7 @@ outputs). With `n_jobs=1` repeated predictions are bit-identical.
 **Decision.** The cpu outputs are valid and kept; nothing is recomputed. Exact comparison applies to deterministic
 outputs. Parallel-RF outputs are compared with atol = 1e-10, about 10^4 times the observed noise and far below any
 reported metric precision.
-**Safeguards (implemented, 45 tests pass).** Processed datasets frozen in
+**Safeguards (implemented; full suite 43 tests pass).** Processed datasets frozen in
 `datasets/metadata/processed_freeze_sha256.json` (raw files: `raw_sha256.json`); `e02` refuses to run if inputs
 differ. Every checkpoint/aggregate stores provenance: data SHA-256 of the exact model inputs, `COMPUTE_VERSION`,
 latency setting, model families, grid, seed, split, and the execution environment. Mismatched or provenance-less
