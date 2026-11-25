@@ -31,10 +31,11 @@ for name, (le, lp) in SETTINGS.items():
             fam, hp = sel[name]["family"][t], sel[name]["hp"][f"{lead}|{t}"]
             if fam == "xgb" and XGB_DEVICE != "cuda":
                 print(f"skip {name} lead {lead} {t}: selected family xgb requires SI_XGB_DEVICE=cuda (D-001)"); continue
-            y = D[f"y_{t}"].astype(int) if t == "occ" else D[f"y_{t}"]
-            m = make_model(t, fam, hp).fit(D.loc[tr, Xcols], y[tr])
+            y = D[f"y_{t}"]
+            ytr, yva = (y[tr].astype(int), y[va].astype(int)) if t == "occ" else (y[tr], y[va])
+            m = make_model(t, fam, hp).fit(D.loc[tr, Xcols], ytr)
             scoring = "neg_brier_score" if t == "occ" else "neg_mean_squared_error"
-            pi = permutation_importance(m, D.loc[va, Xcols], y[va], scoring=scoring, n_repeats=10, random_state=SEED, n_jobs=1)
+            pi = permutation_importance(m, D.loc[va, Xcols], yva, scoring=scoring, n_repeats=10, random_state=SEED, n_jobs=1)
             for c, mu, sd in zip(Xcols, pi.importances_mean, pi.importances_std):
                 rows.append({"setting": name, "lead": lead, "target": t, "family": fam, "feature": c,
                              "importance_mean": mu, "importance_std": sd, "scoring": scoring})
