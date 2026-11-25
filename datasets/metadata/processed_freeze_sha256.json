@@ -1,0 +1,26 @@
+{
+ "frozen_utc": "2026-11-25T05:35:34+00:00",
+ "status": "FROZEN - forecasting/sizing/scheduling inputs; any change invalidates checkpoints (DECISION_LOG D-6B-004)",
+ "files": {
+  "daily_atrai.csv": {
+   "sha256": "7a44f4c23e60a5ad759bc28e39cdaaca8e0003e6e8eef924d277a597ea840fc0",
+   "bytes": 1040758
+  },
+  "daily_naogaon_sadar.csv": {
+   "sha256": "71ba968050366b07ac5c2cf7b278d234b15f196f2832eb853eac7c35c774ed50",
+   "bytes": 1039770
+  },
+  "daily_niamatpur.csv": {
+   "sha256": "5dcbf792241ab78105bfccb736241ba02cb40cf52eb740d5c03a26335eeec5a6",
+   "bytes": 1040683
+  },
+  "daily_porsha.csv": {
+   "sha256": "4b44d27e26aa18b0e277bea0b4010d235243c8c7a3378cadcf368be25b705b29",
+   "bytes": 1038158
+  },
+  "site_grid_cells.csv": {
+   "sha256": "cea6f5091db80a66260583366f28f0c438f11360e6489de88e78522cb3c68532",
+   "bytes": 439
+  }
+ }
+}

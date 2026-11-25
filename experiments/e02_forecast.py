@@ -19,10 +19,18 @@ from sklearn.metrics import f1_score, precision_score, r2_score, recall_score, r
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from solarintel.acquire import SITES, slug  # noqa: E402
-from solarintel.forecast import LEADS, MODEL_GRID, SEED, WET, XGB_DEVICE, predict_period, run  # noqa: E402
+from solarintel.forecast import (LEADS, MODEL_GRID, SEED, WET, XGB_DEVICE, StaleCheckpoint, atomic_pickle,  # noqa: E402
+                                 check_provenance, environment, predict_period, provenance, run)
 
 OUT = ROOT / "results" / "forecast"; OUT.mkdir(parents=True, exist_ok=True)
 T = ROOT / "results" / "tables"; T.mkdir(parents=True, exist_ok=True)
+# Inputs must match the frozen processed datasets (datasets/metadata/processed_freeze_sha256.json, D-6B-004)
+import hashlib  # noqa: E402
+FREEZE = json.load(open(ROOT / "datasets" / "metadata" / "processed_freeze_sha256.json"))["files"]
+for s in SITES:
+    fn = f"daily_{slug(s)}.csv"
+    if hashlib.sha256((ROOT / "datasets" / "processed" / fn).read_bytes()).hexdigest() != FREEZE[fn]["sha256"]:
+        raise SystemExit(f"{fn} differs from the frozen manifest - refusing to run (D-6B-004)")
 sites = {s: pd.read_csv(ROOT / "datasets" / "processed" / f"daily_{slug(s)}.csv", index_col=0, parse_dates=True)
          for s in SITES}
 SETTINGS = {"idealised": (0, 0), "operational": (None, 3)}
@@ -32,6 +40,7 @@ SETTINGS = {"idealised": (0, 0), "operational": (None, 3)}
 #   select    : merge cpu+gpu, validation-based family selection -> models/forecast_selection.json
 #   sched_cpu / sched_gpu : scheduler forecast sets for targets whose selected family runs on that hardware
 #   final     : merge scheduler sets, metrics, NWP comparison, bootstrap
+#   adopt_cpu : one-off - attach provenance to the pre-D-6B-004 cpu outputs after their recompute verification
 #   all       : every part in sequence on one machine
 PART = sys.argv[1] if len(sys.argv) > 1 else "all"
 GPU_FAMS, CPU_FAMS = {"xgb"}, {"logit", "ridge", "rf"}
@@ -44,18 +53,46 @@ def part_run(part):
     assert part != "gpu" or XGB_DEVICE == "cuda", "gpu part requires SI_XGB_DEVICE=cuda (DECISION_LOG D-001)"
     for name, (le, lp) in SETTINGS.items():
         f = OUT / f"run_{name}_{part}.pkl"
+        fams = GPU_FAMS if part == "gpu" else CPU_FAMS
+        prov = provenance(sites, le, lp, fams, part == "cpu")
         if f.exists():
-            print(name, part, "already complete:", f.name); continue
+            check_provenance(pickle.load(open(f, "rb")), prov, f.name)
+            print(name, part, "already complete (provenance OK):", f.name); continue
         preds, val, sel = run(sites, le, lp, log=lambda m: print(name, part, m, round(time.time() - t0), "s", flush=True),
-                              families=GPU_FAMS if part == "gpu" else CPU_FAMS, baselines=(part == "cpu"),
-                              ckpt_dir=CK, tag=f"{name}_{part}")
-        pickle.dump({"preds": preds, "val": val, "sel": sel}, open(f, "wb"))
+                              families=fams, baselines=(part == "cpu"), ckpt_dir=CK, tag=f"{name}_{part}")
+        atomic_pickle({"preds": preds, "val": val, "sel": sel, "provenance": prov, "environment": environment()}, f)
+
+
+def part_adopt_cpu():
+    """Attach provenance to cpu outputs written before D-6B-004. Only valid because these files were verified by an
+    independent recompute on the frozen data (6 of 14 leads; |diff| <= 1.1e-14, RF parallel summation order)."""
+    note = ("adopted 2026-11-25 after recompute verification on frozen data: idealised/operational leads 1, 2, 7 "
+            "identical within atol 1e-10 (RF n_jobs=-1 summation-order noise <= 1.1e-14); DECISION_LOG D-6B-004")
+    for name, (le, lp) in SETTINGS.items():
+        prov = provenance(sites, le, lp, CPU_FAMS, True)
+        for lead in LEADS:
+            ck = CK / f"run_{name}_cpu_lead{lead}.pkl"
+            c = pickle.load(open(ck, "rb"))
+            if "provenance" in c:
+                check_provenance(c, {**prov, "lead": lead}, ck.name); continue
+            c.update(provenance={**prov, "lead": lead}, environment={**environment(), "adopted": note})
+            atomic_pickle(c, ck)
+        f = OUT / f"run_{name}_cpu.pkl"
+        c = pickle.load(open(f, "rb"))
+        if "provenance" not in c:
+            c.update(provenance=prov, environment={**environment(), "adopted": note}); atomic_pickle(c, f)
+        print(name, "cpu outputs carry provenance")
 
 
 def part_select():
     selection = {}
     for name in SETTINGS:
         parts = [pickle.load(open(OUT / f"run_{name}_{p}.pkl", "rb")) for p in ("cpu", "gpu")]
+        le, lp = SETTINGS[name]
+        check_provenance(parts[0], provenance(sites, le, lp, CPU_FAMS, True), f"run_{name}_cpu.pkl")
+        check_provenance(parts[1], provenance(sites, le, lp, GPU_FAMS, False), f"run_{name}_gpu.pkl")
+        if parts[1]["environment"]["xgb_device"] != "cuda":
+            raise StaleCheckpoint(f"run_{name}_gpu.pkl was not produced with SI_XGB_DEVICE=cuda (D-001)")
         preds = pd.concat([x["preds"] for x in parts], ignore_index=True)
         val = pd.concat([x["val"] for x in parts], ignore_index=True)
         sel = {**parts[0]["sel"], **parts[1]["sel"]}
@@ -86,9 +123,12 @@ def part_sched(part):
         print(part, "no targets selected for this hardware"); return
     for key, (tr, pr) in sched_jobs().items():
         f = CK / f"sched_{part}_{key}.pkl"
+        sprov = {**provenance(sites, le, lp, None, False), "selection": json.dumps(sj, sort_keys=True),
+                 "targets": list(tg), "train_years": tr, "pred_years": pr}
         if f.exists():
-            continue
-        predict_period(sites, le, lp, fam, hp, tr, pr, targets=tg).to_pickle(f)
+            check_provenance(pickle.load(open(f, "rb")), sprov, f.name); continue
+        atomic_pickle({"frame": predict_period(sites, le, lp, fam, hp, tr, pr, targets=tg), "provenance": sprov,
+                       "environment": environment()}, f)
         print(part, key, "done", round(time.time() - t0), "s", flush=True)
 
 
@@ -96,16 +136,16 @@ def merge_sched():
     keys, cols = ["site", "issue", "target_date", "lead"], ["p_wet", "amt_pred", "rs_pred"]
     out = {}
     for key in sched_jobs():
-        fr = [pd.read_pickle(CK / f"sched_{p}_{key}.pkl") for p in ("sched_cpu", "sched_gpu")
+        fr = [pickle.load(open(CK / f"sched_{p}_{key}.pkl", "rb"))["frame"] for p in ("sched_cpu", "sched_gpu")
               if (CK / f"sched_{p}_{key}.pkl").exists()]
         m = fr[0]
         for g in fr[1:]:
             m = m.merge(g[keys + [c for c in cols if c in g]], on=keys, how="inner", validate="one_to_one")
             assert len(m) == len(fr[0]) == len(g), "scheduler forecast sets do not align"
         out[key] = m[keys + cols + ["rain_obs", "rs_obs"]]
-    pickle.dump({"val": out["val"], "test": out["test"],
-                 "oof": pd.concat([out[f"oof{y}"] for y in range(2015, 2022)], ignore_index=True)},
-                open(OUT / "scheduler_forecasts_operational.pkl", "wb"))
+    atomic_pickle({"val": out["val"], "test": out["test"],
+                   "oof": pd.concat([out[f"oof{y}"] for y in range(2015, 2022)], ignore_index=True)},
+                  OUT / "scheduler_forecasts_operational.pkl")
 
 
 steps = {"all": ["cpu", "gpu", "select", "sched_cpu", "sched_gpu", "final"]}.get(PART, [PART])
@@ -116,6 +156,8 @@ for st in steps:
         part_select()
     elif st in ("sched_cpu", "sched_gpu"):
         part_sched(st)
+    elif st == "adopt_cpu":
+        part_adopt_cpu()
 if "final" not in steps:
     sys.exit(0)
 merge_sched()

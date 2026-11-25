@@ -6,6 +6,7 @@ Split: train 2015-2021, validation 2022-2023 (hyper-parameter grid), test 2024-2
 """
 from __future__ import annotations
 
+import hashlib
 import itertools
 import json
 import os
@@ -28,6 +29,57 @@ VAL = ("2022-01-01", "2023-12-31")
 TEST = ("2024-01-01", "2025-12-31")
 # XGBoost device (docs/DECISION_LOG.md D-001): "cpu" (default, original) or "cuda" (Colab T4)
 XGB_DEVICE = os.environ.get("SI_XGB_DEVICE", "cpu")
+# Bump whenever the computation inside run()/predict_period() changes; checkpoints from another version are rejected.
+COMPUTE_VERSION = "e02-v1"
+
+
+class StaleCheckpoint(RuntimeError):
+    """A checkpoint whose provenance does not match the current data/configuration (DECISION_LOG D-6B-004)."""
+
+
+def atomic_pickle(obj, path: Path) -> None:
+    """Write via a process-unique temporary file + os.replace, so readers never see a partial file and two writers
+    never share a temporary file."""
+    path = Path(path)
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+    with open(tmp, "wb") as f:
+        pickle.dump(obj, f); f.flush(); os.fsync(f.fileno())
+    os.replace(tmp, path)
+
+
+def data_fingerprint(sites: dict[str, pd.DataFrame]) -> str:
+    """SHA-256 over the exact model inputs (site order, index, columns, values)."""
+    h = hashlib.sha256()
+    for name, df in sites.items():
+        h.update(name.encode()); h.update(pd.util.hash_pandas_object(df, index=True).to_numpy().tobytes())
+        h.update(",".join(df.columns).encode())
+    return h.hexdigest()
+
+
+def provenance(sites, lat_e5l, lat_pow, families, baselines) -> dict:
+    """Fields that must match for a checkpoint to be reused. Execution-environment fields are recorded separately."""
+    grid = {t: {f: g for f, g in MODEL_GRID[t].items() if families is None or f in families} for t in MODEL_GRID}
+    return {"compute_version": COMPUTE_VERSION, "data_sha256": data_fingerprint(sites), "lat_e5l": lat_e5l,
+            "lat_pow": lat_pow, "families": sorted(families) if families else "all", "baselines": baselines,
+            "seed": SEED, "grid": json.dumps(grid, sort_keys=True), "split": [TRAIN, VAL, TEST]}
+
+
+def environment() -> dict:
+    import platform
+    import sklearn
+    import xgboost
+    return {"python": platform.python_version(), "os": platform.platform(), "numpy": np.__version__,
+            "pandas": pd.__version__, "sklearn": sklearn.__version__, "xgboost": xgboost.__version__,
+            "xgb_device": XGB_DEVICE}
+
+
+def check_provenance(c: dict, prov: dict, name: str) -> None:
+    got = c.get("provenance")
+    if got is None:
+        raise StaleCheckpoint(f"{name}: no provenance (pre-D-6B-004 checkpoint; adopt it after verification)")
+    bad = [k for k in prov if json.dumps(got.get(k), default=str) != json.dumps(prov[k], default=str)]
+    if bad:
+        raise StaleCheckpoint(f"{name}: provenance mismatch in {bad}")
 
 # predictor groups by source -> latency key
 ERA5L_COLS = ["rain_era5", "tmax", "tmin", "tdew", "rh", "u10", "sm_0_to_7cm", "sm_7_to_28cm"]
@@ -146,10 +198,12 @@ def run(sites: dict[str, pd.DataFrame], lat_e5l: int, lat_pow: int, log=print, f
     ckpt_dir: if given, each lead is checkpointed and skipped on resume (the computation per lead is unchanged)."""
     selected, preds, val_table = {}, [], []
     fams = lambda target: [f for f in MODEL_GRID[target] if families is None or f in families]  # noqa: E731
+    prov = provenance(sites, lat_e5l, lat_pow, families, baselines)
     for lead in LEADS:
         ck = Path(ckpt_dir) / f"run_{tag}_lead{lead}.pkl" if ckpt_dir else None
         if ck is not None and ck.exists():
             c = pickle.load(open(ck, "rb"))
+            check_provenance(c, {**prov, "lead": lead}, ck.name)
             selected.update(c["selected"]); preds += c["preds"]; val_table += c["val"]
             log(f"lead {lead}: loaded checkpoint {ck.name}")
             continue
@@ -199,9 +253,8 @@ def run(sites: dict[str, pd.DataFrame], lat_e5l: int, lat_pow: int, log=print, f
             for fam, p in out.items():
                 preds.append(base.assign(target=target, model=fam, pred=np.clip(p, 0, None), obs=obs))
         if ck is not None:
-            tmp = ck.with_suffix(".tmp")
-            pickle.dump({"selected": sel_lead, "preds": preds[n_p:], "val": val_table[n_v:]}, open(tmp, "wb"))
-            os.replace(tmp, ck)
+            atomic_pickle({"selected": sel_lead, "preds": preds[n_p:], "val": val_table[n_v:],
+                           "provenance": {**prov, "lead": lead}, "environment": environment()}, ck)
     return pd.concat(preds, ignore_index=True), pd.DataFrame(val_table), selected
 
 

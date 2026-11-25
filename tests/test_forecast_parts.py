@@ -46,3 +46,38 @@ def test_split_equals_joint_and_resume(tmp_path, monkeypatch):
     pd.testing.assert_frame_equal(pr.reset_index(drop=True), pc.reset_index(drop=True))  # resumed from checkpoints
     assert sr == sc and len(vr) == len(vc)
     assert set(pg.model) == {"xgb"} and {"clim", "persist"} <= set(pc.model)
+
+
+def test_stale_and_unprovenanced_checkpoints_are_rejected(tmp_path, monkeypatch):
+    import pickle
+    import pytest
+    _small_grid(monkeypatch)
+    sites = fake_sites()
+    F.run(sites, 0, 0, log=lambda m: None, families={"logit", "ridge"}, ckpt_dir=tmp_path, tag="c")
+    changed = {k: v.copy() for k, v in sites.items()}
+    changed["s0"].iloc[100, 0] += 1.0                       # one changed input value
+    with pytest.raises(F.StaleCheckpoint, match="data_sha256"):
+        F.run(changed, 0, 0, log=lambda m: None, families={"logit", "ridge"}, ckpt_dir=tmp_path, tag="c")
+    with pytest.raises(F.StaleCheckpoint, match="lat_pow"):  # different latency setting, same tag
+        F.run(sites, 0, 3, log=lambda m: None, families={"logit", "ridge"}, ckpt_dir=tmp_path, tag="c")
+    ck = tmp_path / "run_c_lead1.pkl"
+    c = pickle.load(open(ck, "rb")); c.pop("provenance"); pickle.dump(c, open(ck, "wb"))
+    with pytest.raises(F.StaleCheckpoint, match="no provenance"):
+        F.run(sites, 0, 0, log=lambda m: None, families={"logit", "ridge"}, ckpt_dir=tmp_path, tag="c")
+
+
+def test_grid_change_rejected_and_partial_write_recovery(tmp_path, monkeypatch):
+    import pickle
+    import pytest
+    _small_grid(monkeypatch)
+    sites = fake_sites()
+    p1, _, _ = F.run(sites, 0, 0, log=lambda m: None, families={"logit", "ridge"}, ckpt_dir=tmp_path, tag="c")
+    # a crashed writer leaves a partial temp file; it must be ignored and must not corrupt the checkpoint
+    (tmp_path / "run_c_lead1.pkl.9999.tmp").write_bytes(b"\x80\x05partial")
+    p2, _, _ = F.run(sites, 0, 0, log=lambda m: None, families={"logit", "ridge"}, ckpt_dir=tmp_path, tag="c")
+    pd.testing.assert_frame_equal(p1, p2)
+    F.atomic_pickle({"x": 1}, tmp_path / "a.pkl")
+    assert pickle.load(open(tmp_path / "a.pkl", "rb")) == {"x": 1} and not list(tmp_path.glob("a.pkl.*.tmp"))
+    F.MODEL_GRID["occ"]["logit"] = [{"C": 5.0}]
+    with pytest.raises(F.StaleCheckpoint, match="grid"):
+        F.run(sites, 0, 0, log=lambda m: None, families={"logit", "ridge"}, ckpt_dir=tmp_path, tag="c")
