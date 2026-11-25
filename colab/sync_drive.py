@@ -23,7 +23,7 @@ from pathlib import Path
 LOCAL = Path(__file__).resolve().parents[1]
 
 PUSH = [  # owned by the local machine
-    "src/**/*.py", "experiments/*.py", "colab/*", "tests/*.py", "research/PROTOCOL.md", "docs/DECISION_LOG.md",
+    "src/**/*.py", "experiments/*.py", "colab/*", "tests/*.py", "notebooks/*.ipynb", "research/PROTOCOL.md", "docs/DECISION_LOG.md",
     "datasets/DATASET_REGISTRY.md", "datasets/processed/*", "datasets/metadata/*", "datasets/raw/documents/*",
     "datasets/raw/nwp_previous_runs/*", "models/system_design.json", "models/forecast_selection.json",
     "results/forecast/run_*_cpu.pkl", "results/forecast/checkpoints/*_cpu*", "results/scheduling/*",
