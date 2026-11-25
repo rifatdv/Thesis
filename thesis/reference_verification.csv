@@ -1,0 +1,60 @@
+n,key,type,check,result,detail
+1,shamsudduha2009,DOI,10.5194/hess-13-2373-2009,OK,Recent trends in groundwater levels in a highly seasonal hydrological system: the Ganges-B
+2,mojid2019,DOI,10.3390/w11061182,OK,Water Table Trend—A Sustainability Status of Groundwater Development in North-West Banglad
+3,acharjee2017,DOI,10.1016/j.agwat.2017.09.008,OK,Future changes in water requirements of Boro rice in the face of climate change in North-W
+4,hoque2016,DOI,10.14710/ijred.5.1.73-78,OK,Techno-Economic Evaluation of Solar Irrigation Plants Installed in Bangladesh
+5,mitra2023,DOI,10.1088/1748-9326/ad0eaf,OK,Unleashing the potential of solar irrigation in Bangladesh: key lessons from different imp
+6,sreda_sip,web,evidence file,OK,datasets/raw/documents/sreda_sip_statistics.htm
+7,rana2021,DOI,10.1016/j.renene.2020.11.100,OK,Financial and factors demand analysis of solar powered irrigation system in Boro rice prod
+8,holmgren2018,DOI,10.21105/joss.00884,OK,pvlib python: a python package for modeling solar energy systems
+9,anderson2023,DOI,10.21105/joss.05994,OK,pvlib python: 2023 project update
+10,shah2018,DOI,10.1088/1748-9326/aae53f,OK,Solar pumps and South Asia’s energy-groundwater nexus: exploring implications and reimagin
+11,tuong2005,DOI,10.1626/pps.8.231,OK,"More Rice, Less Water—Integrated Approaches for Increasing Water Productivity in Irrigated"
+12,norton2017,DOI,10.1016/j.fcr.2017.01.016,OK,"Impact of alternate wetting and drying on rice physiology, grain production, and grain qua"
+13,navarro2023,DOI,10.1007/s10098-023-02486-3,OK,An irrigation scheduling algorithm for sustainable energy consumption in pressurised irrig
+14,pardo2024,DOI,10.1016/j.renene.2023.119822,OK,Sizing and scheduling optimisation method for off-grid battery photovoltaic irrigation net
+15,cao2019,DOI,10.1016/j.agwat.2018.10.046,OK,Irrigation scheduling of paddy rice using short-term weather forecast data
+16,chen2021dqn,DOI,10.1016/j.agwat.2021.106838,OK,A reinforcement learning approach to irrigation decision-making for rice using weather for
+17,ji2023,DOI,10.1145/3571730,OK,Survey of Hallucination in Natural Language Generation
+18,fao56,web,evidence file,OK,"datasets/raw/documents/fao56_ch2_penman_monteith.htm, fao56_ch3_meteorological_data.htm, fao56_ch6_single_kc.htm, fao56_ch8_water_stress.htm"
+19,erbs1982,DOI,10.1016/0038-092x(82)90302-4,OK,"Estimation of the diffuse radiation fraction for hourly, daily and monthly-average global "
+20,perez1990,DOI,10.1016/0038-092x(90)90055-h,OK,Modeling daylight availability and irradiance components from direct and global irradiance
+21,faiman2008,DOI,10.1002/pip.813,OK,Assessing the outdoor operating temperature of photovoltaic modules
+22,breiman2001,DOI,10.1023/a:1010933404324,OK,Random Forests
+23,chen2016,DOI,10.1145/2939672.2939785,OK,XGBoost
+24,hersbach2020,DOI,10.1002/qj.3803,OK,The ERA5 global reanalysis
+25,gneiting2007,DOI,10.1198/016214506000001437,OK,"Strictly Proper Scoring Rules, Prediction, and Estimation"
+26,bergmeir2012,DOI,10.1016/j.ins.2011.12.028,OK,On the use of cross-validation for time series predictor evaluation
+27,efron1979,DOI,10.1214/aos/1176344552,OK,Bootstrap Methods: Another Look at the Jackknife
+28,kunsch1989,DOI,10.1214/aos/1176347265,OK,The Jackknife and the Bootstrap for General Stationary Observations
+29,mayne2014,DOI,10.1016/j.automatica.2014.10.128,OK,Model predictive control: Recent developments and future promise
+30,lewis2020,arXiv,arXiv:2005.11401,OK,Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks
+31,schick2023,arXiv,arXiv:2302.04761,OK,Toolformer: Language Models Can Teach Themselves to Use Tools
+32,idcol_sip,web,evidence file,OK,datasets/raw/documents/idcol_solar_irrigation.htm
+33,fagro2025,DOI,10.3389/fagro.2025.1598811,OK,Analysis of cumulative precipitation forecast accuracy and its impact on rice irrigation s
+34,wang2009,DOI,10.1061/(asce)0733-9496(2009)135:5(364),OK,Irrigation Scheduling—Role of Weather Forecasting and Farmers’ Behavior
+35,delgoda2016,DOI,10.1016/j.envsoft.2015.12.012,OK,Irrigation control based on model predictive control (MPC): Formulation of theory and vali
+36,water2024pv,DOI,10.3390/w16111493,OK,Optimization of the Coupling between Water and Energy Consumption in a Smart Integrated Ph
+37,mahinda2023,DOI,10.1186/s44147-023-00256-y,OK,Optimal control of a grid-connected photovoltaic agricultural water pumping system
+38,liakos2018,DOI,10.3390/s18082674,OK,Machine Learning in Agriculture: A Review
+39,wrm2024,DOI,10.1007/s11269-024-03969-8,OK,A Comparative Study of Machine Learning Models for Daily and Weekly Rainfall Forecasting
+40,bdsolar2023,DOI,10.1007/s00704-023-04638-3,OK,Estimation of solar radiation in data-scarce subtropical region using ensemble learning mo
+41,yang2018,DOI,10.1016/j.solener.2017.11.023,OK,History and trends in solar irradiance and PV power forecasting: A preliminary assessment 
+42,balaguer2024,arXiv,arXiv:2401.08406,OK,"RAG vs Fine-tuning: Pipelines, Tradeoffs, and a Case Study on Agriculture"
+43,jae2026,DOI,10.4081/jae.2026.1908,OK,Empowering farmers with artificial intelligence: a retrieval-augmented generation based la
+44,krishokbondhu2025,arXiv,arXiv:2510.18355,OK,KrishokBondhu: A Retrieval-Augmented Voice-Based Agricultural Advisory Call Center for Ben
+45,gelaro2017,DOI,10.1175/jcli-d-16-0758.1,OK,"The Modern-Era Retrospective Analysis for Research and Applications, Version 2 (MERRA-2)"
+46,sparks2018,DOI,10.21105/joss.01035,OK,"nasapower: A NASA POWER Global Meteorology, Surface Solar Energy and Climatology Data Clie"
+47,power_docs,web,evidence file,OK,datasets/raw/documents/power_docs_methodology.htm
+48,munozsabater2021,DOI,10.5194/essd-13-4349-2021,OK,ERA5-Land: a state-of-the-art global reanalysis dataset for land applications
+49,funk2015,DOI,10.1038/sdata.2015.66,OK,The climate hazards infrared precipitation with stations—a new environmental record for mo
+50,chirps_v3,web,evidence file,OK,datasets/raw/documents/chirps_v3_daily_readme.txt
+51,ethiopia2025,DOI,10.3389/frwa.2025.1536881,OK,Comparison and hydrological evaluation of different precipitation data for a large tropica
+52,poggio2021,DOI,10.5194/soil-7-217-2021,OK,SoilGrids 2.0: producing soil information for the globe with quantified spatial uncertaint
+53,saxton2006,DOI,10.2136/sssaj2005.0117,OK,Soil Water Characteristic Estimates by Texture and Organic Matter for Hydrologic Solutions
+54,entekhabi2010,DOI,10.1109/jproc.2010.2043918,OK,The Soil Moisture Active Passive (SMAP) Mission
+55,qwen2025,arXiv,arXiv:2412.15115,OK,Qwen2.5 Technical Report
+56,bamis_calendar,web,evidence file,OK,"datasets/raw/documents/bamis_rajshahi_boro_5105.pdf, bamis_rajshahi_aus_5072.pdf, bamis_rajshahi_aman_5085.pdf"
+57,geoboundaries,web,evidence file,OK,datasets/raw/boundaries/geoBoundaries-BGD-ADM3_meta.json
+58,openmeteo_api,web,evidence file,OK,datasets/metadata/download_log.jsonl
+59,cec_db,web,evidence file,OK,pvlib.pvsystem.retrieve_sam('CECMod')

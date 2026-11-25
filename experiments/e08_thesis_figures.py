@@ -98,8 +98,8 @@ save(fig, "r5_allyears_diff")
 # ---------------- r5_sensitivity: median paired difference per scenario
 sv = pd.read_csv(T / "e06_sensitivity_summary.csv").sort_values("median_d_pumped_pct", ascending=False)
 READ = {"S+P=1.5": "Seepage + percolation 1.5 mm/d", "S+P=5": "Seepage + percolation 5 mm/d", "eta_app=0.65": "Application efficiency 0.65",
-        "eta_app=0.95": "Application efficiency 0.95", "gw=6m (fixed array)": "Groundwater 6 m", "gw=18m (fixed array)": "Groundwater 18 m",
-        "gw=25m (fixed array)": "Groundwater 25 m", "pump eta=0.55": "Pump efficiency 0.55", "pump eta=0.80": "Pump efficiency 0.80",
+        "eta_app=0.95": "Application efficiency 0.95", "gw=6m (fixed array)": "Groundwater 6 m (pump re-matched)", "gw=18m (fixed array)": "Groundwater 18 m (pump re-matched)",
+        "gw=25m (fixed array)": "Groundwater 25 m (pump re-matched)", "pump eta=0.55": "Pump efficiency 0.55", "pump eta=0.80": "Pump efficiency 0.80",
         "pump start x0.5": "Pump start-up threshold ×0.5", "pump start x1.5": "Pump start-up threshold ×1.5", "PV x0.6": "PV array ×0.6",
         "PV x0.8": "PV array ×0.8", "PV x1.2": "PV array ×1.2", "soil Zr=0.3 m": "Root zone 0.3 m", "soil Zr=0.8 m": "Root zone 0.8 m",
         "forecast=climatology": "Climatology instead of forecasts", "rain forecast x0.5": "Rain forecast ×0.5", "rain forecast x1.5": "Rain forecast ×1.5",

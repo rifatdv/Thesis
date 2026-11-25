@@ -93,6 +93,27 @@ if (S / "allyears_runs.csv").exists():
 else:
     pending.append("H3 all-years secondary analysis (allyears_runs.csv)")
 pd.DataFrame(h3).to_csv(T / "e06_h3_ssmpc_vs_awd.csv", index=False)
+
+
+# Supplementary non-inferiority analysis (independent review, item 5): the registered CI of the MEDIAN unmet-demand
+# difference is degenerate when most differences are exactly zero, so the one-sided 95 % upper bound of the MEAN
+# difference (cluster bootstrap over season-years, 5000 resamples) is reported against the registered 5 mm margin.
+def ni_rows(df, label):
+    p = df.pivot_table(index=["site", "season", "year"], columns="strategy", values="unmet_demand_mm")
+    d = (p["SS-MPC"] - p["AWD"]).reset_index(name="d"); out = []
+    for sn, g in d.groupby("season"):
+        groups = [x.d.to_numpy() for _, x in g.groupby("year")]
+        up = float(np.percentile([np.mean(np.concatenate([groups[i] for i in rng.integers(0, len(groups), len(groups))])) for _ in range(NB)], 95)) if len(groups) >= 3 else float("nan")
+        out.append({"set": label, "season": sn, "n_cases": len(g), "n_clusters": len(groups), "mean_d_unmet_mm": float(g.d.mean()),
+                    "one_sided_95_upper_mm": up, "cases_ssmpc_worse_gt_0_1mm": int((g.d > 0.1).sum()), "max_d_unmet_mm": float(g.d.max()),
+                    "margin_mm": 5.0, "within_margin": (bool(up <= 5.0) if np.isfinite(up) else None)})
+    return out
+
+
+ni = ni_rows(test, "test 2024-2025")
+if (S / "allyears_runs.csv").exists():
+    ni += ni_rows(pd.read_csv(S / "allyears_runs.csv"), "retrospective 2015-2025")
+pd.DataFrame(ni).to_csv(T / "e06_h3_noninferiority_mean.csv", index=False)
 H["H3"] = {"statement": "Per season, SS-MPC seasonal pumping < conventional AWD (CI of median paired difference < 0, cluster bootstrap by season-year) and unmet demand not higher by > 5 mm",
            "results": h3,
            "limitation": "The frozen test has 2 season-years per season, so the cluster bootstrap is not defined (n_clusters < 3); the test result is reported descriptively and the 11-season-year secondary evaluation carries the inference."}
@@ -150,7 +171,13 @@ if (L / "runs.jsonl").exists():
                                          citation_ok=("citation_ok", "mean"), regenerated=("regenerated", "mean"),
                                          latency_median_s=("seconds", "median"), latency_p90_s=("seconds", lambda x: x.quantile(0.9)))
     by.round(3).to_csv(T / "e06_h5_llm_by_type.csv")
-    H["H5"] = {"statement": ">= 95 % numeric-unit consistency and >= 90 % citation correctness on the bilingual test set",
+    nq = r.check.apply(lambda c: c["n_quantities"]); nc = r.check.apply(lambda c: len(c["cited"]))
+    cond = {"answers_with_quantities": int((nq > 0).sum()), "numeric_ok_among_those": int(((nq > 0) & r.numeric_ok).sum()),
+            "answers_with_citations": int((nc > 0).sum()), "citation_ok_among_those": int(((nc > 0) & r.citation_ok).sum()),
+            "numeric_failures": int((~r.numeric_ok).sum()), "citation_failures": int((~r.citation_ok).sum()),
+            "out_of_scope_refusals": int(r[r.type == "out_of_scope"].correct.sum()), "out_of_scope_n": int((r.type == "out_of_scope").sum()),
+            "factually_correct": int(r.correct.sum())}
+    H["H5"] = {"conditional_metrics": cond, "statement": ">= 95 % numeric-unit consistency and >= 90 % citation correctness on the bilingual test set",
                "n_runs": len(r), "numeric_unit_consistency": num, "citation_correctness": cit,
                "factual_accuracy": float(r.correct.mean()), "regenerated_share": float(r.regenerated.mean()),
                "flagged_after_regeneration": int((~r.numeric_ok | ~r.citation_ok).sum()),

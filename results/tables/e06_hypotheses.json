@@ -234,6 +234,17 @@
   "energy_used_le_pv_all": true
  },
  "H5": {
+  "conditional_metrics": {
+   "answers_with_quantities": 21,
+   "numeric_ok_among_those": 18,
+   "answers_with_citations": 1,
+   "citation_ok_among_those": 0,
+   "numeric_failures": 3,
+   "citation_failures": 1,
+   "out_of_scope_refusals": 1,
+   "out_of_scope_n": 8,
+   "factually_correct": 19
+  },
   "statement": ">= 95 % numeric-unit consistency and >= 90 % citation correctness on the bilingual test set",
   "n_runs": 48,
   "numeric_unit_consistency": 0.9375,

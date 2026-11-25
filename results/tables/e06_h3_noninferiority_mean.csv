@@ -1,0 +1,7 @@
+set,season,n_cases,n_clusters,mean_d_unmet_mm,one_sided_95_upper_mm,cases_ssmpc_worse_gt_0_1mm,max_d_unmet_mm,margin_mm,within_margin
+test 2024-2025,Aman,8,2,0.0,,0,0.0,5.0,
+test 2024-2025,Aus,8,2,0.0,,0,0.0,5.0,
+test 2024-2025,Boro,8,2,-0.10939562188875285,,2,0.6132907041397466,5.0,
+retrospective 2015-2025,Aman,44,11,0.0,0.0,0,0.0,5.0,True
+retrospective 2015-2025,Aus,44,11,0.0,0.0,0,0.0,5.0,True
+retrospective 2015-2025,Boro,44,11,0.03257435944812131,0.1375033044857286,6,0.8185023803575562,5.0,True

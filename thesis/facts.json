@@ -980,5 +980,95 @@
   "forecast_lead1": 2000,
   "e06_cluster_and_block": 5000
  },
- "site_season_years": 132
+ "site_season_years": 132,
+ "ni_mean": {
+  "test 2024-2025|Aman": {
+   "mean": 0.0,
+   "upper95": null,
+   "worse_cases": 0,
+   "max": 0.0
+  },
+  "test 2024-2025|Aus": {
+   "mean": 0.0,
+   "upper95": null,
+   "worse_cases": 0,
+   "max": 0.0
+  },
+  "test 2024-2025|Boro": {
+   "mean": -0.109,
+   "upper95": null,
+   "worse_cases": 2,
+   "max": 0.61
+  },
+  "retrospective 2015-2025|Aman": {
+   "mean": 0.0,
+   "upper95": 0.0,
+   "worse_cases": 0,
+   "max": 0.0
+  },
+  "retrospective 2015-2025|Aus": {
+   "mean": 0.0,
+   "upper95": 0.0,
+   "worse_cases": 0,
+   "max": 0.0
+  },
+  "retrospective 2015-2025|Boro": {
+   "mean": 0.033,
+   "upper95": 0.138,
+   "worse_cases": 6,
+   "max": 0.82
+  }
+ },
+ "llm_conditional": {
+  "answers_with_quantities": 21,
+  "numeric_ok_among_those": 18,
+  "answers_with_citations": 1,
+  "citation_ok_among_those": 0,
+  "numeric_failures": 3,
+  "citation_failures": 1,
+  "out_of_scope_refusals": 1,
+  "out_of_scope_n": 8,
+  "factually_correct": 19
+ },
+ "boro_losses_allyears": {
+  "AWD": {
+   "perc_mm": 302.6,
+   "runoff_mm": 0.0,
+   "eta_mm": 465.9,
+   "irrig_net_mm": 758.8
+  },
+  "SS-MPC": {
+   "perc_mm": 283.5,
+   "runoff_mm": 0.0,
+   "eta_mm": 465.9,
+   "irrig_net_mm": 729.7
+  }
+ },
+ "boro_losses_test": {
+  "AWD": {
+   "perc_mm": 294.9,
+   "runoff_mm": 0.0,
+   "eta_mm": 481.2,
+   "irrig_net_mm": 784.7
+  },
+  "SS-MPC": {
+   "perc_mm": 270.1,
+   "runoff_mm": 0.0,
+   "eta_mm": 481.3,
+   "irrig_net_mm": 752.1
+  }
+ },
+ "rematched_pump_shutoff_25m": 39.0,
+ "llm_answers_without_quantities": 27,
+ "boro_allyears_net_irrig_diff_mm": 29.1,
+ "boro_allyears_perc_diff_mm": 19.1,
+ "references": {
+  "candidates": 60,
+  "verified": 59,
+  "doi": 54,
+  "arxiv": 5,
+  "cited_records": 50,
+  "cited_web": 9,
+  "cited_total": 59
+ }
 }

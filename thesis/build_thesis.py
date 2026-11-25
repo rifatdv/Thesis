@@ -237,7 +237,7 @@ class Builder:
             key = f"{m.group(1)}:{m.group(2)}"
             if key not in self.labels:
                 raise KeyError(f"unknown cross-reference {key}")
-            return {"fig": "Figure ", "tbl": "Table ", "eq": "Eq. "}[m.group(1)] + self.labels[key]
+            return {"fig": "Figure ", "tbl": "Table ", "eq": ""}[m.group(1)] + self.labels[key]
         return re.sub(r"@(fig|tbl|eq):([\w\-]+)", xref, text)
 
     def runs(self, p, text: str, size=None):
@@ -333,12 +333,15 @@ class Builder:
         t = self.doc.add_table(rows=len(rows), cols=len(rows[0])); t.style = "Table Grid"
         t.alignment = WD_TABLE_ALIGNMENT.CENTER
         repeat_header(t.rows[0])
+        keep = len(rows) <= 13                    # short tables are kept on one page (review item 17)
+        textcol = {j for j in range(len(rows[0])) if any(len(str(r[j])) > 30 for r in rows[1:] if j < len(r))}
         for i, row in enumerate(rows):
             for j, val in enumerate(row):
                 cell = t.cell(i, j)
                 p = cell.paragraphs[0]
                 p.paragraph_format.line_spacing, p.paragraph_format.space_after = 1.0, Pt(0)
-                p.alignment = WD_ALIGN_PARAGRAPH.LEFT if j == 0 else WD_ALIGN_PARAGRAPH.CENTER
+                p.paragraph_format.keep_with_next = keep and i < len(rows) - 1
+                p.alignment = WD_ALIGN_PARAGRAPH.LEFT if (j == 0 or j in textcol) else WD_ALIGN_PARAGRAPH.CENTER
                 self.runs(p, str(val), size=font)
                 if i == 0:
                     for rr in p.runs:
@@ -372,6 +375,16 @@ class Builder:
             r = p.add_run(f"[{i}]\t"); set_font(r, 11)
             for txt, it in ieee_entry(self.refs[k]):
                 r = p.add_run(txt); set_font(r, 11, italic=it)
+
+
+def new_list_number(doc) -> int:
+    """New numbering instance of the 'List Number' abstract numbering, restarting at 1."""
+    style_num = doc.styles["List Number"].element.pPr.numPr.numId.val
+    numbering = doc.part.numbering_part.element
+    abstract = next(n.abstractNumId.val for n in numbering.num_lst if n.numId == style_num)
+    num = numbering.add_num(abstract)
+    num.add_lvlOverride(ilvl=0).add_startOverride(1)
+    return num.numId
 
 
 def first_pass(texts) -> dict:
@@ -435,7 +448,8 @@ def build(out: Path):
             if s in ("::toc", "::lof", "::lot"):
                 flush()
                 title = {"::toc": "TABLE OF CONTENTS", "::lof": "LIST OF FIGURES", "::lot": "LIST OF TABLES"}[s]
-                h = b.doc.add_paragraph(); h.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                h = b.doc.add_paragraph() if s == "::toc" else b.doc.add_heading(level=1)
+                h.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 h.paragraph_format.page_break_before = True
                 r = h.add_run(title); set_font(r, 16, bold=True)
                 instr = {"::toc": 'TOC \\o "1-3" \\h \\z \\u', "::lof": 'TOC \\h \\z \\t "FigureCaption,1"',
@@ -477,7 +491,14 @@ def build(out: Path):
             m = re.match(r"^\s*([-*]|\d+\.)\s+(.*)", ln)
             if m:
                 flush()
-                p = b.para(m.group(2), style="List Bullet" if m.group(1) in "-*" else "List Number")
+                numbered = m.group(1) not in "-*"
+                p = b.para(m.group(2), style="List Number" if numbered else "List Bullet")
+                if numbered:
+                    if not getattr(b, "in_numbered", False):
+                        b.list_num_id = new_list_number(b.doc)
+                    pPr = p._p.get_or_add_pPr(); numPr = pPr.get_or_add_numPr()
+                    numPr.get_or_add_ilvl().val = 0; numPr.get_or_add_numId().val = b.list_num_id
+                b.in_numbered = numbered
                 p.paragraph_format.space_after = Pt(3)
                 i += 1; continue
             if s.startswith(">"):
@@ -485,6 +506,7 @@ def build(out: Path):
                 p = b.para(s.lstrip("> "))
                 p.paragraph_format.left_indent = Cm(1.0)
                 i += 1; continue
+            b.in_numbered = False
             buf.append(s); i += 1
         flush()
     if not any(f.name.startswith("90") for f in files):
@@ -502,6 +524,14 @@ def to_pdf(docx: Path, pdf: Path):
     word.DisplayAlerts = 0
     try:
         d = word.Documents.Open(str(docx))
+        # TOC / LOF / LOT entries in single spacing so the lists do not spill onto an extra page (review item 16);
+        # set on Word's own built-in styles, which the TOC fields use
+        for name in ("TOC 1", "TOC 2", "TOC 3", "Table of Figures"):
+            try:
+                pf = d.Styles(name).ParagraphFormat
+                pf.LineSpacingRule, pf.SpaceBefore, pf.SpaceAfter = 0, 0, 1     # 0 = wdLineSpaceSingle
+            except Exception:  # noqa: BLE001
+                pass
         for _ in range(2):
             d.Fields.Update()
             for t in d.TablesOfContents:
@@ -517,7 +547,8 @@ def to_pdf(docx: Path, pdf: Path):
 if __name__ == "__main__":
     out = HERE / "build"
     out.mkdir(exist_ok=True)
-    dx = out / "Solar_Intelligence_Thesis.docx"
+    name = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--name=")), "Solar_Intelligence_Thesis")
+    dx = out / f"{name}.docx"
     build(dx)
     if "--pdf" in sys.argv:
-        to_pdf(dx, out / "Solar_Intelligence_Thesis.pdf")
+        to_pdf(dx, out / f"{name}.pdf")

@@ -31,7 +31,8 @@ PUSH = [  # owned by the local machine
     "results/Solar_Intelligence_Results.xlsx", "results/provenance.json", "results/forecast/test_*.pkl",
     "results/forecast/scheduler_forecasts_operational.pkl", "results/forecast/run_*_cpu.pkl", "models/scheduler_config.json",
     "datasets/excel/*", "thesis/build/Solar_Intelligence_Thesis.docx", "thesis/build/Solar_Intelligence_Thesis.pdf",
-    "thesis/chapters/*", "thesis/tables/*", "thesis/facts.json",
+    "thesis/chapters/*", "thesis/tables/*", "thesis/facts.json", "thesis/review/*", "thesis/build/original_v1/*",
+    "thesis/build/Solar_Intelligence_Thesis_Revised.docx", "thesis/build/Solar_Intelligence_Thesis_Revised.pdf",
 ]
 PULL = [  # owned by Colab
     "results/forecast/run_*_gpu.pkl", "results/forecast/checkpoints/*_gpu*", "results/llm/*", "logs/*",

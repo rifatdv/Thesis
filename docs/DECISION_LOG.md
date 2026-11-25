@@ -190,3 +190,14 @@ recognise. Only the NWP section was recomputed. The SS-MPC (NWP) rows are identi
 groundwater-cap rows are identical, and every other section was reloaded from cache. The invalid file is kept at
 `results/scheduling/_invalid/test_nwp_runs_D-6B-012_invalid.csv`. No other section used suffixed names (validation and
 ablation use "SS-MPC#…", which the rules handle; sensitivity and cap use plain names).
+
+## D-6B-013 — Independent review corrections (2026-11-25)
+After all experiments, an independent review raised 24 findings. Corrections were applied to the text and tables only;
+no experiment was re-run and no hypothesis or registered criterion was changed. Supplementary analyses were computed
+from existing outputs and reported in addition to the registered ones: (a) a one-sided upper bound of the mean
+unmet-demand difference for H3 non-inferiority, because the registered median-based interval is degenerate when most
+differences are zero (`e06_h3_noninferiority_mean.csv`); (b) LLM metrics restricted to answers that contain quantities
+or citations, because the registered metrics count answers without them as correct (only 1 of 48 answers cited a
+document). The 80 % groundwater cap was found to be derived from the test seasons themselves and is now reported as
+retrospective. Chapter 1's description of Acharjee et al. (2017) and the attribution of ERA5-Land's latency to
+Muñoz-Sabater et al. (2021) were corrected after re-checking the sources. Details: `thesis/review/`.

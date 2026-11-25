@@ -16,6 +16,20 @@ TT.mkdir(exist_ok=True)
 F = {}
 SITES = ["Porsha", "Niamatpur", "Naogaon Sadar", "Atrai"]
 SEASONS = ["Aus", "Aman", "Boro"]
+# professional labels for thesis tables (independent review, item 21)
+STRAT = {"FIXED": "Fixed schedule", "AWD": "Conventional AWD", "RAIN-AWARE": "Rainfall-aware AWD", "SS-MPC": "SS-MPC",
+         "ORACLE": "Oracle (perfect information)", "SS-MPC#S=1": "SS-MPC, single scenario (S = 1)",
+         "SS-MPC#H=3": "SS-MPC, 3-day horizon", "SS-MPC#no-risk-rule": "SS-MPC, without risk rule",
+         "RAIN-AWARE (NWP)": "Rainfall-aware AWD (ECMWF)", "SS-MPC (NWP)": "SS-MPC (ECMWF)"}
+SCEN = {"S+P=1.5": "Seepage and percolation 1.5 mm/d", "S+P=5": "Seepage and percolation 5 mm/d",
+        "eta_app=0.65": "Application efficiency 0.65", "eta_app=0.95": "Application efficiency 0.95",
+        "gw=6m (fixed array)": "Groundwater 6 m (array fixed, pump re-matched)", "gw=18m (fixed array)": "Groundwater 18 m (array fixed, pump re-matched)",
+        "gw=25m (fixed array)": "Groundwater 25 m (array fixed, pump re-matched)", "pump eta=0.55": "Pump efficiency 0.55",
+        "pump eta=0.80": "Pump efficiency 0.80", "pump start x0.5": "Pump start-up threshold × 0.5", "pump start x1.5": "Pump start-up threshold × 1.5",
+        "PV x0.6": "PV array × 0.6", "PV x0.8": "PV array × 0.8", "PV x1.2": "PV array × 1.2", "soil Zr=0.3 m": "Root-zone depth 0.3 m",
+        "soil Zr=0.8 m": "Root-zone depth 0.8 m", "forecast=climatology": "Climatology instead of forecasts",
+        "rain forecast x0.5": "Forecast rainfall × 0.5", "rain forecast x1.5": "Forecast rainfall × 1.5", "base (all years)": "Base case"}
+QTYPE = {"decision": "Irrigation decision", "sizing": "System sizing", "knowledge": "Knowledge", "out_of_scope": "Out of scope"}
 
 
 def r(x, n=2):
@@ -119,8 +133,8 @@ F["balance_err_max_requirements"] = float(req.balance_err_max.abs().max())
 sz = pd.read_csv(T / "e03_sizing.csv"); design = json.load(open(ROOT / "models/system_design.json"))
 b12 = sz[sz.gw_depth_m == 12.0]
 b12[["site", "season", "v_design_m3d", "n_modules", "kwp", "pump_kw", "analytic_kwp", "reliability", "prep_days_needed_median"]].round(2).rename(columns={
-    "site": "Site", "season": "Season", "v_design_m3d": "V_d (m³/d)", "n_modules": "Modules", "kwp": "kWp", "pump_kw": "Pump (kW)",
-    "analytic_kwp": "Analytical kWp", "reliability": "Reliability", "prep_days_needed_median": "Prep days needed"}).to_csv(TT / "sizing.csv", index=False)
+    "site": "Site", "season": "Season", "v_design_m3d": "Design volume (m³/d)", "n_modules": "Modules (400 W)", "kwp": "PV array (kWp)", "pump_kw": "Pump input (kW)",
+    "analytic_kwp": "Analytical PV (kWp)", "reliability": "Reliability (7-day)", "prep_days_needed_median": "Land-prep days needed"}).to_csv(TT / "sizing.csv", index=False)
 F["system_design"] = design
 F["sizing_min_reliability"] = r(sz.reliability.min(), 3)
 F["sizing_kwp_range_12m"] = [r(b12.kwp.min(), 2), r(b12.kwp.max(), 2)]; F["sizing_modules_range_12m"] = [int(b12.n_modules.min()), int(b12.n_modules.max())]
@@ -143,32 +157,34 @@ test = pd.read_csv(S / "test_runs.csv")
 st = test.groupby(["season", "strategy"])[["pumped_m3", "unmet_demand_mm", "stress_days", "viol_days", "pump_hours", "kwh_per_m3", "solar_util"]].mean()
 order = ["FIXED", "AWD", "RAIN-AWARE", "SS-MPC", "ORACLE"]
 st = st.reindex(pd.MultiIndex.from_product([SEASONS, order])).reset_index().rename(columns={"level_0": "Season", "level_1": "Strategy"})
+st_raw = st.copy(); st["Strategy"] = st.Strategy.map(STRAT)
 st.round({"pumped_m3": 0, "unmet_demand_mm": 2, "stress_days": 2, "viol_days": 2, "pump_hours": 1, "kwh_per_m3": 3, "solar_util": 3}).rename(columns={
     "pumped_m3": "Pumped (m³/ha)", "unmet_demand_mm": "Unmet (mm)", "stress_days": "Stress days", "viol_days": "Violation days",
     "pump_hours": "Pump hours", "kwh_per_m3": "kWh/m³", "solar_util": "Solar use"}).to_csv(TT / "test_strategies.csv", index=False)
-F["test_means"] = {f"{x.Season}|{x.Strategy}": {k: r(getattr(x, k), 2) for k in ("pumped_m3", "unmet_demand_mm", "viol_days", "stress_days", "pump_hours", "kwh_per_m3", "solar_util")} for x in st.itertuples()}
+F["test_means"] = {f"{x.Season}|{x.Strategy}": {k: r(getattr(x, k), 2) for k in ("pumped_m3", "unmet_demand_mm", "viol_days", "stress_days", "pump_hours", "kwh_per_m3", "solar_util")} for x in st_raw.itertuples()}
 h3 = pd.read_csv(T / "e06_h3_ssmpc_vs_awd.csv")
 h3t = h3.assign(**{"Median Δ (m³/ha)": h3.median_d_pumped_m3.round(0), "Median Δ (%)": h3.median_d_pumped_pct.round(2),
                    "95 % CI Δ (m³/ha)": h3.ci95_d_pumped.map(lambda s: "n/a" if "nan" in s else "[" + ", ".join(f"{float(v):.0f}" for v in s.strip("[]").split(",")) + "]"),
                    "SS-MPC lower": h3.cases_ssmpc_lower.astype(str) + "/" + h3.n_cases.astype(str),
                    "Median Δ unmet (mm)": h3.median_d_unmet_mm.round(2)})
+h3t["set"] = h3t.set.map({"test 2024-2025": "Chronological test 2024–2025", "all years 2015-2025 (secondary)": "Retrospective 2015–2025"})
 h3t.rename(columns={"set": "Evaluation", "season": "Season", "n_clusters": "Season-years"})[["Evaluation", "Season", "Season-years", "SS-MPC lower", "Median Δ (m³/ha)", "Median Δ (%)", "95 % CI Δ (m³/ha)", "Median Δ unmet (mm)"]].to_csv(TT / "h3.csv", index=False)
 F["h3"] = h3.to_dict("records")
 al = pd.read_csv(S / "allyears_runs.csv")
 F["allyears_means"] = {f"{s}|{g}": r(v, 0) for (s, g), v in al.groupby(["season", "strategy"]).pumped_m3.mean().items()}
 F["allyears_oracle_vs_ssmpc_pct"] = {s: r(100 * (al[(al.season == s) & (al.strategy == "ORACLE")].pumped_m3.mean() / al[(al.season == s) & (al.strategy == "SS-MPC")].pumped_m3.mean() - 1), 1) for s in SEASONS}
 sv = pd.read_csv(T / "e06_sensitivity_summary.csv")
-sv[["scenario", "median_d_pumped_pct", "median_d_pumped_m3", "median_d_unmet_mm", "ssmpc_mean_unmet_mm", "awd_mean_unmet_mm"]].round(2).rename(columns={
+sv.assign(scenario=sv.scenario.map(SCEN))[["scenario", "median_d_pumped_pct", "median_d_pumped_m3", "median_d_unmet_mm", "ssmpc_mean_unmet_mm", "awd_mean_unmet_mm"]].round(2).rename(columns={
     "scenario": "Scenario", "median_d_pumped_pct": "Median Δ pumped (%)", "median_d_pumped_m3": "Median Δ pumped (m³/ha)", "median_d_unmet_mm": "Median Δ unmet (mm)",
     "ssmpc_mean_unmet_mm": "SS-MPC mean unmet (mm)", "awd_mean_unmet_mm": "AWD mean unmet (mm)"}).to_csv(TT / "sensitivity.csv", index=False)
 F["sensitivity"] = {x.scenario: r(x.median_d_pumped_pct, 2) for x in sv.itertuples()}
 ab = pd.read_csv(T / "e06_ablation_summary.csv")
-ab.round(3).rename(columns={"strategy": "Variant", "pumped_m3": "Pumped (m³/ha)", "unmet_demand_mm": "Unmet (mm)", "viol_days": "Violation days",
+ab.assign(strategy=ab.strategy.map(STRAT)).round(3).rename(columns={"strategy": "Variant", "pumped_m3": "Pumped (m³/ha)", "unmet_demand_mm": "Unmet (mm)", "viol_days": "Violation days",
                             "stress_days": "Stress days", "pump_hours": "Pump hours", "kwh_per_m3": "kWh/m³"}).to_csv(TT / "ablation.csv", index=False)
 F["ablation"] = ab.set_index("strategy").round(3).to_dict("index")
 cap = pd.read_csv(S / "cap_runs.csv")
 cs = cap.groupby(["season", "strategy"])[["pumped_m3", "budget_m3", "unmet_demand_mm", "stress_days", "viol_days"]].mean().round(2)
-cs.reset_index().to_csv(TT / "cap.csv", index=False)
+cs.reset_index().assign(strategy=lambda x: x.strategy.map(STRAT)).rename(columns={"season": "Season", "strategy": "Strategy", "pumped_m3": "Pumped (m³/ha)", "budget_m3": "Budget (m³/ha)", "unmet_demand_mm": "Unmet demand (mm)", "stress_days": "Stress days", "viol_days": "Violation days"}).to_csv(TT / "cap.csv", index=False)
 F["cap"] = {f"{s}|{g}": v for (s, g), v in cs.to_dict("index").items()}
 nwr = pd.read_csv(S / "test_nwp_runs.csv")
 F["nwp_arm_means"] = {f"{s}|{g}": r(v, 0) for (s, g), v in nwr.groupby(["season", "strategy"]).pumped_m3.mean().items()}
@@ -179,7 +195,7 @@ F["H_supported"] = {k: H[k].get("supported", H[k].get("supported_all_leads")) fo
 # ---------------- LLM
 F["llm"] = {k: H["H5"][k] for k in ("n_runs", "numeric_unit_consistency", "citation_correctness", "factual_accuracy", "regenerated_share", "flagged_after_regeneration", "llm_config")}
 lb = pd.read_csv(T / "e06_h5_llm_by_type.csv")
-lb.round(3).rename(columns={"type": "Question type", "lang": "Language", "n": "n", "accuracy": "Accuracy", "numeric_ok": "Numeric-unit OK",
+lb.assign(type=lb.type.map(QTYPE), lang=lb.lang.map({"en": "English", "bn": "Bangla"})).round(3).rename(columns={"type": "Question type", "lang": "Language", "n": "n", "accuracy": "Accuracy", "numeric_ok": "Numeric-unit OK",
                             "citation_ok": "Citation OK", "regenerated": "Regenerated", "latency_median_s": "Median latency (s)", "latency_p90_s": "P90 latency (s)"}).to_csv(TT / "llm.csv", index=False)
 runs = pd.read_json(ROOT / "results/llm/runs.jsonl", lines=True)
 F["llm_latency_median_s"] = r(runs.seconds.median(), 1); F["llm_latency_max_s"] = r(runs.seconds.max(), 1)
@@ -192,5 +208,32 @@ for s_ in ("idealised", "operational"):
 F["boro_allyears_ssmpc_vs_fixed_pct"] = r(100 * (1 - F["allyears_means"]["Boro|SS-MPC"] / F["allyears_means"]["Boro|FIXED"]), 1)
 F["bootstrap_resamples"] = {"forecast_lead1": 2000, "e06_cluster_and_block": 5000}
 F["site_season_years"] = 4 * 3 * 11
+# --- independent-review additions: non-inferiority (mean-based), LLM conditional metrics, loss components
+ni = pd.read_csv(T / "e06_h3_noninferiority_mean.csv")
+F["ni_mean"] = {f"{x.set}|{x.season}": {"mean": r(x.mean_d_unmet_mm, 3), "upper95": r(x.one_sided_95_upper_mm, 3), "worse_cases": int(x.cases_ssmpc_worse_gt_0_1mm), "max": r(x.max_d_unmet_mm, 2)} for x in ni.itertuples()}
+ni.assign(set=ni.set.map({"test 2024-2025": "Chronological test 2024–2025", "retrospective 2015-2025": "Retrospective 2015–2025"})).rename(columns={
+    "set": "Evaluation", "season": "Season", "n_cases": "Site-seasons", "n_clusters": "Season-years", "mean_d_unmet_mm": "Mean Δ unmet (mm)",
+    "one_sided_95_upper_mm": "One-sided 95 % upper bound (mm)", "cases_ssmpc_worse_gt_0_1mm": "Cases SS-MPC worse by > 0.1 mm",
+    "max_d_unmet_mm": "Largest Δ (mm)"})[["Evaluation", "Season", "Site-seasons", "Season-years", "Mean Δ unmet (mm)", "One-sided 95 % upper bound (mm)",
+    "Cases SS-MPC worse by > 0.1 mm", "Largest Δ (mm)"]].round(3).fillna("n/a").to_csv(TT / "noninferiority.csv", index=False)
+cm = H["H5"]["conditional_metrics"]; F["llm_conditional"] = cm
+pd.DataFrame([
+    {"Metric": "Factual accuracy (all answers)", "Definition": "answer matches engine output or gold answer", "Result": f"{cm['factually_correct']}/48 ({100*cm['factually_correct']/48:.1f} %)"},
+    {"Metric": "Numeric-unit consistency (registered)", "Definition": "no unsupported quantity; answers without quantities count as consistent", "Result": f"{48-cm['numeric_failures']}/48 ({100*(48-cm['numeric_failures'])/48:.1f} %)"},
+    {"Metric": "Numeric-unit consistency (answers with quantities)", "Definition": "same check, restricted to answers stating at least one quantity", "Result": f"{cm['numeric_ok_among_those']}/{cm['answers_with_quantities']} ({100*cm['numeric_ok_among_those']/cm['answers_with_quantities']:.1f} %)"},
+    {"Metric": "Citation correctness (registered)", "Definition": "no cited document that was not retrieved; answers without citations count as correct", "Result": f"{48-cm['citation_failures']}/48 ({100*(48-cm['citation_failures'])/48:.1f} %)"},
+    {"Metric": "Citation correctness (answers with citations)", "Definition": "same check, restricted to answers containing a citation", "Result": f"{cm['citation_ok_among_those']}/{cm['answers_with_citations']}"},
+    {"Metric": "Out-of-scope refusal", "Definition": "declined without quantities", "Result": f"{cm['out_of_scope_refusals']}/{cm['out_of_scope_n']} ({100*cm['out_of_scope_refusals']/cm['out_of_scope_n']:.1f} %)"},
+    {"Metric": "Answers flagged after regeneration", "Definition": "numeric or citation check failed on the delivered answer", "Result": f"{cm['numeric_failures']} numeric + {cm['citation_failures']} citation = {cm['numeric_failures']+cm['citation_failures']}"},
+]).to_csv(TT / "llm_metrics.csv", index=False)
+for lab, f in (("allyears", S / "allyears_runs.csv"), ("test", S / "test_runs.csv")):
+    a = pd.read_csv(f); b = a[(a.season == "Boro") & a.strategy.isin(["AWD", "SS-MPC"])].groupby("strategy")[["perc_mm", "runoff_mm", "eta_mm", "irrig_net_mm"]].mean()
+    F[f"boro_losses_{lab}"] = {k: {kk: r(vv, 1) for kk, vv in v.items()} for k, v in b.to_dict("index").items()}
+from solarintel.pump import Pump  # noqa: E402
+F["rematched_pump_shutoff_25m"] = r(Pump(q_bep_m3h=78.2, h_static_m=28.0).h0, 1)          # 1.3 x (28 + 2) m
+F["llm_answers_without_quantities"] = 48 - H["H5"]["conditional_metrics"]["answers_with_quantities"]
+F["boro_allyears_net_irrig_diff_mm"] = r(F["boro_losses_allyears"]["AWD"]["irrig_net_mm"] - F["boro_losses_allyears"]["SS-MPC"]["irrig_net_mm"], 1)
+F["boro_allyears_perc_diff_mm"] = r(F["boro_losses_allyears"]["AWD"]["perc_mm"] - F["boro_losses_allyears"]["SS-MPC"]["perc_mm"], 1)
+F["references"] = {"candidates": 60, "verified": 59, "doi": 54, "arxiv": 5, "cited_records": 50, "cited_web": 9, "cited_total": 59}
 json.dump(F, open(ROOT / "thesis" / "facts.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False, default=str)
 print(json.dumps({k: F[k] for k in list(F)[:40]}, indent=0, ensure_ascii=False, default=str)[:6000])
