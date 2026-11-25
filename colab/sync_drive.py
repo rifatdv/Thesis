@@ -28,6 +28,9 @@ PUSH = [  # owned by the local machine
     "datasets/raw/nwp_previous_runs/*", "models/system_design.json", "models/forecast_selection.json",
     "results/forecast/run_*_cpu.pkl", "results/forecast/checkpoints/*_cpu*", "results/scheduling/*",
     "results/tables/*", "results/figures/*", "research/literature/sources/*.json",
+    "results/Solar_Intelligence_Results.xlsx", "results/provenance.json", "results/forecast/test_*.pkl",
+    "results/forecast/scheduler_forecasts_operational.pkl", "results/forecast/run_*_cpu.pkl", "models/scheduler_config.json",
+    "datasets/excel/*",
 ]
 PULL = [  # owned by Colab
     "results/forecast/run_*_gpu.pkl", "results/forecast/checkpoints/*_gpu*", "results/llm/*", "logs/*",

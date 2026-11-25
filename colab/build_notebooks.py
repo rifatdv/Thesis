@@ -254,7 +254,11 @@ if f.exists():
         bt = pd.read_csv(b); display(bt[bt.target.isin({t})].round(3))
 else:
     print("Test metrics not yet available - run the pipeline cell above (needs the GPU part).")'''),
-        ("md", "## Feature importance (permutation on validation; models fitted on training years only)"),
+        ("md", "## Feature importance (permutation on validation; models fitted on training years only)\n"
+               "**Caveat.** For the linear (ridge/logistic) models many predictors are strongly correlated (e.g. specific humidity, "
+               "dew point, cloud amount). Permuting one of a correlated group breaks the compensation between their coefficients and "
+               "can inflate its importance, so large values for a single humidity variable are not evidence of a physical driver. "
+               "The robust signal is the dominance of the climatology predictor."),
         ("code", f'''f = T / "e02b_feature_importance.csv"
 if f.exists():
     fi = pd.read_csv(f); fi = fi[fi.target.isin({t}) & (fi.lead == 1)]
@@ -387,15 +391,34 @@ At each day the controller solves a linear programme over a 7-day horizon and $S
 $$\min_{I}\ \sum_{t}I_t+\lambda\sum_{s,t}u_{s,t}\quad\text{s.t. } W_{s,t+1}=W_{s,t}+P_{s,t}+\eta I_t-ET_{s,t}-SP,\ \ W_{s,t}+u_{s,t}\ge W^{min}_t,\ \ 0\le I_t\le C_{s,t},$$
 where $C_{s,t}$ is the PV-limited pump capacity forecast from irradiance. Only the first decision is applied (receding horizon).
 Perfect-information MPC (oracle) is a labelled reference bound, not a deployable strategy."""),
-     ("code", '''ready = (ROOT / "results/forecast/scheduler_forecasts_operational.pkl").exists()
-print("scheduler forecasts available:", ready)
-print("Blocking decision before running: DECISION_LOG D-6B-005 (pump start-up power).")
-RUN_E04 = False   # set True after D-6B-005 is decided and forecasts are final
-if ready and RUN_E04:
-    nb.run_step(ctx, ["experiments/e04_scheduling.py"], "e04_scheduling")'''),
-     ("code", '''import glob
-fs = sorted(glob.glob(str(ROOT / "results/scheduling/*.csv")))
-print(len(fs), "scheduling tables"); [display(pd.read_csv(f).head()) for f in fs[:6]]'''),
+     ("code", '''# Resumable: every section is cached under a provenance stamp (D-6B-008); completed sections are reloaded, not re-run.
+nb.run_step(ctx, ["experiments/e04_scheduling.py"], "e04_scheduling", tail=8)
+print(json.load(open(ROOT / "models/scheduler_config.json"))["chosen"])'''),
+     ("md", "## Frozen test 2024-2025 (configuration fixed on validation before the test was run)"),
+     ("code", '''S = ROOT / "results/scheduling"
+test = pd.read_csv(S / "test_runs.csv")
+display(pd.read_csv(T / "e06_strategy_summary_test.csv").round(2))
+fig, ax = plt.subplots(1, 3, figsize=(12, 3.6), sharey=False)
+order = ["FIXED", "AWD", "RAIN-AWARE", "SS-MPC", "ORACLE"]
+for a, sn in zip(ax, ["Aus", "Aman", "Boro"]):
+    g = test[test.season == sn]
+    a.boxplot([g[g.strategy == st].pumped_m3 for st in order], tick_labels=order); a.set_title(sn); a.tick_params(axis="x", rotation=45)
+ax[0].set_ylabel("seasonal pumped volume (m$^3$ ha$^{-1}$)")
+nb.save_fig(fig, ctx, "nb09_test_pumped_by_strategy"); plt.show()'''),
+     ("md", "## All years 2015-2025 (secondary evaluation; out-of-sample forecasts, pool excludes the evaluated year)"),
+     ("code", '''al = pd.read_csv(S / "allyears_runs.csv")
+p = al.pivot_table(index=["site", "season", "year"], columns="strategy", values="pumped_m3")
+d = (100 * (p["SS-MPC"] - p["AWD"]) / p["AWD"]).rename("d_pct").reset_index()
+fig, ax = plt.subplots(figsize=(7, 3.6))
+for sn, g in d.groupby("season"): ax.scatter(g.year + {"Aus": -0.2, "Aman": 0, "Boro": 0.2}[sn], g.d_pct, s=14, label=sn)
+ax.axhline(0, color="k", lw=0.8); ax.set_ylabel("SS-MPC vs AWD pumped (%)"); ax.legend(fontsize=8)
+nb.save_fig(fig, ctx, "nb09_allyears_paired_diff"); plt.show()'''),
+     ("md", "## Sensitivity, ablation, groundwater cap"),
+     ("code", '''sv = pd.read_csv(T / "e06_sensitivity_summary.csv").sort_values("median_d_pumped_pct")
+fig, ax = plt.subplots(figsize=(7, 5)); ax.barh(sv.scenario, sv.median_d_pumped_pct); ax.axvline(0, color="k", lw=0.8)
+ax.set_xlabel("median paired difference SS-MPC - AWD (%)"); nb.save_fig(fig, ctx, "nb09_sensitivity"); plt.show()
+display(pd.read_csv(T / "e06_ablation_summary.csv"))
+cap = pd.read_csv(S / "cap_runs.csv"); display(cap.groupby(["season", "strategy"])[["pumped_m3", "budget_m3", "unmet_demand_mm", "stress_days"]].mean().round(1))'''),
      ])
 
 BOOKS["10_Statistical_Validation"] = nbk(
@@ -406,20 +429,20 @@ BOOKS["10_Statistical_Validation"] = nbk(
     "numpy, pandas; inputs from notebooks 04–09.",
     [("md", r"""## Methods (research/PROTOCOL.md §3)
 H3: median paired difference $\Delta_i = V^{SS\text{-}MPC}_i-V^{AWD}_i$ over site-season cases; 95 % CI by cluster bootstrap over season-years (sites in the same season-year are not independent); success if the upper bound < 0 and the unmet-demand difference CI upper bound ≤ 5 mm. Equivalence is never inferred from non-significance."""),
-     ("code", '''def cluster_boot(df, value, cluster, n=5000, seed=20261124, stat=np.median):
-    rng = np.random.default_rng(seed); groups = [g[value].to_numpy() for _, g in df.groupby(cluster)]
-    est = stat(np.concatenate(groups)); bs = [stat(np.concatenate([groups[i] for i in rng.integers(0, len(groups), len(groups))])) for _ in range(n)]
-    return est, *np.percentile(bs, [2.5, 97.5])
-f = ROOT / "results/scheduling/test_metrics.csv"
-if f.exists():
-    tm = pd.read_csv(f); print(tm.columns.tolist())
-else:
-    print("Scheduling test results not yet available (notebook 09).")'''),
-     ("code", '''fm = T / "e02_lead1_bootstrap.csv"
-display(pd.read_csv(fm).round(3) if fm.exists() else "forecast bootstrap pending (notebooks 04/05)")'''),
+     ("code", '''nb.run_step(ctx, ["experiments/e06_statistics.py"], "e06_statistics", tail=12)
+H = json.load(open(T / "e06_hypotheses.json"))
+summary = pd.DataFrame([{"hypothesis": k, "statement": H[k]["statement"],
+                         "supported": H[k].get("supported", H[k].get("supported_all_leads"))} for k in ("H1", "H2", "H4", "H5")])
+display(summary); print("pending:", H["pending"]); print("conservation (test):", H["conservation_test"])'''),
+     ("md", "## H2 - archived ECMWF vs operational ML (paired Brier difference, block bootstrap)"),
+     ("code", '''display(pd.read_csv(T / "e06_h2_ecmwf_vs_ml.csv"))'''),
+     ("md", "## H3 - SS-MPC vs AWD per season (the 2-season-year test is descriptive; the all-years analysis carries inference)"),
+     ("code", '''h3 = pd.read_csv(T / "e06_h3_ssmpc_vs_awd.csv"); display(h3)
+print(H["H3"]["limitation"])'''),
+     ("md", "## H5 - LLM (automatic evaluation; no expert review)"),
+     ("code", '''display(pd.read_csv(T / "e06_h5_llm_by_type.csv")); print({k: H["H5"][k] for k in ("numeric_unit_consistency", "citation_correctness", "factual_accuracy", "supported")})'''),
      ])
 
-# ------------------------------------------------------------------ 11 / 12
 BOOKS["11_LLM_RAG_Evaluation"] = nbk(
     "11 · Grounded LLM (RAG + tool calling) Evaluation",
     "Evaluate Qwen2.5-1.5B-Instruct as a bilingual (English/Bangla) advisory layer that must take every number from the "
