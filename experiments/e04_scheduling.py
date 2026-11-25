@@ -2,6 +2,7 @@
 (2015-2025, out-of-sample forecasts everywhere), NWP-driven arm, sensitivity, ablation and groundwater-cap runs.
 Outputs: results/scheduling/*.csv|pkl, models/scheduler_config.json"""
 import json
+import re
 import pickle
 import sys
 import time
@@ -27,6 +28,34 @@ for k in FC:
     FC[k]["doy"] = pd.to_datetime(FC[k]["target_date"]).dt.dayofyear
 ALL_FC = pd.concat([FC["oof"], FC["val"], FC["test"]]).drop_duplicates(["site", "issue", "lead"], keep="last")
 
+# ---------------- provenance + resumable sections (DECISION_LOG D-6B-004/008)
+import hashlib  # noqa: E402
+import os  # noqa: E402
+
+
+def _sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+PROV = {"processed_freeze": _sha(ROOT / "datasets" / "metadata" / "processed_freeze_sha256.json"),
+        "scheduler_forecasts": _sha(ROOT / "results" / "forecast" / "scheduler_forecasts_operational.pkl"),
+        "system_design": _sha(ROOT / "models" / "system_design.json"),
+        "code": {f: _sha(ROOT / "src" / "solarintel" / f) for f in
+                 ("sim.py", "mpc.py", "harness.py", "pump.py", "sizing.py", "scenarios.py", "paddy.py", "config.py", "pv.py", "data.py")}}
+_pf = OUT / "provenance.json"
+if _pf.exists() and json.load(open(_pf)) != PROV:
+    raise SystemExit("results/scheduling was produced from different inputs/code (provenance mismatch) - move it "
+                     "aside before re-running; refusing to mix outputs (D-6B-008)")
+json.dump(PROV, open(_pf, "w"), indent=1)
+
+
+def save_csv(df, path):
+    tmp = Path(str(path) + f".{os.getpid()}.tmp"); df.to_csv(tmp, index=False); os.replace(tmp, path)
+
+
+def done(*names):
+    return all((OUT / n).exists() for n in names)
+
 
 def pool_excluding(year: int | None, src=("oof",)):
     p = pd.concat([FC[s] for s in src]).dropna(subset=["rain_obs", "rs_obs"])
@@ -38,7 +67,7 @@ def pool_excluding(year: int | None, src=("oof",)):
 def system_for(site, **kw):
     s = sysd[site]
     return System(n_modules=kw.get("n_modules", s["n_modules"]), head_static_m=kw.get("head_static_m", s["head_static_m"]),
-                  eta_max=kw.get("eta_max", C.ETA_PUMP_MAX))
+                  eta_max=kw.get("eta_max", C.ETA_PUMP_MAX), start_scale=kw.get("start_scale", 1.0))
 
 
 def run_set(years, strategies, fc_table, pool_fn, tag, sys_kw=None, **kw):
@@ -66,8 +95,11 @@ for margin in (5.0, 15.0):
 val_strats = dict(BASE)
 for i, g in enumerate(grid):
     val_strats[f"SS-MPC#{i}"] = g
-val, _ = run_set([2022, 2023], val_strats, FC["val"], lambda y: pool_excluding(None, ("oof",)), "validation")
-val.to_csv(OUT / "validation_runs.csv", index=False)
+if done("validation_runs.csv"):
+    val = pd.read_csv(OUT / "validation_runs.csv"); print("validation: loaded")
+else:
+    val, _ = run_set([2022, 2023], val_strats, FC["val"], lambda y: pool_excluding(None, ("oof",)), "validation")
+    save_csv(val, OUT / "validation_runs.csv")
 vs = val.groupby("strategy")[["pumped_m3", "unmet_demand_mm", "viol_days", "stress_days"]].mean()
 awd = vs.loc["AWD"]
 ok = vs[vs.index.str.startswith("SS-MPC") & (vs.unmet_demand_mm <= awd.unmet_demand_mm + 1.0) & (vs.viol_days <= awd.viol_days)]
@@ -80,9 +112,12 @@ print("chosen", cfg, "feasible", len(ok), round(time.time() - t0), "s"); print(v
 
 STRATS = dict(BASE, **{"SS-MPC": cfg, "ORACLE": cfg})
 # ---------------- 2. frozen test 2024-2025 (forecasts: model refit on 2015-2023; pool: OOF + validation)
-test, test_traces = run_set([2024, 2025], STRATS, FC["test"], lambda y: pool_excluding(None, ("oof", "val")), "test")
-test.to_csv(OUT / "test_runs.csv", index=False)
-pickle.dump(test_traces, open(OUT / "test_traces.pkl", "wb"))
+if done("test_runs.csv", "test_traces.pkl"):
+    test = pd.read_csv(OUT / "test_runs.csv"); print("test: loaded")
+else:
+    test, test_traces = run_set([2024, 2025], STRATS, FC["test"], lambda y: pool_excluding(None, ("oof", "val")), "test")
+    tmp = OUT / f"test_traces.pkl.{os.getpid()}.tmp"; pickle.dump(test_traces, open(tmp, "wb")); os.replace(tmp, OUT / "test_traces.pkl")
+    save_csv(test, OUT / "test_runs.csv")
 print("test done", round(time.time() - t0), "s")
 
 
@@ -98,15 +133,17 @@ def nwp_table():
     return t.dropna()
 
 
-nwpt = nwp_table()
-nwp_run, _ = run_set([2024, 2025], {"SS-MPC (NWP)": cfg, "RAIN-AWARE (NWP)": {}}, nwpt,
-                     lambda y: pool_excluding(None, ("oof", "val")), "test_nwp")
-nwp_run["strategy"] = nwp_run["strategy"].str.replace(" (NWP)", "", regex=False) + " (NWP)"
-nwp_run.to_csv(OUT / "test_nwp_runs.csv", index=False)
+if not done("test_nwp_runs.csv"):
+    nwpt = nwp_table()
+    nwp_run, _ = run_set([2024, 2025], {"SS-MPC (NWP)": cfg, "RAIN-AWARE (NWP)": {}}, nwpt,
+                         lambda y: pool_excluding(None, ("oof", "val")), "test_nwp")
+    nwp_run["strategy"] = nwp_run["strategy"].str.replace(" (NWP)", "", regex=False) + " (NWP)"
+    save_csv(nwp_run, OUT / "test_nwp_runs.csv")
 
 # ---------------- 4. secondary all-years evaluation 2015-2025 (out-of-sample forecasts; pool excludes the year)
-allyrs, _ = run_set(list(range(2015, 2026)), STRATS, ALL_FC, lambda y: pool_excluding(y, ("oof", "val")), "all_years")
-allyrs.to_csv(OUT / "allyears_runs.csv", index=False)
+if not done("allyears_runs.csv"):
+    allyrs, _ = run_set(list(range(2015, 2026)), STRATS, ALL_FC, lambda y: pool_excluding(y, ("oof", "val")), "all_years")
+    save_csv(allyrs, OUT / "allyears_runs.csv")
 print("all-years done", round(time.time() - t0), "s")
 
 # ---------------- 5. sensitivity (AWD vs SS-MPC, all years)
@@ -127,6 +164,7 @@ sens_specs = {
     "gw=18m (fixed array)": dict(sys_kw={"head_static_m": 18 + C.DRAWDOWN_M}),
     "gw=25m (fixed array)": dict(sys_kw={"head_static_m": 25 + C.DRAWDOWN_M}),
     "pump eta=0.55": dict(sys_kw={"eta_max": 0.55}), "pump eta=0.80": dict(sys_kw={"eta_max": 0.80}),
+    "pump start x0.5": dict(sys_kw={"start_scale": 0.5}), "pump start x1.5": dict(sys_kw={"start_scale": 1.5}),  # D-6B-007
     "PV x0.6": dict(pv=0.6), "PV x0.8": dict(pv=0.8), "PV x1.2": dict(pv=1.2),
     "S+P=1.5": dict(soil_kw={"sp_mm_d": 1.5}), "S+P=5": dict(soil_kw={"sp_mm_d": 5.0}),
     "soil Zr=0.3 m": dict(soil_kw={"zr_mm": 300.0}), "soil Zr=0.8 m": dict(soil_kw={"zr_mm": 800.0}),
@@ -136,7 +174,11 @@ sens_specs = {
 }
 sens = []
 CLIM = clim_table()
+(OUT / "sens").mkdir(exist_ok=True)
 for name, spec in sens_specs.items():
+    sf = OUT / "sens" / (re.sub(r"[^A-Za-z0-9]+", "_", name).strip("_") + ".csv")
+    if sf.exists():
+        sens.append(pd.read_csv(sf)); print("sens", name, "loaded"); continue
     spec = dict(spec)
     sys_kw = spec.pop("sys_kw", {})
     if "pv" in spec:
@@ -155,15 +197,17 @@ for name, spec in sens_specs.items():
         df, _ = run_set(list(range(2015, 2026)), PAIR, fct, lambda y: pool_excluding(y, ("oof", "val")), "sens",
                         sys_kw=sys_kw, **spec)
     df["scenario"] = name
+    save_csv(df, sf)
     sens.append(df)
     print("sens", name, round(time.time() - t0), "s")
-pd.concat(sens).to_csv(OUT / "sensitivity_runs.csv", index=False)
+save_csv(pd.concat(sens), OUT / "sensitivity_runs.csv")
 
 # ---------------- 6. ablation of SS-MPC components (all years)
 abl = {"SS-MPC": cfg, "SS-MPC#S=1": dict(cfg, S1=True), "SS-MPC#no-risk-rule": dict(cfg, use_full_capacity_when_risky=False),
        "SS-MPC#H=3": dict(cfg, H=3)}
-ab, _ = run_set(list(range(2015, 2026)), abl, ALL_FC, lambda y: pool_excluding(y, ("oof", "val")), "ablation", n_scen=20)
-ab.to_csv(OUT / "ablation_runs.csv", index=False)
+if not done("ablation_runs.csv"):
+    ab, _ = run_set(list(range(2015, 2026)), abl, ALL_FC, lambda y: pool_excluding(y, ("oof", "val")), "ablation", n_scen=20)
+    save_csv(ab, OUT / "ablation_runs.csv")
 
 # ---------------- 7. groundwater withdrawal cap (test): 80 % of the median AWD seasonal pumping per site-season
 caps = test[test.strategy == "AWD"].groupby(["site", "season"]).pumped_m3.median() * 0.8
@@ -176,5 +220,5 @@ for site in SITES:
             for x in r:
                 x["budget_m3"] = float(caps[(site, sn)])
             rows += r
-pd.DataFrame(rows).to_csv(OUT / "cap_runs.csv", index=False)
+save_csv(pd.DataFrame(rows), OUT / "cap_runs.csv")
 print("all done", round(time.time() - t0), "s")
