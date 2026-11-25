@@ -126,7 +126,7 @@ ax.bar(x + 0.2, wb.etc_mm, 0.38, color=COL["et0"], label="Crop evapotranspiratio
 ax.bar(x + 0.2, wb.perc_mm, 0.38, bottom=wb.etc_mm, color=COL["solar"], label="Seepage and percolation")
 ax.set_xticks(x, SEASONS); ax.set_ylabel("mm per season (median, 4 sites × 2015–2025)")
 ax.legend(fontsize=7.5, ncol=2, loc="upper left")
-fig.tight_layout(); fig.savefig(F / "fig_water_balance.png", dpi=220); plt.close(fig)
+fig.tight_layout(); fig.savefig(F / "fig_water_balance.png", dpi=300); fig.savefig(F / "fig_water_balance.svg"); plt.close(fig)
 
 # seasonal irrigation requirement distribution
 fig, ax = plt.subplots(figsize=(7.5, 3.2))
@@ -136,7 +136,7 @@ for p, sn in zip(bp["boxes"], SEASONS):
     p.set_facecolor(COL[sn]); p.set_alpha(0.6)
 ax.set_xticks([1, 2, 3], SEASONS); ax.set_ylabel("Gross irrigation requirement (mm season⁻¹)")
 ax.set_title("Unconstrained AWD requirement incl. land preparation (4 sites × 11 years)", fontsize=9)
-fig.tight_layout(); fig.savefig(F / "fig_requirements.png", dpi=220); plt.close(fig)
+fig.tight_layout(); fig.savefig(F / "fig_requirements.png", dpi=300); fig.savefig(F / "fig_requirements.svg"); plt.close(fig)
 
 # sizing
 fig, ax = plt.subplots(1, 2, figsize=(10, 3.4))
@@ -153,7 +153,7 @@ for sn in SEASONS:
     ax[1].plot(g.tdh_m, g.analytic_kwp, "x--", color=COL[sn], label=f"{sn}: analytical")
 ax[1].set_xlabel("Total dynamic head (m)"); ax[1].set_ylabel("PV array (kWp ha⁻¹)")
 ax[1].legend(fontsize=6.5, ncol=2); ax[1].set_title("(b) Head sensitivity, Naogaon Sadar", fontsize=9)
-fig.tight_layout(); fig.savefig(F / "fig_sizing.png", dpi=220); plt.close(fig)
+fig.tight_layout(); fig.savefig(F / "fig_sizing.png", dpi=300); fig.savefig(F / "fig_sizing.svg"); plt.close(fig)
 
 # pump performance (Naogaon Sadar design system)
 sd = system["Naogaon Sadar"]
@@ -161,19 +161,20 @@ pump = pump_for_array(sd["n_modules"], C.MODULE_W, sd["head_static_m"], C.FRICTI
 fig, ax = plt.subplots(1, 3, figsize=(11, 3.3))
 qq = np.linspace(0, pump.q_bep_m3h * 1.4, 100)
 for n in (0.7, 0.8, 0.9, 1.0):
-    ax[0].plot(qq, np.maximum(pump.h0 * n ** 2 - pump.a * qq ** 2, np.nan), lw=1.2, label=f"pump n={n:.1f}")
+    ax[0].plot(qq, np.where(pump.h0 * n ** 2 - pump.a * qq ** 2 > 0, pump.h0 * n ** 2 - pump.a * qq ** 2, np.nan), lw=1.2, label=f"pump n={n:.1f}")
 ax[0].plot(qq, pump.h_static_m + pump.k * qq ** 2, "k--", lw=1.2, label="system curve")
 ax[0].set_ylim(0, pump.h0 * 1.05); ax[0].set_xlabel("Flow Q (m³ h⁻¹)"); ax[0].set_ylabel("Head (m)"); ax[0].legend(fontsize=6.5)
 ax[0].set_title("(a) Pump and system curves", fontsize=9)
 pt, qt, ht, nt = pump.curve()
 ax[1].plot(pt / 1000, qt, color=COL["obs"]); ax[1].set_xlabel("Electrical input power (kW)"); ax[1].set_ylabel("Flow (m³ h⁻¹)")
-ax[1].axvline(pt[np.argmax(qt > 0)] / 1000, color="0.5", ls=":", lw=1); ax[1].set_title("(b) Flow versus power (VFD)", fontsize=9)
+ax[1].axvline(pump.start_power_w() / 1000, color="0.5", ls=":", lw=1, label="start-up threshold (D-6B-007)")
+ax[1].legend(fontsize=6.5); ax[1].set_title("(b) Flow versus power (VFD)", fontsize=9)
 pump_, cap, e, pv, qh, ph = system_capacity("Naogaon Sadar", System(sd["n_modules"], sd["head_static_m"]))
 cm = cap.groupby(cap.index.month)
 ax[2].boxplot([cm.get_group(m).values for m in range(1, 13)], showfliers=False, patch_artist=True,
               boxprops=dict(facecolor=COL["solar"], alpha=0.5))
 ax[2].set_xticks(range(1, 13), list("JFMAMJJASOND")); ax[2].set_ylabel("Daily pumping capacity (m³ d⁻¹)")
 ax[2].set_title("(c) Solar-limited daily capacity 2015–2025", fontsize=9)
-fig.tight_layout(); fig.savefig(F / "fig_pump.png", dpi=220); plt.close(fig)
+fig.tight_layout(); fig.savefig(F / "fig_pump.png", dpi=300); fig.savefig(F / "fig_pump.svg"); plt.close(fig)
 
 print(summ.round(0).to_string()); print(siz[siz.gw_depth_m == C.GW_DEPTH_M].round(2).to_string()); print(json.dumps(system, indent=1))

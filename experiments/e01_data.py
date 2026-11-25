@@ -20,6 +20,11 @@ from solarintel.data import (PROC, RAW, build_site, chirps_monthly, chirps_month
 from solarintel.plotstyle import COL, style  # noqa: E402
 
 T, F = ROOT / "results" / "tables", ROOT / "results" / "figures"
+
+
+def save_png_svg(fig, stem):
+    """Raster (300 dpi) for the thesis DOCX and vector (SVG) for print/inspection."""
+    fig.tight_layout(); fig.savefig(f"{stem}.png", dpi=300); fig.savefig(f"{stem}.svg")
 T.mkdir(parents=True, exist_ok=True); F.mkdir(parents=True, exist_ok=True); PROC.mkdir(parents=True, exist_ok=True)
 style()
 
@@ -101,6 +106,10 @@ up = pd.DataFrame(up)
 up.round(1).to_csv(T / "e01_upazila_rain.csv", index=False)
 
 # ---------------- FIGURE: study area map
+# label offsets (points) chosen so that no label overlaps a marker, another label or the colour bar
+LABEL_OFFSET = {"Niamatpur": (-10, -13), "Naogaon Sadar": (-30, 7), "Porsha": (5, 4), "Atrai": (6, -3),
+                "Badalgachhi": (5, -9), "Raninagar": (5, -9), "Dhamoirhat": (-20, 5), "Patnitala": (4, 4),
+                "Mahadebpur": (4, -9), "Manda": (4, 4), "Sapahar": (4, 4)}
 g2 = json.loads((RAW / "boundaries" / "geoBoundaries-BGD-ADM2_simplified.geojson").read_text())
 g3 = json.loads((RAW / "boundaries" / "geoBoundaries-BGD-ADM3_simplified.geojson").read_text())
 nao = shape(next(f for f in g2["features"] if f["properties"]["shapeName"] == "Naogaon")["geometry"])
@@ -132,12 +141,13 @@ for latl in np.arange(24.25, 25.5, 0.5):
 for _, r in up.iterrows():
     is_site = r.upazila in SITES
     ax[1].plot(r.lon, r.lat, "o" if is_site else ".", color="#CC0000" if is_site else "0.2", ms=6 if is_site else 3)
-    ax[1].annotate(r.upazila, (r.lon, r.lat), fontsize=6.5 if not is_site else 7.5, xytext=(3, 3), textcoords="offset points",
-                   fontweight="bold" if is_site else "normal")
+    ax[1].annotate(r.upazila, (r.lon, r.lat), fontsize=6.5 if not is_site else 7.5, xytext=LABEL_OFFSET.get(r.upazila, (4, 4)),
+                   textcoords="offset points", fontweight="bold" if is_site else "normal",
+                   bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.75))
 ax[1].set_xlim(88.33, 89.2); ax[1].set_ylim(24.48, 25.27); ax[1].set_aspect("equal")
 ax[1].set_title("(b) Upazilas, simulation sites (red), MERRA-2 grid (dashed)", fontsize=9)
 ax[1].set_xlabel("Longitude (°E)")
-fig.tight_layout(); fig.savefig(F / "fig_study_area.png", dpi=220); plt.close(fig)
+fig.tight_layout(); save_png_svg(fig, F / "fig_study_area"); plt.close(fig)
 
 # ---------------- FIGURE: season calendar (BAMIS)
 fig, ax = plt.subplots(figsize=(9, 2.6))
@@ -159,7 +169,7 @@ ax.set_xticks([(pd.Timestamp(f"2021-{m:02d}-01") - pd.Timestamp("2021-01-01")).d
 ax.set_xlim(-40, 300); ax.set_yticks([])
 ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c) for _, c in stages], labels=[n for n, _ in stages],
           ncol=6, fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.18), frameon=False)
-fig.tight_layout(); fig.savefig(F / "fig_calendar.png", dpi=220); plt.close(fig)
+fig.tight_layout(); save_png_svg(fig, F / "fig_calendar"); plt.close(fig)
 
 # ---------------- FIGURE: climatology (Naogaon Sadar) + irradiance patterns
 c = clim[clim.site == "Naogaon Sadar"]
@@ -181,7 +191,7 @@ ax[1].plot(mo, piv.mean(), "o-", color=COL["solar"], ms=3, label="Mean 2015–20
 ax[1].plot(mo, rs.loc["2024":].groupby(rs.loc["2024":].index.month).mean(), "x:", color="k", ms=4, label="Mean 2024–2025 (test)")
 ax[1].set_xticks(mo, list("JFMAMJJASOND")); ax[1].set_ylabel("Daily irradiance (MJ m⁻² d⁻¹)")
 ax[1].legend(fontsize=7, frameon=False); ax[1].set_title("(b) Solar irradiance pattern (NASA POWER)", fontsize=9)
-fig.tight_layout(); fig.savefig(F / "fig_climatology.png", dpi=220); plt.close(fig)
+fig.tight_layout(); save_png_svg(fig, F / "fig_climatology"); plt.close(fig)
 
 # ---------------- FIGURE: rainfall products
 fig, ax = plt.subplots(1, 2, figsize=(10, 3.4))
@@ -195,7 +205,7 @@ ax[1].bar(up.upazila, up.annual_mean_mm, color=[COL["site"] if u in SITES else "
 ax[1].set_ylim(up.annual_mean_mm.min() * 0.9, up.annual_mean_mm.max() * 1.03)
 ax[1].tick_params(axis="x", rotation=60, labelsize=7); ax[1].set_ylabel("Mean annual rainfall (mm)")
 ax[1].set_title("(b) CHIRPS v3 rainfall across Naogaon upazilas", fontsize=9)
-fig.tight_layout(); fig.savefig(F / "fig_rain_products.png", dpi=220); plt.close(fig)
+fig.tight_layout(); save_png_svg(fig, F / "fig_rain_products"); plt.close(fig)
 
 # ---------------- FIGURE: data coverage
 fig, ax = plt.subplots(figsize=(9, 2.8))
@@ -212,7 +222,7 @@ ax.set_yticks(range(len(srcs) + 1), [s for s, _ in srcs] + ["Archived NWP (ECMWF
 for x, lab in [("2022-01-01", "validation"), ("2024-01-01", "test")]:
     ax.axvline(pd.Timestamp(x), color="k", lw=0.8, ls="--"); ax.text(pd.Timestamp(x), len(srcs) + 0.6, lab, fontsize=7)
 ax.set_title("Temporal coverage at Porsha (blue: available, red: missing)", fontsize=9)
-fig.tight_layout(); fig.savefig(F / "fig_coverage.png", dpi=220); plt.close(fig)
+fig.tight_layout(); save_png_svg(fig, F / "fig_coverage"); plt.close(fig)
 
 # ---------------- registry append
 reg = ROOT / "datasets" / "DATASET_REGISTRY.md"
