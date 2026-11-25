@@ -50,9 +50,27 @@ for setting in ("idealised", "operational"):
     vc = pd.DataFrame([x for c in parts for x in c["val"]])
     sc = {k: v for c in parts for k, v in c["selected"].items()}
     try:
-        pd.testing.assert_frame_equal(a["preds"].reset_index(drop=True), pc); pd.testing.assert_frame_equal(a["val"].reset_index(drop=True), vc)
+        # Explicit comparison policy (D-6B-004/009): keys, observations and every deterministic model exact; parallel
+        # random-forest predictions within atol 1e-10 (thread-order summation noise <= 1.4e-14). String-storage backend
+        # (python vs pyarrow) is not data, so text columns are compared as Python objects.
+        x, y = a["preds"].reset_index(drop=True), pc
+        assert list(x.columns) == list(y.columns), "column names differ"
+        keys = ["site", "issue", "target_date", "lead", "target", "model"]
+        assert x[keys].astype(object).equals(y[keys].astype(object)), "keys differ"
+        assert (x.obs.to_numpy() == y.obs.to_numpy()).all(), "obs differ"
+        rf = (x.model == "rf").to_numpy()
+        assert (x.pred.to_numpy()[~rf] == y.pred.to_numpy()[~rf]).all(), "deterministic model predictions differ"
+        rf_diff = float(np.abs(x.pred.to_numpy()[rf] - y.pred.to_numpy()[rf]).max()) if rf.any() else 0.0
+        assert rf_diff <= 1e-10, f"RF predictions differ by {rf_diff}"
+        xv, yv = a["val"].reset_index(drop=True), vc
+        assert list(xv.columns) == list(yv.columns), "validation columns differ"
+        assert xv.drop(columns="val_score").astype(object).equals(yv.drop(columns="val_score").astype(object)), "validation keys differ"
+        vrf = (xv.family == "rf").to_numpy()
+        assert (xv.val_score.to_numpy()[~vrf] == yv.val_score.to_numpy()[~vrf]).all(), "deterministic validation scores differ"
+        assert np.allclose(xv.val_score.to_numpy()[vrf], yv.val_score.to_numpy()[vrf], rtol=1e-12, atol=0), "RF validation scores differ"
+        print(f"   exact except RF: max |RF diff| = {rf_diff:.2e}")
         assert a["sel"] == sc
-        print(f"run_{setting}_cpu.pkl: OK, identical to concatenation of its 7 lead checkpoints")
+        print(f"run_{setting}_cpu.pkl: OK vs concatenation of its 7 lead checkpoints (policy D-6B-009)")
     except AssertionError as e:
         fail(f"run_{setting}_cpu.pkl differs from checkpoints: {str(e)[:300]}")
 print("AUDIT", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)

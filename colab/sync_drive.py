@@ -27,7 +27,7 @@ PUSH = [  # owned by the local machine
     "datasets/DATASET_REGISTRY.md", "datasets/processed/*", "datasets/metadata/*", "datasets/raw/documents/*",
     "datasets/raw/nwp_previous_runs/*", "models/system_design.json", "models/forecast_selection.json",
     "results/forecast/run_*_cpu.pkl", "results/forecast/checkpoints/*_cpu*", "results/scheduling/*",
-    "results/tables/*", "results/figures/*",
+    "results/tables/*", "results/figures/*", "research/literature/sources/*.json",
 ]
 PULL = [  # owned by Colab
     "results/forecast/run_*_gpu.pkl", "results/forecast/checkpoints/*_gpu*", "results/llm/*", "logs/*",

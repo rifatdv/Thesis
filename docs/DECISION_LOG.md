@@ -153,3 +153,14 @@ outputs if these change. Each section (validation tuning, frozen test, NWP arm, 
 ablation) is written atomically and reloaded on resume, so no section is run twice. Two sensitivity scenarios were
 added for D-6B-007: pump start-up threshold x0.5 and x1.5. No strategy, metric, tuning grid or selection rule was
 changed.
+
+## D-6B-009 — Correction to D-6B-004: aggregate-vs-lead comparison was not exact (2026-11-25)
+D-6B-004 stated that both cpu aggregates "equal the concatenation of their leads". That audit used
+`assert_frame_equal` with its default relative tolerance (1e-5), not an exact comparison. Re-audited with an
+explicit policy (`experiments/audit_forecast_checkpoints.py`): keys, observations, logistic/ridge/climatology/
+persistence predictions and non-RF validation scores must be **exact**; random-forest predictions may differ by
+atol 1e-10 and RF validation scores by rtol 1e-12. Result: `run_idealised_cpu.pkl` is bit-identical to its leads.
+`run_operational_cpu.pkl` differs from its leads only in RF predictions (max 1.42e-14; the leads and the aggregate
+were written by the two concurrent processes) and in 3 RF validation scores (relative 2.6e-16). The selected
+hyper-parameters are identical. The same differences exist in the pre-adoption backup, so no file changed. The
+model selection (`models/forecast_selection.json`) and all reported metrics are unaffected at any reported precision.
