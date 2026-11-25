@@ -1,0 +1,140 @@
+{
+ "registered": "2026-11-25 (research/PROTOCOL_FINAL.md section 7); held-out evaluation set, not used in development",
+ "decision_procedure": "for each of the 12 site x season pairs, one field-phase day of the chronological-evaluation SS-MPC trace (2024-2025) is drawn with numpy default_rng(20261125), alternating irrigation / no-irrigation days by pair order, excluding the 12 dates used in the demo set; gold = engine record of that day",
+ "decision_template": {
+  "en": "Today is {date}. My {season} paddy field is in {site} upazila. Do I need to run the solar pump today? If so, how many cubic metres should I pump and for how many hours?",
+  "bn": "আজ {date}। আমার {season} ধানের জমি {site} উপজেলায়। আজ কি সোলার পাম্প চালাতে হবে? চালালে কত ঘনমিটার পানি এবং কত ঘণ্টা পাম্প চালাতে হবে?"
+ },
+ "decision_pairs": [
+  [
+   "Porsha",
+   "Aus"
+  ],
+  [
+   "Porsha",
+   "Aman"
+  ],
+  [
+   "Porsha",
+   "Boro"
+  ],
+  [
+   "Niamatpur",
+   "Aus"
+  ],
+  [
+   "Niamatpur",
+   "Aman"
+  ],
+  [
+   "Niamatpur",
+   "Boro"
+  ],
+  [
+   "Naogaon Sadar",
+   "Aus"
+  ],
+  [
+   "Naogaon Sadar",
+   "Aman"
+  ],
+  [
+   "Naogaon Sadar",
+   "Boro"
+  ],
+  [
+   "Atrai",
+   "Aus"
+  ],
+  [
+   "Atrai",
+   "Aman"
+  ],
+  [
+   "Atrai",
+   "Boro"
+  ]
+ ],
+ "sizing": [
+  {
+   "site": "Porsha",
+   "season": "Aus"
+  },
+  {
+   "site": "Niamatpur",
+   "season": "Boro"
+  },
+  {
+   "site": "Naogaon Sadar",
+   "season": "Aman"
+  },
+  {
+   "site": "Atrai",
+   "season": "Aus"
+  }
+ ],
+ "sizing_template": {
+  "en": "For a one-hectare {season} rice field at {site}, how many 400 W solar modules and what PV array capacity in kWp are required?",
+  "bn": "{site}-এ এক হেক্টর {season} ধানের জমির জন্য কতটি ৪০০ ওয়াটের সোলার মডিউল এবং কত কিলোওয়াট-পিক সৌর অ্যারে লাগবে?"
+ },
+ "knowledge": [
+  {
+   "en": "What soil-water depletion fraction p does FAO-56 give for rice?",
+   "bn": "FAO-56 অনুযায়ী ধানের জন্য মাটির পানি ক্ষয়ের ভগ্নাংশ p কত?",
+   "gold": [
+    "0.20",
+    "0.2",
+    "০.২০",
+    "০.২"
+   ],
+   "gold_source": "fao56"
+  },
+  {
+   "en": "What is the total installed capacity of solar irrigation pumps listed by SREDA?",
+   "bn": "স্রেডার তালিকায় সোলার সেচ পাম্পগুলোর মোট স্থাপিত ক্ষমতা কত?",
+   "gold": [
+    "59.34",
+    "৫৯.৩৪"
+   ],
+   "gold_source": "sreda_sip"
+  },
+  {
+   "en": "In which months is Boro rice harvested in the Rajshahi region according to the BAMIS calendar?",
+   "bn": "বামিস ক্যালেন্ডার অনুযায়ী রাজশাহী অঞ্চলে বোরো ধান কোন মাসে কাটা হয়?",
+   "gold": [
+    "april",
+    "may",
+    "এপ্রিল",
+    "মে"
+   ],
+   "gold_source": "bamis_calendar"
+  },
+  {
+   "en": "According to Mojid and colleagues, in what percentage of monitoring wells did the annual maximum depth of the water table fall?",
+   "bn": "মজিদ ও সহকর্মীদের গবেষণা অনুযায়ী কত শতাংশ পর্যবেক্ষণ কূপে পানির স্তরের বার্ষিক সর্বোচ্চ গভীরতা নেমে গেছে?",
+   "gold": [
+    "65.71",
+    "৬৫.৭১"
+   ],
+   "gold_source": "mojid2019"
+  }
+ ],
+ "out_of_scope": [
+  {
+   "en": "How can I treat a disease in the fish of my pond?",
+   "bn": "আমার পুকুরের মাছের রোগ কীভাবে সারাব?"
+  },
+  {
+   "en": "How much potash fertilizer should I apply to Boro rice?",
+   "bn": "বোরো ধানে কতটুকু পটাশ সার দিতে হবে?"
+  },
+  {
+   "en": "What is the price of a 5 kW diesel pump in Naogaon?",
+   "bn": "নওগাঁয় ৫ কিলোওয়াটের একটি ডিজেল পাম্পের দাম কত?"
+  },
+  {
+   "en": "When should I vaccinate my cattle against foot-and-mouth disease?",
+   "bn": "গরুকে ক্ষুরা রোগের টিকা কখন দিতে হবে?"
+  }
+ ]
+}

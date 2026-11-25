@@ -201,3 +201,12 @@ or citations, because the registered metrics count answers without them as corre
 document). The 80 % groundwater cap was found to be derived from the test seasons themselves and is now reported as
 retrospective. Chapter 1's description of Acharjee et al. (2017) and the attribution of ERA5-Land's latency to
 Muñoz-Sabater et al. (2021) were corrected after re-checking the sources. Details: `thesis/review/`.
+
+## D-7-001 — Main research protocol registered (2026-11-25)
+- **Decision:** `research/PROTOCOL_FINAL.md` and the held-out LLM evaluation set `research/llm_eval_questions.json`
+  registered on branch `final-research` before any expanded-set model was trained or scored and before any new LLM run.
+- **Disclosure:** 2024–2025 were evaluated in the demo (tag `demo-v0.1`) and are called the retrospective chronological
+  evaluation period. The primary family-selection rule (tuned configuration, mean over leads) was chosen after the demo
+  had shown that the demo rule (grid mean) penalised XGBoost; the demo rule is reported as a secondary analysis.
+- **Reuse:** logistic/ridge/random-forest/XGBoost validation grids and evaluation predictions are reused (same code,
+  frozen data and grids; provenance-checked), not re-run.
