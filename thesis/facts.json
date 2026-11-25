@@ -895,11 +895,11 @@
   }
  },
  "nwp_arm_means": {
-  "Aman|RAIN-AWARE (NWP)": 889.0,
+  "Aman|RAIN-AWARE (NWP)": 1374.0,
   "Aman|SS-MPC (NWP)": 1174.0,
-  "Aus|RAIN-AWARE (NWP)": 1417.0,
+  "Aus|RAIN-AWARE (NWP)": 1511.0,
   "Aus|SS-MPC (NWP)": 1430.0,
-  "Boro|RAIN-AWARE (NWP)": 1960.0,
+  "Boro|RAIN-AWARE (NWP)": 9768.0,
   "Boro|SS-MPC (NWP)": 9384.0
  },
  "conservation_test": {

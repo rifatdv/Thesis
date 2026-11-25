@@ -74,7 +74,12 @@ def system_for(site, **kw):
                   eta_max=kw.get("eta_max", C.ETA_PUMP_MAX), start_scale=kw.get("start_scale", 1.0))
 
 
+KNOWN = {"FIXED", "AWD", "RAIN-AWARE", "ORACLE"}
+
+
 def run_set(years, strategies, fc_table, pool_fn, tag, sys_kw=None, **kw):
+    bad = [n for n in strategies if not (n.startswith("SS-MPC") or n.split("#")[0] in KNOWN)]
+    assert not bad, f"unknown strategy names {bad}: baseline rules dispatch on exact names (D-6B-012)"
     rows = []
     traces = {}
     for site in SITES:
@@ -139,7 +144,8 @@ def nwp_table():
 
 if not done("test_nwp_runs.csv"):
     nwpt = nwp_table()
-    nwp_run, _ = run_set([2024, 2025], {"SS-MPC (NWP)": cfg, "RAIN-AWARE (NWP)": {}}, nwpt,
+    # plain strategy names: the baseline rules dispatch on exact names (D-6B-012); the " (NWP)" label is added after
+    nwp_run, _ = run_set([2024, 2025], {"SS-MPC": cfg, "RAIN-AWARE": {}}, nwpt,
                          lambda y: pool_excluding(None, ("oof", "val")), "test_nwp")
     nwp_run["strategy"] = nwp_run["strategy"].str.replace(" (NWP)", "", regex=False) + " (NWP)"
     save_csv(nwp_run, OUT / "test_nwp_runs.csv")

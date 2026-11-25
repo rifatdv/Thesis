@@ -177,3 +177,16 @@ The `advisor.py` docstring and the Chapter 4 draft stated that an answer still i
 replaced by "a labelled template answer". The code (`run_advisor`) never did this: it returns the regenerated
 answer and records the validator result. The docstring and the thesis now describe the implemented behaviour. No
 code or result changed; the LLM evaluation (H5) measured the implemented behaviour.
+
+## D-6B-012 — Bug fix: rainfall-aware strategy in the NWP-driven arm never irrigated (2026-11-25)
+Found while verifying results for Chapter 5. The NWP-driven test arm passed the strategy names "SS-MPC (NWP)" and
+"RAIN-AWARE (NWP)" to `run_case`. `run_case` normalises names starting with "SS-MPC", but the baseline rules
+(`sim.rule_decision`) dispatch on the exact names "AWD"/"RAIN-AWARE". So "RAIN-AWARE (NWP)" never triggered a
+field refill. Its reported results were invalid: Boro 1,960 m³, 313 mm unmet demand, 94 violation days. In isolation
+the same rule with the same ECMWF table gives 10,145 m³ with no unmet demand (Porsha, Boro 2025). Fix (experiment
+script only; simulation code unchanged, so the provenance of all other sections is unaffected): the NWP arm passes
+plain names and adds the " (NWP)" label afterwards, and `run_set` now rejects strategy names that the rules do not
+recognise. Only the NWP section was recomputed. The SS-MPC (NWP) rows are identical to the previous run (24/24), the
+groundwater-cap rows are identical, and every other section was reloaded from cache. The invalid file is kept at
+`results/scheduling/_invalid/test_nwp_runs_D-6B-012_invalid.csv`. No other section used suffixed names (validation and
+ablation use "SS-MPC#…", which the rules handle; sensitivity and cap use plain names).
