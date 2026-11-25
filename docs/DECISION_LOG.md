@@ -164,3 +164,10 @@ atol 1e-10 and RF validation scores by rtol 1e-12. Result: `run_idealised_cpu.pk
 were written by the two concurrent processes) and in 3 RF validation scores (relative 2.6e-16). The selected
 hyper-parameters are identical. The same differences exist in the pre-adoption backup, so no file changed. The
 model selection (`models/forecast_selection.json`) and all reported metrics are unaffected at any reported precision.
+
+## D-6B-010 — Scheduling sections run in parallel processes (2026-11-25)
+Execution only; no change to any computation. The sequential run would take about 18 h on one core (validation and
+test alone took 938 s). After validation, test and NWP sections were complete, the sequential process was stopped
+and the remaining sections were run as 8 single-threaded processes (`SI_E04_PART` = allyears | ablation |
+sens:i/6). This is order-independent: `run_set` creates a fresh, seeded `AnalogPool` for every site-season-year case,
+and the strategy order within a case is unchanged. Each process writes only its own section files, atomically.

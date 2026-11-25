@@ -46,7 +46,11 @@ _pf = OUT / "provenance.json"
 if _pf.exists() and json.load(open(_pf)) != PROV:
     raise SystemExit("results/scheduling was produced from different inputs/code (provenance mismatch) - move it "
                      "aside before re-running; refusing to mix outputs (D-6B-008)")
-json.dump(PROV, open(_pf, "w"), indent=1)
+if not _pf.exists():
+    json.dump(PROV, open(_pf, "w"), indent=1)
+# Parallel parts (D-6B-010): all | allyears | ablation | sens:<i>/<n>. Validation/test/NWP must already be complete for
+# the partial parts; each part writes only its own section files (single writer per file, atomic).
+PART = os.environ.get("SI_E04_PART", "all")
 
 
 def save_csv(df, path):
@@ -141,7 +145,7 @@ if not done("test_nwp_runs.csv"):
     save_csv(nwp_run, OUT / "test_nwp_runs.csv")
 
 # ---------------- 4. secondary all-years evaluation 2015-2025 (out-of-sample forecasts; pool excludes the year)
-if not done("allyears_runs.csv"):
+if not done("allyears_runs.csv") and PART in ("all", "allyears"):
     allyrs, _ = run_set(list(range(2015, 2026)), STRATS, ALL_FC, lambda y: pool_excluding(y, ("oof", "val")), "all_years")
     save_csv(allyrs, OUT / "allyears_runs.csv")
 print("all-years done", round(time.time() - t0), "s")
@@ -175,6 +179,11 @@ sens_specs = {
 sens = []
 CLIM = clim_table()
 (OUT / "sens").mkdir(exist_ok=True)
+if PART.startswith("sens:"):
+    _i, _n = map(int, PART[5:].split("/"))
+    sens_specs = {k: v for j, (k, v) in enumerate(sens_specs.items()) if j % _n == _i}
+elif PART != "all":
+    sens_specs = {}
 for name, spec in sens_specs.items():
     sf = OUT / "sens" / (re.sub(r"[^A-Za-z0-9]+", "_", name).strip("_") + ".csv")
     if sf.exists():
@@ -200,16 +209,19 @@ for name, spec in sens_specs.items():
     save_csv(df, sf)
     sens.append(df)
     print("sens", name, round(time.time() - t0), "s")
-save_csv(pd.concat(sens), OUT / "sensitivity_runs.csv")
+if PART == "all":
+    save_csv(pd.concat(sens), OUT / "sensitivity_runs.csv")
 
 # ---------------- 6. ablation of SS-MPC components (all years)
 abl = {"SS-MPC": cfg, "SS-MPC#S=1": dict(cfg, S1=True), "SS-MPC#no-risk-rule": dict(cfg, use_full_capacity_when_risky=False),
        "SS-MPC#H=3": dict(cfg, H=3)}
-if not done("ablation_runs.csv"):
+if not done("ablation_runs.csv") and PART in ("all", "ablation"):
     ab, _ = run_set(list(range(2015, 2026)), abl, ALL_FC, lambda y: pool_excluding(y, ("oof", "val")), "ablation", n_scen=20)
     save_csv(ab, OUT / "ablation_runs.csv")
 
 # ---------------- 7. groundwater withdrawal cap (test): 80 % of the median AWD seasonal pumping per site-season
+if PART != "all":
+    print("part", PART, "done", round(time.time() - t0), "s"); sys.exit(0)
 caps = test[test.strategy == "AWD"].groupby(["site", "season"]).pumped_m3.median() * 0.8
 rows = []
 for site in SITES:
