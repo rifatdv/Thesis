@@ -22,12 +22,13 @@ PR_CONVENTIONAL = 0.75   # performance ratio assumed by the analytical method (a
 
 
 def pump_for_array(n_modules: int, module_w: float, head_static_m: float, friction_m: float,
-                   eta_max: float, pump_ratio: float = 0.9) -> Pump:
+                   eta_max: float, pump_ratio: float = 0.9, start_scale: float = 1.0) -> Pump:
     p_rated = pump_ratio * n_modules * module_w
     h_bep = head_static_m + friction_m
     eta_tot = eta_max * 0.88 * 0.96
     q_bep = eta_tot * p_rated / (RHO * G * h_bep) * 3600.0
-    return Pump(q_bep_m3h=q_bep, h_static_m=head_static_m, friction_m_at_bep=friction_m, eta_max=eta_max)
+    return Pump(q_bep_m3h=q_bep, h_static_m=head_static_m, friction_m_at_bep=friction_m, eta_max=eta_max,
+                start_scale=start_scale)
 
 
 def daily_capacity(p_module_w: pd.Series, n_modules: int, pump: Pump, tz: str = "Asia/Dhaka"):

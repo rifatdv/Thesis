@@ -42,11 +42,13 @@ class System:
     friction_m: float = C.FRICTION_M
     eta_max: float = C.ETA_PUMP_MAX
     tilt: float = 24.0
+    start_scale: float = 1.0      # pump start-up threshold multiplier (D-6B-007)
 
 
 @lru_cache(maxsize=64)
 def system_capacity(site: str, sysm: System):
-    pump = pump_for_array(sysm.n_modules, C.MODULE_W, sysm.head_static_m, sysm.friction_m, sysm.eta_max)
+    pump = pump_for_array(sysm.n_modules, C.MODULE_W, sysm.head_static_m, sysm.friction_m, sysm.eta_max,
+                          start_scale=sysm.start_scale)
     cap, e, pv, qh, ph = daily_capacity(pv_module(site, sysm.tilt)["p_module_w"], sysm.n_modules, pump)
     return pump, cap, e, pv, qh, ph
 

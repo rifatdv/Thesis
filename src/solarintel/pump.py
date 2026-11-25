@@ -5,7 +5,11 @@ System curve:                                  H_s(Q)    = H_static + k Q^2     
 Hydraulic efficiency (parabola about BEP):     eta_p(Q/n) = eta_max [1 - ((Q/n - Q_bep)/Q_bep)^2], floored at 0.05
 Electrical input power:                        P_in = rho g Q H / (eta_p eta_motor eta_vfd)
 The operating point is the intersection H_p = H_s, so Q(n) = sqrt((H0 n^2 - H_static)/(a + k)); flow starts
-only when H0 n^2 > H_static, which yields the minimum operating power without an ad-hoc threshold.
+only when H0 n^2 > H_static.
+Start-up threshold (DECISION_LOG D-6B-005/007): the model has no no-flow shaft power, so P_in -> 0 as Q -> 0 and a
+start-up power must be defined explicitly. It is P_in at the speed step dn = (n_max - n_min)/399 above the minimum
+flowing speed n_min = sqrt(H_static/H0) (this reproduces the original 400-point table exactly), times `start_scale`
+(sensitivity). It is an ASSUMPTION without a physical source and is reported as such.
 """
 from __future__ import annotations
 
@@ -26,6 +30,8 @@ class Pump:
     eta_motor: float = 0.88
     eta_vfd: float = 0.96
     n_max: float = 1.0
+    start_scale: float = 1.0      # multiplier on the explicit start-up threshold (sensitivity; D-6B-007)
+    START_STEPS = 399             # defines the start-up speed step (n_max - n_min)/399 (not a table resolution)
 
     @property
     def k(self):  # system friction coefficient, m per (m3/h)^2
@@ -66,14 +72,25 @@ class Pump:
         p[0] = p[1] if npts > 1 else p[0]
         return p, q, head, n
 
-    def flow_from_power(self, p_avail_w, h_static_m: float | None = None):
-        """Flow (m3/h) and power actually drawn (W) for available DC power (W); zero below start-up power."""
-        p_tab, q_tab, _, _ = self.curve(h_static_m)
+    def start_power_w(self, h_static_m: float | None = None) -> float:
+        """Explicit start-up electrical power (W) at the given static head; inf if the pump cannot lift at all."""
+        hs = self.h_static_m if h_static_m is None else h_static_m
+        if hs >= self.h0 * self.n_max ** 2:
+            return float("inf")
+        n_min = np.sqrt(hs / self.h0)
+        n1 = n_min + (self.n_max - n_min) / self.START_STEPS
+        q1 = np.sqrt(max(self.h0 * n1 ** 2 - hs, 0.0) / (self.a + self.k))
+        return self.start_scale * float(self.power_in(q1, hs + self.k * q1 ** 2, n1))
+
+    def flow_from_power(self, p_avail_w, h_static_m: float | None = None, npts: int = 400):
+        """Flow (m3/h) and power actually drawn (W) for available DC power (W); zero below the explicit start-up
+        power. `npts` only sets the interpolation table resolution; the threshold does not depend on it."""
+        hs = self.h_static_m if h_static_m is None else h_static_m
+        p_tab, q_tab, _, _ = self.curve(hs, npts)
         p_avail = np.asarray(p_avail_w, float)
         p_use = np.minimum(p_avail, p_tab[-1])
         q = np.interp(p_use, p_tab, q_tab, left=0.0)
-        start = p_tab[np.argmax(q_tab > 0)]
-        on = p_use >= start
+        on = p_use >= self.start_power_w(hs)
         return np.where(on, q, 0.0), np.where(on, p_use, 0.0)
 
 

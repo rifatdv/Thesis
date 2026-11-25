@@ -59,3 +59,17 @@ def test_pv_module_stc():
     params = pvlib.pvsystem.calcparams_cec(1000, 25, m["alpha_sc"], m["a_ref"], m["I_L_ref"], m["I_o_ref"],
                                            m["R_sh_ref"], m["R_s"], m["Adjust"])
     assert pvlib.pvsystem.max_power_point(*params)["p_mp"] == pytest.approx(400, rel=0.02)
+
+
+def test_pump_start_threshold_resolution_independent_and_scalable():
+    """D-6B-007: start-up power is explicit; interpolation resolution must not change on/off decisions."""
+    import numpy as np
+    from solarintel.pump import Pump
+    pump = Pump(q_bep_m3h=78.2, h_static_m=15.0)
+    p = np.linspace(0, 8000, 4001)
+    q400, _ = pump.flow_from_power(p, 15.0, npts=400)
+    q40k, _ = pump.flow_from_power(p, 15.0, npts=40000)
+    assert np.array_equal(q400 > 0, q40k > 0)
+    assert np.isinf(pump.start_power_w(pump.h0 + 1.0))          # cannot lift above shut-off head
+    from dataclasses import replace
+    assert replace(pump, start_scale=0.5).start_power_w() < pump.start_power_w() < replace(pump, start_scale=1.5).start_power_w()
