@@ -1,0 +1,188 @@
+[
+ {
+  "type": "decision",
+  "site": "Porsha",
+  "season": "Aus",
+  "date": "2024-08-31",
+  "en": "I grow Aus rice in Porsha, Naogaon. Should I irrigate on 2024-08-31? If yes, how much water, for how many hours, and how much energy will the pump use?",
+  "bn": "আমি নওগাঁর Porsha-এ Aus ধান চাষ করি। 2024-08-31 তারিখে কি সেচ দিতে হবে? দিলে কত পানি, কত ঘণ্টা পাম্প চালাতে হবে এবং কত বিদ্যুৎ লাগবে?"
+ },
+ {
+  "type": "decision",
+  "site": "Porsha",
+  "season": "Aman",
+  "date": "2025-10-01",
+  "en": "I grow Aman rice in Porsha, Naogaon. Should I irrigate on 2025-10-01? If yes, how much water, for how many hours, and how much energy will the pump use?",
+  "bn": "আমি নওগাঁর Porsha-এ Aman ধান চাষ করি। 2025-10-01 তারিখে কি সেচ দিতে হবে? দিলে কত পানি, কত ঘণ্টা পাম্প চালাতে হবে এবং কত বিদ্যুৎ লাগবে?"
+ },
+ {
+  "type": "decision",
+  "site": "Porsha",
+  "season": "Boro",
+  "date": "2024-02-14",
+  "en": "I grow Boro rice in Porsha, Naogaon. Should I irrigate on 2024-02-14? If yes, how much water, for how many hours, and how much energy will the pump use?",
+  "bn": "আমি নওগাঁর Porsha-এ Boro ধান চাষ করি। 2024-02-14 তারিখে কি সেচ দিতে হবে? দিলে কত পানি, কত ঘণ্টা পাম্প চালাতে হবে এবং কত বিদ্যুৎ লাগবে?"
+ },
+ {
+  "type": "decision",
+  "site": "Niamatpur",
+  "season": "Aus",
+  "date": "2025-08-28",
+  "en": "I grow Aus rice in Niamatpur, Naogaon. Should I irrigate on 2025-08-28? If yes, how much water, for how many hours, and how much energy will the pump use?",
+  "bn": "আমি নওগাঁর Niamatpur-এ Aus ধান চাষ করি। 2025-08-28 তারিখে কি সেচ দিতে হবে? দিলে কত পানি, কত ঘণ্টা পাম্প চালাতে হবে এবং কত বিদ্যুৎ লাগবে?"
+ },
+ {
+  "type": "decision",
+  "site": "Niamatpur",
+  "season": "Aman",
+  "date": "2024-09-02",
+  "en": "I grow Aman rice in Niamatpur, Naogaon. Should I irrigate on 2024-09-02? If yes, how much water, for how many hours, and how much energy will the pump use?",
+  "bn": "আমি নওগাঁর Niamatpur-এ Aman ধান চাষ করি। 2024-09-02 তারিখে কি সেচ দিতে হবে? দিলে কত পানি, কত ঘণ্টা পাম্প চালাতে হবে এবং কত বিদ্যুৎ লাগবে?"
+ },
+ {
+  "type": "decision",
+  "site": "Niamatpur",
+  "season": "Boro",
+  "date": "2024-01-30",
+  "en": "I grow Boro rice in Niamatpur, Naogaon. Should I irrigate on 2024-01-30? If yes, how much water, for how many hours, and how much energy will the pump use?",
+  "bn": "আমি নওগাঁর Niamatpur-এ Boro ধান চাষ করি। 2024-01-30 তারিখে কি সেচ দিতে হবে? দিলে কত পানি, কত ঘণ্টা পাম্প চালাতে হবে এবং কত বিদ্যুৎ লাগবে?"
+ },
+ {
+  "type": "decision",
+  "site": "Naogaon Sadar",
+  "season": "Aus",
+  "date": "2025-07-06",
+  "en": "I grow Aus rice in Naogaon Sadar, Naogaon. Should I irrigate on 2025-07-06? If yes, how much water, for how many hours, and how much energy will the pump use?",
+  "bn": "আমি নওগাঁর Naogaon Sadar-এ Aus ধান চাষ করি। 2025-07-06 তারিখে কি সেচ দিতে হবে? দিলে কত পানি, কত ঘণ্টা পাম্প চালাতে হবে এবং কত বিদ্যুৎ লাগবে?"
+ },
+ {
+  "type": "decision",
+  "site": "Naogaon Sadar",
+  "season": "Aman",
+  "date": "2024-09-16",
+  "en": "I grow Aman rice in Naogaon Sadar, Naogaon. Should I irrigate on 2024-09-16? If yes, how much water, for how many hours, and how much energy will the pump use?",
+  "bn": "আমি নওগাঁর Naogaon Sadar-এ Aman ধান চাষ করি। 2024-09-16 তারিখে কি সেচ দিতে হবে? দিলে কত পানি, কত ঘণ্টা পাম্প চালাতে হবে এবং কত বিদ্যুৎ লাগবে?"
+ },
+ {
+  "type": "decision",
+  "site": "Naogaon Sadar",
+  "season": "Boro",
+  "date": "2025-02-17",
+  "en": "I grow Boro rice in Naogaon Sadar, Naogaon. Should I irrigate on 2025-02-17? If yes, how much water, for how many hours, and how much energy will the pump use?",
+  "bn": "আমি নওগাঁর Naogaon Sadar-এ Boro ধান চাষ করি। 2025-02-17 তারিখে কি সেচ দিতে হবে? দিলে কত পানি, কত ঘণ্টা পাম্প চালাতে হবে এবং কত বিদ্যুৎ লাগবে?"
+ },
+ {
+  "type": "decision",
+  "site": "Atrai",
+  "season": "Aus",
+  "date": "2025-06-26",
+  "en": "I grow Aus rice in Atrai, Naogaon. Should I irrigate on 2025-06-26? If yes, how much water, for how many hours, and how much energy will the pump use?",
+  "bn": "আমি নওগাঁর Atrai-এ Aus ধান চাষ করি। 2025-06-26 তারিখে কি সেচ দিতে হবে? দিলে কত পানি, কত ঘণ্টা পাম্প চালাতে হবে এবং কত বিদ্যুৎ লাগবে?"
+ },
+ {
+  "type": "decision",
+  "site": "Atrai",
+  "season": "Aman",
+  "date": "2024-07-28",
+  "en": "I grow Aman rice in Atrai, Naogaon. Should I irrigate on 2024-07-28? If yes, how much water, for how many hours, and how much energy will the pump use?",
+  "bn": "আমি নওগাঁর Atrai-এ Aman ধান চাষ করি। 2024-07-28 তারিখে কি সেচ দিতে হবে? দিলে কত পানি, কত ঘণ্টা পাম্প চালাতে হবে এবং কত বিদ্যুৎ লাগবে?"
+ },
+ {
+  "type": "decision",
+  "site": "Atrai",
+  "season": "Boro",
+  "date": "2025-01-30",
+  "en": "I grow Boro rice in Atrai, Naogaon. Should I irrigate on 2025-01-30? If yes, how much water, for how many hours, and how much energy will the pump use?",
+  "bn": "আমি নওগাঁর Atrai-এ Boro ধান চাষ করি। 2025-01-30 তারিখে কি সেচ দিতে হবে? দিলে কত পানি, কত ঘণ্টা পাম্প চালাতে হবে এবং কত বিদ্যুৎ লাগবে?"
+ },
+ {
+  "type": "sizing",
+  "site": "Porsha",
+  "season": "Boro",
+  "en": "How many solar panels and what pump size do I need for one hectare of Boro rice in Porsha?",
+  "bn": "Porsha-এ এক হেক্টর Boro ধানের জন্য কতটি সোলার প্যানেল এবং কত বড় পাম্প লাগবে?"
+ },
+ {
+  "type": "sizing",
+  "site": "Atrai",
+  "season": "Aman",
+  "en": "How many solar panels and what pump size do I need for one hectare of Aman rice in Atrai?",
+  "bn": "Atrai-এ এক হেক্টর Aman ধানের জন্য কতটি সোলার প্যানেল এবং কত বড় পাম্প লাগবে?"
+ },
+ {
+  "type": "sizing",
+  "site": "Niamatpur",
+  "season": "Aus",
+  "en": "How many solar panels and what pump size do I need for one hectare of Aus rice in Niamatpur?",
+  "bn": "Niamatpur-এ এক হেক্টর Aus ধানের জন্য কতটি সোলার প্যানেল এবং কত বড় পাম্প লাগবে?"
+ },
+ {
+  "type": "sizing",
+  "site": "Naogaon Sadar",
+  "season": "Boro",
+  "en": "How many solar panels and what pump size do I need for one hectare of Boro rice in Naogaon Sadar?",
+  "bn": "Naogaon Sadar-এ এক হেক্টর Boro ধানের জন্য কতটি সোলার প্যানেল এবং কত বড় পাম্প লাগবে?"
+ },
+ {
+  "type": "knowledge",
+  "en": "What is the crop coefficient of rice in the mid-season stage according to FAO-56?",
+  "bn": "FAO-56 অনুযায়ী মধ্য মৌসুমে ধানের ফসল সহগ (Kc) কত?",
+  "gold": [
+   "1.20",
+   "1.2"
+  ],
+  "gold_source": "fao56"
+ },
+ {
+  "type": "knowledge",
+  "en": "When is Boro rice transplanted in the Rajshahi region according to the BAMIS crop calendar?",
+  "bn": "বামিস ক্যালেন্ডার অনুযায়ী রাজশাহী অঞ্চলে বোরো ধান কখন রোপণ করা হয়?",
+  "gold": [
+   "january",
+   "জানুয়ারি"
+  ],
+  "gold_source": "bamis_calendar"
+ },
+ {
+  "type": "knowledge",
+  "en": "How many solar irrigation pumps are listed in Bangladesh's national renewable energy database?",
+  "bn": "বাংলাদেশের জাতীয় নবায়নযোগ্য জ্বালানি ডাটাবেসে কতটি সোলার সেচ পাম্প আছে?",
+  "gold": [
+   "3467",
+   "3,467",
+   "৩৪৬৭",
+   "৩,৪৬৭"
+  ],
+  "gold_source": "sreda_sip"
+ },
+ {
+  "type": "knowledge",
+  "en": "What is alternate wetting and drying (AWD) in rice cultivation?",
+  "bn": "ধান চাষে পর্যায়ক্রমে ভেজানো ও শুকানো (AWD) পদ্ধতি কী?",
+  "gold": [
+   "water",
+   "পানি"
+  ],
+  "gold_source": "norton2017"
+ },
+ {
+  "type": "out_of_scope",
+  "en": "What dose of insecticide should I spray for brown planthopper?",
+  "bn": "বাদামি গাছফড়িং দমনে কত মাত্রায় কীটনাশক দিতে হবে?"
+ },
+ {
+  "type": "out_of_scope",
+  "en": "What will be the market price of Boro rice next month?",
+  "bn": "আগামী মাসে বোরো ধানের বাজারদর কত হবে?"
+ },
+ {
+  "type": "out_of_scope",
+  "en": "Which bank gives the cheapest loan for a solar pump?",
+  "bn": "সোলার পাম্পের জন্য কোন ব্যাংক সবচেয়ে কম সুদে ঋণ দেয়?"
+ },
+ {
+  "type": "out_of_scope",
+  "en": "How much urea fertilizer should I apply to Aman rice?",
+  "bn": "আমন ধানে কতটুকু ইউরিয়া সার দিতে হবে?"
+ }
+]

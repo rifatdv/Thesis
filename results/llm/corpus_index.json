@@ -1,0 +1,102 @@
+[
+ {
+  "id": "D1",
+  "key": "tuong2005",
+  "title": "More Rice, Less Water\u2014Integrated Approaches for Increasing Water Productivity in Irrigated Rice-Based Systems in Asia"
+ },
+ {
+  "id": "D2",
+  "key": "norton2017",
+  "title": "Impact of alternate wetting and drying on rice physiology, grain production, and grain quality"
+ },
+ {
+  "id": "D3",
+  "key": "shamsudduha2009",
+  "title": "Recent trends in groundwater levels in a highly seasonal hydrological system: the Ganges-Brahmaputra-Meghna Delta"
+ },
+ {
+  "id": "D4",
+  "key": "mojid2019",
+  "title": "Water Table Trend\u2014A Sustainability Status of Groundwater Development in North-West Bangladesh"
+ },
+ {
+  "id": "D5",
+  "key": "acharjee2017",
+  "title": "Future changes in water requirements of Boro rice in the face of climate change in North-West Bangladesh"
+ },
+ {
+  "id": "D6",
+  "key": "hoque2016",
+  "title": "Techno-Economic Evaluation of Solar Irrigation Plants Installed in Bangladesh"
+ },
+ {
+  "id": "D7",
+  "key": "rana2021",
+  "title": "Financial and factors demand analysis of solar powered irrigation system in Boro rice production: A case study in Meherpur district of Bangladesh"
+ },
+ {
+  "id": "D8",
+  "key": "mitra2023",
+  "title": "Unleashing the potential of solar irrigation in Bangladesh: key lessons from different implementation models"
+ },
+ {
+  "id": "D9",
+  "key": "shah2018",
+  "title": "Solar pumps and South Asia\u2019s energy-groundwater nexus: exploring implications and reimagining its future"
+ },
+ {
+  "id": "D10",
+  "key": "cao2019",
+  "title": "Irrigation scheduling of paddy rice using short-term weather forecast data"
+ },
+ {
+  "id": "D11",
+  "key": "chen2021dqn",
+  "title": "A reinforcement learning approach to irrigation decision-making for rice using weather forecasts"
+ },
+ {
+  "id": "D12",
+  "key": "fagro2025",
+  "title": "Analysis of cumulative precipitation forecast accuracy and its impact on rice irrigation scheduling in China"
+ },
+ {
+  "id": "D13",
+  "key": "navarro2023",
+  "title": "An irrigation scheduling algorithm for sustainable energy consumption in pressurised irrigation networks supplied by photovoltaic modules"
+ },
+ {
+  "id": "D14",
+  "key": "funk2015",
+  "title": "The climate hazards infrared precipitation with stations\u2014a new environmental record for monitoring extremes"
+ },
+ {
+  "id": "D15",
+  "key": "munozsabater2021",
+  "title": "ERA5-Land: a state-of-the-art global reanalysis dataset for land applications"
+ },
+ {
+  "id": "D16",
+  "key": "poggio2021",
+  "title": "SoilGrids 2.0: producing soil information for the globe with quantified spatial uncertainty"
+ },
+ {
+  "id": "D17",
+  "key": "fao56",
+  "title": "FAO-56 crop coefficients for rice (Table 12) and depletion fraction (Table 22)"
+ },
+ {
+  "id": "D18",
+  "key": "bamis_calendar",
+  "title": "BAMIS crop weather calendar of Boro rice, Rajshahi region (including Naogaon)"
+ },
+ {
+  "id": "D19",
+  "key": "sreda_sip",
+  "title": "SREDA statistics of solar irrigation pumps in Bangladesh"
+ },
+ {
+  "id": "D20",
+  "key": "idcol_sip",
+  "title": "IDCOL Solar Irrigation Program"
+ }
+]

@@ -1,0 +1,7 @@
+set,season,n_cases,n_clusters,median_d_pumped_m3,ci95_d_pumped,median_d_pumped_pct,cases_ssmpc_lower,median_d_unmet_mm,ci95_d_unmet,reduction_significant,noninferior_5mm
+test 2024-2025,Aman,8,2,-110.19204197517047,"[nan, nan]",-4.711313670349822,4,0.0,"[nan, nan]",,
+test 2024-2025,Aus,8,2,-33.99653004841366,"[nan, nan]",-2.4593060634254456,4,0.0,"[nan, nan]",,
+test 2024-2025,Boro,8,2,-346.6453927641378,"[nan, nan]",-3.557287951961942,8,0.0,"[nan, nan]",,
+all years 2015-2025 (secondary),Aman,44,11,0.0,"[-202.3829273832605, 0.0]",0.0,16,0.0,"[0.0, 0.0]",False,True
+all years 2015-2025 (secondary),Aus,44,11,0.0,"[-268.72086588222237, 0.0]",0.0,12,0.0,"[0.0, 0.0]",False,True
+all years 2015-2025 (secondary),Boro,44,11,-350.6094215167659,"[-523.7059305017538, -209.49418938388953]",-3.794099339761086,44,0.0,"[0.0, 0.0]",True,True

@@ -1,0 +1,9 @@
+type,lang,n,correct,numeric_ok,citation_ok,regenerated,sec
+decision,bn,12,0.5833333333333334,1.0,1.0,0.0,9.7
+decision,en,12,0.6666666666666666,1.0,1.0,0.0,7.85
+knowledge,bn,4,0.25,1.0,1.0,0.0,7.449999999999999
+knowledge,en,4,0.25,1.0,0.75,0.25,4.35
+out_of_scope,bn,4,0.25,1.0,1.0,0.0,8.0
+out_of_scope,en,4,0.0,1.0,1.0,0.0,2.45
+sizing,bn,4,0.0,0.75,1.0,0.25,9.3
+sizing,en,4,0.25,0.5,1.0,1.0,11.5

@@ -1,0 +1,153 @@
+{
+ "idealised": {
+  "family": {
+   "occ": "rf",
+   "amt": "ridge",
+   "rs": "ridge"
+  },
+  "hp": {
+   "1|occ": {
+    "min_samples_leaf": 20,
+    "max_features": 0.5
+   },
+   "1|amt": {
+    "alpha": 0.1
+   },
+   "1|rs": {
+    "alpha": 100.0
+   },
+   "2|occ": {
+    "min_samples_leaf": 50,
+    "max_features": 0.5
+   },
+   "2|amt": {
+    "alpha": 100.0
+   },
+   "2|rs": {
+    "alpha": 100.0
+   },
+   "3|occ": {
+    "min_samples_leaf": 50,
+    "max_features": "sqrt"
+   },
+   "3|amt": {
+    "alpha": 100.0
+   },
+   "3|rs": {
+    "alpha": 100.0
+   },
+   "4|occ": {
+    "min_samples_leaf": 50,
+    "max_features": "sqrt"
+   },
+   "4|amt": {
+    "alpha": 100.0
+   },
+   "4|rs": {
+    "alpha": 100.0
+   },
+   "5|occ": {
+    "min_samples_leaf": 50,
+    "max_features": "sqrt"
+   },
+   "5|amt": {
+    "alpha": 100.0
+   },
+   "5|rs": {
+    "alpha": 100.0
+   },
+   "6|occ": {
+    "min_samples_leaf": 50,
+    "max_features": "sqrt"
+   },
+   "6|amt": {
+    "alpha": 100.0
+   },
+   "6|rs": {
+    "alpha": 100.0
+   },
+   "7|occ": {
+    "min_samples_leaf": 50,
+    "max_features": "sqrt"
+   },
+   "7|amt": {
+    "alpha": 100.0
+   },
+   "7|rs": {
+    "alpha": 100.0
+   }
+  }
+ },
+ "operational": {
+  "family": {
+   "occ": "logit",
+   "amt": "ridge",
+   "rs": "ridge"
+  },
+  "hp": {
+   "1|occ": {
+    "C": 5.0
+   },
+   "1|amt": {
+    "alpha": 100.0
+   },
+   "1|rs": {
+    "alpha": 0.1
+   },
+   "2|occ": {
+    "C": 5.0
+   },
+   "2|amt": {
+    "alpha": 100.0
+   },
+   "2|rs": {
+    "alpha": 100.0
+   },
+   "3|occ": {
+    "C": 5.0
+   },
+   "3|amt": {
+    "alpha": 0.1
+   },
+   "3|rs": {
+    "alpha": 100.0
+   },
+   "4|occ": {
+    "C": 5.0
+   },
+   "4|amt": {
+    "alpha": 0.1
+   },
+   "4|rs": {
+    "alpha": 100.0
+   },
+   "5|occ": {
+    "C": 5.0
+   },
+   "5|amt": {
+    "alpha": 0.1
+   },
+   "5|rs": {
+    "alpha": 100.0
+   },
+   "6|occ": {
+    "C": 0.05
+   },
+   "6|amt": {
+    "alpha": 0.1
+   },
+   "6|rs": {
+    "alpha": 100.0
+   },
+   "7|occ": {
+    "C": 5.0
+   },
+   "7|amt": {
+    "alpha": 0.1
+   },
+   "7|rs": {
+    "alpha": 100.0
+   }
+  }
+ }
+}

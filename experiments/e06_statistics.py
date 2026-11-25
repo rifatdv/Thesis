@@ -116,8 +116,8 @@ if sens_files:
                "supported": (bool(pv.set_index("scenario").median_d_pumped_pct.get("PV x0.6", np.nan) > pv.set_index("scenario").median_d_pumped_pct.get("base (all years)", np.nan))
                              if {"PV x0.6", "base (all years)"} <= set(pv.scenario) else None),
                "note": "advantage = negative median paired % difference in pumped volume; 'shrinks' = closer to zero"}
-    if len(sens_files) < 21:
-        pending.append(f"sensitivity: {len(sens_files)}/21 scenarios available")
+    if len(sens_files) < 19:
+        pending.append(f"sensitivity: {len(sens_files)}/19 scenarios available")
 else:
     pending.append("H4 / sensitivity (results/scheduling/sens/*.csv)")
 

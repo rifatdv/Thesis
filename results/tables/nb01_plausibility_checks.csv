@@ -1,0 +1,8 @@
+rule,violations,rows
+Tmin<=Tmean<=Tmax (ERA5-Land),0,16072
+0<=RH<=100,0,16072
+"rain>=0 (ERA5, POWER, ref)",0,16072
+0<=Rs<=1.05 Rs_clear (POWER),0,16072
+0<=kt<=1,0,16072
+0<sm<0.6,0,16072
+ET0>=0,0,16072

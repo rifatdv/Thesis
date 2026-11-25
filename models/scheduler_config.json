@@ -1,0 +1,88 @@
+{
+ "chosen": {
+  "margin": 5.0,
+  "w_u": 10.0,
+  "risk_full": 0.3
+ },
+ "rule": "min mean pumped s.t. unmet <= AWD+1 mm and violation days <= AWD (validation 2022-2023)",
+ "feasible_found": true,
+ "validation_means": [
+  {
+   "strategy": "AWD",
+   "pumped_m3": 4593.225,
+   "unmet_demand_mm": 0.0,
+   "viol_days": 1.167,
+   "stress_days": 0.0
+  },
+  {
+   "strategy": "FIXED",
+   "pumped_m3": 5015.005,
+   "unmet_demand_mm": 0.0,
+   "viol_days": 0.0,
+   "stress_days": 0.0
+  },
+  {
+   "strategy": "RAIN-AWARE",
+   "pumped_m3": 4497.528,
+   "unmet_demand_mm": 0.0,
+   "viol_days": 1.167,
+   "stress_days": 0.0
+  },
+  {
+   "strategy": "SS-MPC#0",
+   "pumped_m3": 4215.384,
+   "unmet_demand_mm": 0.0,
+   "viol_days": 0.042,
+   "stress_days": 0.0
+  },
+  {
+   "strategy": "SS-MPC#1",
+   "pumped_m3": 4215.715,
+   "unmet_demand_mm": 0.0,
+   "viol_days": 0.0,
+   "stress_days": 0.0
+  },
+  {
+   "strategy": "SS-MPC#2",
+   "pumped_m3": 4225.071,
+   "unmet_demand_mm": 0.0,
+   "viol_days": 0.0,
+   "stress_days": 0.0
+  },
+  {
+   "strategy": "SS-MPC#3",
+   "pumped_m3": 4227.443,
+   "unmet_demand_mm": 0.0,
+   "viol_days": 0.0,
+   "stress_days": 0.0
+  },
+  {
+   "strategy": "SS-MPC#4",
+   "pumped_m3": 4395.491,
+   "unmet_demand_mm": 0.0,
+   "viol_days": 0.0,
+   "stress_days": 0.0
+  },
+  {
+   "strategy": "SS-MPC#5",
+   "pumped_m3": 4396.718,
+   "unmet_demand_mm": 0.0,
+   "viol_days": 0.0,
+   "stress_days": 0.0
+  },
+  {
+   "strategy": "SS-MPC#6",
+   "pumped_m3": 4406.346,
+   "unmet_demand_mm": 0.0,
+   "viol_days": 0.0,
+   "stress_days": 0.0
+  },
+  {
+   "strategy": "SS-MPC#7",
+   "pumped_m3": 4396.978,
+   "unmet_demand_mm": 0.0,
+   "viol_days": 0.0,
+   "stress_days": 0.0
+  }
+ ]
+}

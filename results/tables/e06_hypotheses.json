@@ -1,0 +1,254 @@
+{
+ "H1": {
+  "statement": "Idealised validation-selected model has Brier skill > 0 vs climatology, rain occurrence, lead 1, test",
+  "model": "rf",
+  "brier_skill_median": 0.2318,
+  "ci95": [
+   0.1286,
+   0.3275
+  ],
+  "supported": true,
+  "operational_model": "logit",
+  "operational_skill_median": 0.0167,
+  "operational_ci95": [
+   -0.0257,
+   0.0783
+  ],
+  "note": "calendar-month block bootstrap, 2000 resamples (e02)"
+ },
+ "H2": {
+  "statement": "Archived ECMWF IFS has higher Brier skill than operational-latency ML, rain occurrence, leads 1-3 (matched days)",
+  "per_lead": [
+   {
+    "lead": 1,
+    "n_matched": 2784,
+    "brier_ml": 0.12754211840544274,
+    "brier_ecmwf": 0.1206896551724138,
+    "mean_diff_ecmwf_minus_ml": -0.006852463233028948,
+    "ci95": [
+     -0.027631907614828005,
+     0.0161490279876681
+    ],
+    "ecmwf_better_significant": false
+   },
+   {
+    "lead": 2,
+    "n_matched": 2780,
+    "brier_ml": 0.12977135971685774,
+    "brier_ecmwf": 0.11654676258992806,
+    "mean_diff_ecmwf_minus_ml": -0.013224597126929697,
+    "ci95": [
+     -0.033581040798939796,
+     0.005542404671929491
+    ],
+    "ecmwf_better_significant": false
+   },
+   {
+    "lead": 3,
+    "n_matched": 2776,
+    "brier_ml": 0.13115271051697938,
+    "brier_ecmwf": 0.11671469740634005,
+    "mean_diff_ecmwf_minus_ml": -0.014438013110639313,
+    "ci95": [
+     -0.035438221255511916,
+     0.004882936986297072
+    ],
+    "ecmwf_better_significant": false
+   }
+  ],
+  "supported_all_leads": false,
+  "note": "paired Brier difference, calendar-month block bootstrap 5000; ECMWF occurrence = deterministic (>=1 mm) as 0/1 probability"
+ },
+ "H3": {
+  "statement": "Per season, SS-MPC seasonal pumping < conventional AWD (CI of median paired difference < 0, cluster bootstrap by season-year) and unmet demand not higher by > 5 mm",
+  "results": [
+   {
+    "set": "test 2024-2025",
+    "season": "Aman",
+    "n_cases": 8,
+    "n_clusters": 2,
+    "median_d_pumped_m3": -110.19204197517047,
+    "ci95_d_pumped": [
+     NaN,
+     NaN
+    ],
+    "median_d_pumped_pct": -4.711313670349822,
+    "cases_ssmpc_lower": 4,
+    "median_d_unmet_mm": 0.0,
+    "ci95_d_unmet": [
+     NaN,
+     NaN
+    ],
+    "reduction_significant": null,
+    "noninferior_5mm": null
+   },
+   {
+    "set": "test 2024-2025",
+    "season": "Aus",
+    "n_cases": 8,
+    "n_clusters": 2,
+    "median_d_pumped_m3": -33.99653004841366,
+    "ci95_d_pumped": [
+     NaN,
+     NaN
+    ],
+    "median_d_pumped_pct": -2.4593060634254456,
+    "cases_ssmpc_lower": 4,
+    "median_d_unmet_mm": 0.0,
+    "ci95_d_unmet": [
+     NaN,
+     NaN
+    ],
+    "reduction_significant": null,
+    "noninferior_5mm": null
+   },
+   {
+    "set": "test 2024-2025",
+    "season": "Boro",
+    "n_cases": 8,
+    "n_clusters": 2,
+    "median_d_pumped_m3": -346.6453927641378,
+    "ci95_d_pumped": [
+     NaN,
+     NaN
+    ],
+    "median_d_pumped_pct": -3.557287951961942,
+    "cases_ssmpc_lower": 8,
+    "median_d_unmet_mm": 0.0,
+    "ci95_d_unmet": [
+     NaN,
+     NaN
+    ],
+    "reduction_significant": null,
+    "noninferior_5mm": null
+   },
+   {
+    "set": "all years 2015-2025 (secondary)",
+    "season": "Aman",
+    "n_cases": 44,
+    "n_clusters": 11,
+    "median_d_pumped_m3": 0.0,
+    "ci95_d_pumped": [
+     -202.3829273832605,
+     0.0
+    ],
+    "median_d_pumped_pct": 0.0,
+    "cases_ssmpc_lower": 16,
+    "median_d_unmet_mm": 0.0,
+    "ci95_d_unmet": [
+     0.0,
+     0.0
+    ],
+    "reduction_significant": false,
+    "noninferior_5mm": true
+   },
+   {
+    "set": "all years 2015-2025 (secondary)",
+    "season": "Aus",
+    "n_cases": 44,
+    "n_clusters": 11,
+    "median_d_pumped_m3": 0.0,
+    "ci95_d_pumped": [
+     -268.72086588222237,
+     0.0
+    ],
+    "median_d_pumped_pct": 0.0,
+    "cases_ssmpc_lower": 12,
+    "median_d_unmet_mm": 0.0,
+    "ci95_d_unmet": [
+     0.0,
+     0.0
+    ],
+    "reduction_significant": false,
+    "noninferior_5mm": true
+   },
+   {
+    "set": "all years 2015-2025 (secondary)",
+    "season": "Boro",
+    "n_cases": 44,
+    "n_clusters": 11,
+    "median_d_pumped_m3": -350.6094215167659,
+    "ci95_d_pumped": [
+     -523.7059305017538,
+     -209.49418938388953
+    ],
+    "median_d_pumped_pct": -3.794099339761086,
+    "cases_ssmpc_lower": 44,
+    "median_d_unmet_mm": 0.0,
+    "ci95_d_unmet": [
+     0.0,
+     0.0
+    ],
+    "reduction_significant": true,
+    "noninferior_5mm": true
+   }
+  ],
+  "limitation": "The frozen test has 2 season-years per season, so the cluster bootstrap is not defined (n_clusters < 3); the test result is reported descriptively and the 11-season-year secondary evaluation carries the inference."
+ },
+ "H4": {
+  "statement": "SS-MPC's advantage over AWD shrinks when the PV array is undersized",
+  "pv_scenarios": [
+   {
+    "scenario": "PV x0.6",
+    "n_cases": 132,
+    "median_d_pumped_pct": -2.189747157973566,
+    "median_d_pumped_m3": -105.68380876279934,
+    "median_d_unmet_mm": 0.0,
+    "ssmpc_mean_unmet_mm": 0.09137409066537598,
+    "awd_mean_unmet_mm": 0.011453887875321393
+   },
+   {
+    "scenario": "PV x0.8",
+    "n_cases": 132,
+    "median_d_pumped_pct": -1.5014317494143685,
+    "median_d_pumped_m3": -86.80635615057395,
+    "median_d_unmet_mm": 0.0,
+    "ssmpc_mean_unmet_mm": 0.09137409066537598,
+    "awd_mean_unmet_mm": 0.03618689943155861
+   },
+   {
+    "scenario": "PV x1.2",
+    "n_cases": 132,
+    "median_d_pumped_pct": -1.2464299530072886,
+    "median_d_pumped_m3": -91.54909813793552,
+    "median_d_unmet_mm": 0.0,
+    "ssmpc_mean_unmet_mm": 0.09137409066537598,
+    "awd_mean_unmet_mm": 0.022325108512511186
+   },
+   {
+    "scenario": "base (all years)",
+    "n_cases": 132,
+    "median_d_pumped_pct": -1.5723230572632017,
+    "median_d_pumped_m3": -117.00763320304668,
+    "median_d_unmet_mm": 0.0,
+    "ssmpc_mean_unmet_mm": 0.09005456628328368,
+    "awd_mean_unmet_mm": 0.07919644646724325
+   }
+  ],
+  "supported": false,
+  "note": "advantage = negative median paired % difference in pumped volume; 'shrinks' = closer to zero"
+ },
+ "conservation_test": {
+  "max_abs_water_balance_residual_mm": 7.815970093361102e-14,
+  "max_capacity_violation_m3": 0.0,
+  "energy_used_le_pv_all": true
+ },
+ "H5": {
+  "statement": ">= 95 % numeric-unit consistency and >= 90 % citation correctness on the bilingual test set",
+  "n_runs": 48,
+  "numeric_unit_consistency": 0.9375,
+  "citation_correctness": 0.9791666666666666,
+  "factual_accuracy": 0.3958333333333333,
+  "regenerated_share": 0.125,
+  "flagged_after_regeneration": 4,
+  "supported": false,
+  "llm_config": {
+   "device": "cuda",
+   "dtype": "float16",
+   "gpu": "Tesla T4",
+   "torch": "2.14.1+cu130"
+  },
+  "note": "automatic evaluation (no expert review); flagged answers remain flagged in the record - the validator detects but the single regeneration did not always repair them"
+ },
+ "pending": []
+}
