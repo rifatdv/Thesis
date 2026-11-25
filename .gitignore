@@ -19,3 +19,8 @@ models/llm/
 models/hf_cache/
 results/forecast/*.pkl
 results/scheduling/*.pkl
+
+# Excel/Parquet exports: rebuilt by experiments/e01b_excel_datasets.py; checksums in datasets/excel/excel_verification.json
+datasets/excel/*.xlsx
+datasets/excel/parquet/
+results/Solar_Intelligence_Results.xlsx

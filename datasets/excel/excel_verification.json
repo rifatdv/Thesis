@@ -1,0 +1,409 @@
+{
+ "generated_utc": "2026-11-25T06:17:57+00:00",
+ "sheets": [
+  {
+   "workbook": "NASA_POWER_2015_2025.xlsx",
+   "sheet": "Daily_Dataset",
+   "rows": 16072,
+   "cols": 22,
+   "parquet": "NASA_POWER_2015_2025__Daily_Dataset.parquet",
+   "parquet_sha256": "701e1d9e136ac60b77002bbee35111393f3ad37ada43f2b838d0326133e2daf1",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "NASA_POWER_2015_2025.xlsx",
+   "sheet": "Hourly_S1_porsha",
+   "rows": 96432,
+   "cols": 11,
+   "parquet": "NASA_POWER_2015_2025__Hourly_S1_porsha.parquet",
+   "parquet_sha256": "aa13845ed7c273eca78a3b6d3961812a95139422d45e1271618126aeb8db2c68",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "NASA_POWER_2015_2025.xlsx",
+   "sheet": "Hourly_S2_niamatpur",
+   "rows": 96432,
+   "cols": 11,
+   "parquet": "NASA_POWER_2015_2025__Hourly_S2_niamatpur.parquet",
+   "parquet_sha256": "e2bac15a08488814360e2c1895e03092e82bb2a68b99c079cf89697653675dc6",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "NASA_POWER_2015_2025.xlsx",
+   "sheet": "Hourly_S3_naogaon_sadar",
+   "rows": 96432,
+   "cols": 11,
+   "parquet": "NASA_POWER_2015_2025__Hourly_S3_naogaon_sadar.parquet",
+   "parquet_sha256": "2095a373187a64875eebc1d1424beb795164f2674c8db85e544440b7ff21407f",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "NASA_POWER_2015_2025.xlsx",
+   "sheet": "Hourly_S4_atrai",
+   "rows": 96432,
+   "cols": 11,
+   "parquet": "NASA_POWER_2015_2025__Hourly_S4_atrai.parquet",
+   "parquet_sha256": "cfecced7617b61c00579dc7060137112e46f30a9d59273557f1d32a7c83b08cd",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "CHIRPS_2015_2025.xlsx",
+   "sheet": "Upazila_Pixel_Monthly",
+   "rows": 1452,
+   "cols": 10,
+   "parquet": "CHIRPS_2015_2025__Upazila_Pixel_Monthly.parquet",
+   "parquet_sha256": "a3feac317997de8e0e960aad99ddb2685cfc0bf0e9f28eb21ef2072bd04ddd59",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "CHIRPS_2015_2025.xlsx",
+   "sheet": "Grid_Monthly",
+   "rows": 42636,
+   "cols": 6,
+   "parquet": "CHIRPS_2015_2025__Grid_Monthly.parquet",
+   "parquet_sha256": "8fc071ae517043bdf91e6d5b53e51e87e5ff5b790dc0e862ddd3dc0cc4080ce9",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "ERA5_2015_2025.xlsx",
+   "sheet": "Daily_Dataset",
+   "rows": 44198,
+   "cols": 14,
+   "parquet": "ERA5_2015_2025__Daily_Dataset.parquet",
+   "parquet_sha256": "119e3fc2abab3748742baeb701fb1462b323578cfcca1ce8ad9eee49f7d6d9f2",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "ERA5_LAND_2015_2025.xlsx",
+   "sheet": "Daily_Dataset",
+   "rows": 44198,
+   "cols": 19,
+   "parquet": "ERA5_LAND_2015_2025__Daily_Dataset.parquet",
+   "parquet_sha256": "2ecc073ad70e6b1a1063e2ca589bb13670f7c247982e144c97dca6fffe2c6ca4",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "ERA5_LAND_2015_2025.xlsx",
+   "sheet": "Hourly_SM_U01_atrai",
+   "rows": 96432,
+   "cols": 13,
+   "parquet": "ERA5_LAND_2015_2025__Hourly_SM_U01_atrai.parquet",
+   "parquet_sha256": "63f6146f84f50df130407b30367a57ecfb123d9bcc012e38f7d0e56ed45880d9",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "ERA5_LAND_2015_2025.xlsx",
+   "sheet": "Hourly_SM_U02_badalgachhi",
+   "rows": 96432,
+   "cols": 13,
+   "parquet": "ERA5_LAND_2015_2025__Hourly_SM_U02_badalgachhi.parquet",
+   "parquet_sha256": "33a106732b6c2acecd7660b0c37a3178679a499ffca1240bbd5a195e3c41877f",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "ERA5_LAND_2015_2025.xlsx",
+   "sheet": "Hourly_SM_U03_dhamoirhat",
+   "rows": 96432,
+   "cols": 13,
+   "parquet": "ERA5_LAND_2015_2025__Hourly_SM_U03_dhamoirhat.parquet",
+   "parquet_sha256": "04b06c0675fa7c3a7b468cd2c32446abf4ef2c35ff3a776dc4d5984756c89c4e",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "ERA5_LAND_2015_2025.xlsx",
+   "sheet": "Hourly_SM_U04_mahadebpur",
+   "rows": 96432,
+   "cols": 13,
+   "parquet": "ERA5_LAND_2015_2025__Hourly_SM_U04_mahadebpur.parquet",
+   "parquet_sha256": "da77c6d9e844ad270fa3ec37a509e895f05bc0f78328db2dfbe636a3b5d91183",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "ERA5_LAND_2015_2025.xlsx",
+   "sheet": "Hourly_SM_U05_manda",
+   "rows": 96432,
+   "cols": 13,
+   "parquet": "ERA5_LAND_2015_2025__Hourly_SM_U05_manda.parquet",
+   "parquet_sha256": "efd04b6feb4ff3df80c3ccc09b443d7a6870a0819dfdc226f110f57b30996e8e",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "ERA5_LAND_2015_2025.xlsx",
+   "sheet": "Hourly_SM_U06_naogaon_sadar",
+   "rows": 96432,
+   "cols": 13,
+   "parquet": "ERA5_LAND_2015_2025__Hourly_SM_U06_naogaon_sadar.parquet",
+   "parquet_sha256": "0ddea4a87829793c5270aa8d8be9c617a9750ebcf33cb37bd522048586f6561d",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "ERA5_LAND_2015_2025.xlsx",
+   "sheet": "Hourly_SM_U07_niamatpur",
+   "rows": 96432,
+   "cols": 13,
+   "parquet": "ERA5_LAND_2015_2025__Hourly_SM_U07_niamatpur.parquet",
+   "parquet_sha256": "97d794582b629a25da7f2302ac8812900dd9d291e674e1e1a3ffd64fafa96ceb",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "ERA5_LAND_2015_2025.xlsx",
+   "sheet": "Hourly_SM_U08_patnitala",
+   "rows": 96432,
+   "cols": 13,
+   "parquet": "ERA5_LAND_2015_2025__Hourly_SM_U08_patnitala.parquet",
+   "parquet_sha256": "7764d347661ceb6fceb124c9a84e47d260adf6630d60058533a59be7144b0106",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "ERA5_LAND_2015_2025.xlsx",
+   "sheet": "Hourly_SM_U09_porsha",
+   "rows": 96432,
+   "cols": 13,
+   "parquet": "ERA5_LAND_2015_2025__Hourly_SM_U09_porsha.parquet",
+   "parquet_sha256": "4f110389358b604098a421fd597a8687607536b90875415eefea2d39105fb260",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "ERA5_LAND_2015_2025.xlsx",
+   "sheet": "Hourly_SM_U10_raninagar",
+   "rows": 96432,
+   "cols": 13,
+   "parquet": "ERA5_LAND_2015_2025__Hourly_SM_U10_raninagar.parquet",
+   "parquet_sha256": "cd77b9ebeb22a5c6850bae46efaba05d0b87165ff1b232bca6b9e901ba628f81",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "ERA5_LAND_2015_2025.xlsx",
+   "sheet": "Hourly_SM_U11_sapahar",
+   "rows": 96432,
+   "cols": 13,
+   "parquet": "ERA5_LAND_2015_2025__Hourly_SM_U11_sapahar.parquet",
+   "parquet_sha256": "e400e3a3049368f7ffa0b9610af1d48c21743a4d8fd76a74ec54fc72070378fe",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "SoilGrids.xlsx",
+   "sheet": "Raw_Point_Values",
+   "rows": 60,
+   "cols": 12,
+   "parquet": "SoilGrids__Raw_Point_Values.parquet",
+   "parquet_sha256": "1d1c3186a8bde47309569c4077428899da38e80b56db3a7cd206fcaf7ff93419",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "SoilGrids.xlsx",
+   "sheet": "Site_Soil_Hydraulics",
+   "rows": 4,
+   "cols": 16,
+   "parquet": "SoilGrids__Site_Soil_Hydraulics.parquet",
+   "parquet_sha256": "189c44be3355e9df981784c7d4006d5edbd336df8de38842fdcb20cd19f252ff",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "Rice_Crop_Calendar.xlsx",
+   "sheet": "BAMIS_Standard_Weeks",
+   "rows": 3,
+   "cols": 8,
+   "parquet": "Rice_Crop_Calendar__BAMIS_Standard_Weeks.parquet",
+   "parquet_sha256": "a0e66b333383f1af47bba4a78a2f8baafbbc8d61d61a2540d0b9af059126abaa",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "Rice_Crop_Calendar.xlsx",
+   "sheet": "Season_Dates_2015_2025",
+   "rows": 33,
+   "cols": 9,
+   "parquet": "Rice_Crop_Calendar__Season_Dates_2015_2025.parquet",
+   "parquet_sha256": "8b4983bc9f39bb2b24b6c0a57ad497de7c6fc8384c884b5267b90ad74d8868f7",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "Rice_Crop_Calendar.xlsx",
+   "sheet": "Land_Prep_Windows",
+   "rows": 12,
+   "cols": 8,
+   "parquet": "Rice_Crop_Calendar__Land_Prep_Windows.parquet",
+   "parquet_sha256": "73a1b87684a73fe5ea3f8b584f369d588b0d81a2b12e2fe1a52871f9d5ad47ef",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "Rice_Crop_Calendar.xlsx",
+   "sheet": "FAO56_Rice_Kc",
+   "rows": 5,
+   "cols": 2,
+   "parquet": "Rice_Crop_Calendar__FAO56_Rice_Kc.parquet",
+   "parquet_sha256": "74472019c43010c46d66f0b378038250e38aeb25e00e94bd746f05d7f7fbba57",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "Groundwater_Parameters.xlsx",
+   "sheet": "Scenario_Parameters",
+   "rows": 4,
+   "cols": 6,
+   "parquet": "Groundwater_Parameters__Scenario_Parameters.parquet",
+   "parquet_sha256": "56c3b90849f146b105dfbbb08bec06357bd86f61e4880161b28b94e4e59969db",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "Groundwater_Parameters.xlsx",
+   "sheet": "Data_Availability",
+   "rows": 3,
+   "cols": 4,
+   "parquet": "Groundwater_Parameters__Data_Availability.parquet",
+   "parquet_sha256": "9bbfe36e60c799c5f567e3a147c745f92d009a08e0a022f6300eb7e41e2bb3f0",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "Solar_Panel_Parameters.xlsx",
+   "sheet": "PV_System_Parameters",
+   "rows": 7,
+   "cols": 5,
+   "parquet": "Solar_Panel_Parameters__PV_System_Parameters.parquet",
+   "parquet_sha256": "8a5240e400048ef8ae4d12c8a91bde10600e865aaed777000257e26e1aea6156",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "Solar_Panel_Parameters.xlsx",
+   "sheet": "CEC_Module_Parameters",
+   "rows": 25,
+   "cols": 2,
+   "parquet": "Solar_Panel_Parameters__CEC_Module_Parameters.parquet",
+   "parquet_sha256": "d3829530457eb00093d37f99aedfc63c1cfc93152dbe948bd4332d6b382ab132",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "Solar_Panel_Parameters.xlsx",
+   "sheet": "Sized_Systems",
+   "rows": 4,
+   "cols": 12,
+   "parquet": "Solar_Panel_Parameters__Sized_Systems.parquet",
+   "parquet_sha256": "7c94708c225a0988ebd1f3866728797605443687fe57002758d5a3b0fd58e2aa",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "Water_Pump_Parameters.xlsx",
+   "sheet": "Pump_Model_Parameters",
+   "rows": 6,
+   "cols": 3,
+   "parquet": "Water_Pump_Parameters__Pump_Model_Parameters.parquet",
+   "parquet_sha256": "9a41a8412248f42b5cbf535f4315517f65990f482f009f3b045558e5fe1bf964",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "Water_Pump_Parameters.xlsx",
+   "sheet": "Example_Pump_Curve_15m",
+   "rows": 400,
+   "cols": 6,
+   "parquet": "Water_Pump_Parameters__Example_Pump_Curve_15m.parquet",
+   "parquet_sha256": "51a6c9e4cf41383a927944d51b901dcb60ad426f00e84d40aae2a2fc8b68af3b",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "Water_Pump_Parameters.xlsx",
+   "sheet": "Sizing_All_Heads",
+   "rows": 48,
+   "cols": 19,
+   "parquet": "Water_Pump_Parameters__Sizing_All_Heads.parquet",
+   "parquet_sha256": "2c504df8e8922330b660e7598d4eca0e4cd2ce4f9cb9de7c7af4121232a74d4c",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "Archived_Weather_Forecasts.xlsx",
+   "sheet": "Hourly_NWP",
+   "rows": 140352,
+   "cols": 24,
+   "parquet": "Archived_Weather_Forecasts__Hourly_NWP.parquet",
+   "parquet_sha256": "d864283fa1fae557efe177b0745f4d555dd3128351f55cbee4cd4da530abd732",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "Master_Dataset_2015_2025.xlsx",
+   "sheet": "Daily_Master",
+   "rows": 16072,
+   "cols": 37,
+   "parquet": "Master_Dataset_2015_2025__Daily_Master.parquet",
+   "parquet_sha256": "528816a0ea24cfed77af6b8deac85d5665779210e007cda3c5fdb575d3512fa1",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "Dataset_Registry.xlsx",
+   "sheet": "Registry",
+   "rows": 18,
+   "cols": 7,
+   "parquet": "Dataset_Registry__Registry.parquet",
+   "parquet_sha256": "b3a3941799752f8f5e109eca936b7a647a6e2681d531a6639d09bf2b2c838368",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "Dataset_Registry.xlsx",
+   "sheet": "Workbooks",
+   "rows": 36,
+   "cols": 7,
+   "parquet": "Dataset_Registry__Workbooks.parquet",
+   "parquet_sha256": "96718b1becf754c90c4e7cc6c844f05f9ebf5f3d8de1fe6b5d8974920bdf7c37",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  },
+  {
+   "workbook": "Dataset_Registry.xlsx",
+   "sheet": "Raw_File_SHA256",
+   "rows": 270,
+   "cols": 2,
+   "parquet": "Dataset_Registry__Raw_File_SHA256.parquet",
+   "parquet_sha256": "cd98322052f5d9f7aafc3ec6b6b72635f318e69ebc8d637fb35e82d0047a45b0",
+   "excel_roundtrip": "exact",
+   "parquet_roundtrip": "exact"
+  }
+ ],
+ "workbook_sha256": {
+  "Archived_Weather_Forecasts.xlsx": "473c2539338aa0872b368261a201c9a623646217d764d2493ccf1ff1f41879f7",
+  "CHIRPS_2015_2025.xlsx": "92094685a3cb70f9c8191819ad6d9910bd69efc1b1116f29d28a43b7aa6172fa",
+  "Dataset_Registry.xlsx": "1172c71498c06c90b393910a6e6c9f3893dd68fcf2feb8342503581a83cb7959",
+  "ERA5_2015_2025.xlsx": "5ef1afb609d244fabd9ca67207f2c08dd8678d9500f9f38bc32641aa61e8d52e",
+  "ERA5_LAND_2015_2025.xlsx": "4a699bd58dda1ffdf7d8e37e284284a5ffc9b9fbda1a17d9cdd8685b386e8fdd",
+  "Groundwater_Parameters.xlsx": "06214074f48591132d939f9f19805036810e9ba6f505b3697acfae37c51037d6",
+  "Master_Dataset_2015_2025.xlsx": "0902fe5e0ad88752302dda8840fd3f4b1123b227a59470a9f46a1e4bbc03a5fe",
+  "NASA_POWER_2015_2025.xlsx": "a6a43428575f6d25dbc10bdca86920785422910b4245e18fc53042090e62065c",
+  "Rice_Crop_Calendar.xlsx": "0042202d22dd234c533fa18a6e0ca1106e2884156f25ba2adf8cd95a8dc277f7",
+  "SoilGrids.xlsx": "b62c486485446fd9dab04bf88a8fdb0645e2baedb4f8ba9ce8745131eda29f28",
+  "Solar_Panel_Parameters.xlsx": "a35f51e6489638a2dc513a86df10bd19a8b175f6f04b74f463b71c12bdce5353",
+  "Water_Pump_Parameters.xlsx": "1e1eb30d24b223739ae6b7aaa71179e7c4ec1758f0f8956549ba526d5036c0b5"
+ }
+}
