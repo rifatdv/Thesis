@@ -934,5 +934,51 @@
   "knowledge": 0.12,
   "out_of_scope": 0.0,
   "sizing": 1.0
- }
+ },
+ "xgb_grid_idealised": {
+  "amt|{\"max_depth\": 2, \"learning_rate\": 0.03}": 69.0101,
+  "amt|{\"max_depth\": 2, \"learning_rate\": 0.1}": 76.4735,
+  "amt|{\"max_depth\": 4, \"learning_rate\": 0.03}": 76.0932,
+  "amt|{\"max_depth\": 4, \"learning_rate\": 0.1}": 87.27,
+  "amt|{\"max_depth\": 6, \"learning_rate\": 0.03}": 77.5827,
+  "amt|{\"max_depth\": 6, \"learning_rate\": 0.1}": 84.2147,
+  "occ|{\"max_depth\": 2, \"learning_rate\": 0.03}": 0.1411,
+  "occ|{\"max_depth\": 2, \"learning_rate\": 0.1}": 0.1473,
+  "occ|{\"max_depth\": 4, \"learning_rate\": 0.03}": 0.1461,
+  "occ|{\"max_depth\": 4, \"learning_rate\": 0.1}": 0.1588,
+  "occ|{\"max_depth\": 6, \"learning_rate\": 0.03}": 0.1508,
+  "occ|{\"max_depth\": 6, \"learning_rate\": 0.1}": 0.1658,
+  "rs|{\"max_depth\": 2, \"learning_rate\": 0.03}": 12.5301,
+  "rs|{\"max_depth\": 2, \"learning_rate\": 0.1}": 13.5127,
+  "rs|{\"max_depth\": 4, \"learning_rate\": 0.03}": 13.253,
+  "rs|{\"max_depth\": 4, \"learning_rate\": 0.1}": 14.9213,
+  "rs|{\"max_depth\": 6, \"learning_rate\": 0.03}": 13.6704,
+  "rs|{\"max_depth\": 6, \"learning_rate\": 0.1}": 14.8341
+ },
+ "xgb_grid_operational": {
+  "amt|{\"max_depth\": 2, \"learning_rate\": 0.03}": 70.7516,
+  "amt|{\"max_depth\": 2, \"learning_rate\": 0.1}": 74.8643,
+  "amt|{\"max_depth\": 4, \"learning_rate\": 0.03}": 74.8566,
+  "amt|{\"max_depth\": 4, \"learning_rate\": 0.1}": 82.8758,
+  "amt|{\"max_depth\": 6, \"learning_rate\": 0.03}": 77.1239,
+  "amt|{\"max_depth\": 6, \"learning_rate\": 0.1}": 83.4151,
+  "occ|{\"max_depth\": 2, \"learning_rate\": 0.03}": 0.15,
+  "occ|{\"max_depth\": 2, \"learning_rate\": 0.1}": 0.1555,
+  "occ|{\"max_depth\": 4, \"learning_rate\": 0.03}": 0.1556,
+  "occ|{\"max_depth\": 4, \"learning_rate\": 0.1}": 0.167,
+  "occ|{\"max_depth\": 6, \"learning_rate\": 0.03}": 0.1615,
+  "occ|{\"max_depth\": 6, \"learning_rate\": 0.1}": 0.1763,
+  "rs|{\"max_depth\": 2, \"learning_rate\": 0.03}": 13.4313,
+  "rs|{\"max_depth\": 2, \"learning_rate\": 0.1}": 14.178,
+  "rs|{\"max_depth\": 4, \"learning_rate\": 0.03}": 14.0871,
+  "rs|{\"max_depth\": 4, \"learning_rate\": 0.1}": 15.3355,
+  "rs|{\"max_depth\": 6, \"learning_rate\": 0.03}": 14.6681,
+  "rs|{\"max_depth\": 6, \"learning_rate\": 0.1}": 15.5515
+ },
+ "boro_allyears_ssmpc_vs_fixed_pct": 9.5,
+ "bootstrap_resamples": {
+  "forecast_lead1": 2000,
+  "e06_cluster_and_block": 5000
+ },
+ "site_season_years": 132
 }

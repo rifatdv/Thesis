@@ -325,10 +325,11 @@ class Builder:
         self.runs(c, caption, size=10.5)
 
     def table(self, rows, caption, label, font=9.5):
-        num = self._num("tbl")
-        c = self.doc.add_paragraph(style="TableCaption"); c.paragraph_format.keep_with_next = True
-        r = c.add_run(f"Table {num}: "); set_font(r, 10.5, bold=True)
-        self.runs(c, caption, size=10.5)
+        if caption or label:                     # uncaptioned tables (e.g. abbreviations) are unnumbered and not in the LOT
+            num = self._num("tbl")
+            c = self.doc.add_paragraph(style="TableCaption"); c.paragraph_format.keep_with_next = True
+            r = c.add_run(f"Table {num}: "); set_font(r, 10.5, bold=True)
+            self.runs(c, caption, size=10.5)
         t = self.doc.add_table(rows=len(rows), cols=len(rows[0])); t.style = "Table Grid"
         t.alignment = WD_TABLE_ALIGNMENT.CENTER
         repeat_header(t.rows[0])

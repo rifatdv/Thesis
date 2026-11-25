@@ -111,7 +111,7 @@ F["importance_top_lead1"] = {f"{s}|{t}": fi[(fi.setting == s) & (fi.target == t)
 # ---------------- requirements, sizing, pump
 req = pd.read_csv(T / "e03_requirements_all.csv")
 med = req[req.strategy == "AWD"].groupby("season")[["rain_mm", "eff_rain_mm", "etc_mm", "perc_mm", "gross_prep_mm", "gross_field_mm", "gross_total_mm"]].median().reindex(SEASONS)
-med.round(0).reset_index().rename(columns={"season": "Season", "rain_mm": "Rainfall", "eff_rain_mm": "Effective rainfall", "etc_mm": "ETc",
+med.round(0).astype(int).reset_index().rename(columns={"season": "Season", "rain_mm": "Rainfall", "eff_rain_mm": "Effective rainfall", "etc_mm": "ETc",
     "perc_mm": "Seepage + percolation", "gross_prep_mm": "Gross land preparation", "gross_field_mm": "Gross field irrigation", "gross_total_mm": "Gross total"}).to_csv(TT / "requirements.csv", index=False)
 F["req_median_mm"] = {s: {k: r(v, 0) for k, v in med.loc[s].items()} for s in SEASONS}
 F["req_gross_total_range_mm"] = {s: [r(req[(req.strategy == "AWD") & (req.season == s)].gross_total_mm.min(), 0), r(req[(req.strategy == "AWD") & (req.season == s)].gross_total_mm.max(), 0)] for s in SEASONS}
@@ -185,5 +185,12 @@ runs = pd.read_json(ROOT / "results/llm/runs.jsonl", lines=True)
 F["llm_latency_median_s"] = r(runs.seconds.median(), 1); F["llm_latency_max_s"] = r(runs.seconds.max(), 1)
 F["llm_tool_use_by_type"] = {t: r(g.tool_calls.apply(lambda x: len(x) > 0).mean(), 2) for t, g in runs.groupby("type")}
 
+# XGBoost grid detail (selection-rule discussion) and Boro saving relative to the fixed schedule
+for s_ in ("idealised", "operational"):
+    v = pd.read_csv(T / f"e02_validation_grid_{s_}.csv"); g = v[v.family == "xgb"].groupby(["target", "hp"]).val_score.mean()
+    F[f"xgb_grid_{s_}"] = {f"{t}|{h}": r(x, 4) for (t, h), x in g.items()}
+F["boro_allyears_ssmpc_vs_fixed_pct"] = r(100 * (1 - F["allyears_means"]["Boro|SS-MPC"] / F["allyears_means"]["Boro|FIXED"]), 1)
+F["bootstrap_resamples"] = {"forecast_lead1": 2000, "e06_cluster_and_block": 5000}
+F["site_season_years"] = 4 * 3 * 11
 json.dump(F, open(ROOT / "thesis" / "facts.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False, default=str)
 print(json.dumps({k: F[k] for k in list(F)[:40]}, indent=0, ensure_ascii=False, default=str)[:6000])
