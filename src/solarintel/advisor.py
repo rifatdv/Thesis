@@ -5,7 +5,8 @@ The LLM (Qwen2.5-1.5B-Instruct; device/dtype per docs/DECISION_LOG.md D-001) nev
   2. retrieving passages from a corpus of verified documents (RAG) and citing them by document id.
 Every answer is then checked by a deterministic validator that extracts (value, unit) pairs - in English or
 Bangla digits/units - and verifies each against the tool outputs, and checks that cited ids were retrieved.
-Invalid answers are regenerated once with feedback; if still invalid, a labelled template answer is returned.
+Invalid answers are regenerated once with feedback. The regenerated answer is returned whether or not it passes;
+its validator result is recorded (numeric_ok, citation_ok), so failures remain visible in the evaluation.
 """
 from __future__ import annotations
 

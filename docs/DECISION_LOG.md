@@ -171,3 +171,9 @@ test alone took 938 s). After validation, test and NWP sections were complete, t
 and the remaining sections were run as 8 single-threaded processes (`SI_E04_PART` = allyears | ablation |
 sens:i/6). This is order-independent: `run_set` creates a fresh, seeded `AnalogPool` for every site-season-year case,
 and the strategy order within a case is unchanged. Each process writes only its own section files, atomically.
+
+## D-6B-011 — Documentation correction: advisor fallback (2026-11-25)
+The `advisor.py` docstring and the Chapter 4 draft stated that an answer still invalid after one regeneration is
+replaced by "a labelled template answer". The code (`run_advisor`) never did this: it returns the regenerated
+answer and records the validator result. The docstring and the thesis now describe the implemented behaviour. No
+code or result changed; the LLM evaluation (H5) measured the implemented behaviour.

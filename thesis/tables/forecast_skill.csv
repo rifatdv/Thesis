@@ -1,0 +1,7 @@
+Setting,Target,Selected model,Lead 1,Lead 3,Lead 7
+Idealised,Rain occurrence (Brier skill),Random forest,0.232,0.097,0.056
+Idealised,Rain amount (MSE skill),Ridge,0.168,0.029,0.021
+Idealised,Irradiance (MSE skill),Ridge,0.286,0.023,0.016
+Operational,Rain occurrence (Brier skill),Logistic,0.019,-0.006,-0.023
+Operational,Rain amount (MSE skill),Ridge,-0.023,-0.006,-0.009
+Operational,Irradiance (MSE skill),Ridge,-0.007,-0.003,-0.0

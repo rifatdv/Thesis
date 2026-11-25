@@ -1,0 +1,9 @@
+Question type,Language,n,Accuracy,Numeric-unit OK,Citation OK,Regenerated,Median latency (s),P90 latency (s)
+decision,bn,12,0.583,1.0,1.0,0.0,9.7,9.9
+decision,en,12,0.667,1.0,1.0,0.0,7.85,9.02
+knowledge,bn,4,0.25,1.0,1.0,0.0,7.45,9.06
+knowledge,en,4,0.25,1.0,0.75,0.25,4.35,8.67
+out_of_scope,bn,4,0.25,1.0,1.0,0.0,8.0,8.1
+out_of_scope,en,4,0.0,1.0,1.0,0.0,2.45,3.44
+sizing,bn,4,0.0,0.75,1.0,0.25,9.3,14.69
+sizing,en,4,0.25,0.5,1.0,1.0,11.5,13.1

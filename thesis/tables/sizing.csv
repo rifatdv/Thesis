@@ -1,0 +1,13 @@
+Site,Season,V_d (m³/d),Modules,kWp,Pump (kW),Analytical kWp,Reliability,Prep days needed
+Porsha,Aus,96.23,16,6.4,5.76,2.37,0.9,9.0
+Porsha,Aman,95.6,13,5.2,4.68,2.28,0.92,10.0
+Porsha,Boro,108.96,8,3.2,2.88,2.2,0.92,24.0
+Niamatpur,Aus,96.35,17,6.8,6.12,2.38,0.92,7.0
+Niamatpur,Aman,95.9,13,5.2,4.68,2.29,0.91,10.0
+Niamatpur,Boro,108.84,8,3.2,2.88,2.2,0.92,25.0
+Naogaon Sadar,Aus,96.7,17,6.8,6.12,2.39,0.92,7.0
+Naogaon Sadar,Aman,95.93,13,5.2,4.68,2.29,0.91,10.0
+Naogaon Sadar,Boro,107.24,8,3.2,2.88,2.17,0.92,24.0
+Atrai,Aus,96.85,17,6.8,6.12,2.39,0.92,7.0
+Atrai,Aman,96.19,13,5.2,4.68,2.3,0.91,10.0
+Atrai,Boro,106.83,8,3.2,2.88,2.16,0.92,24.0

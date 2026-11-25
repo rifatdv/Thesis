@@ -1,0 +1,938 @@
+{
+ "days_per_site": 4018,
+ "site_days_total": 16072,
+ "rain_ref_scaled_pct_range": [
+  95.5,
+  97.0
+ ],
+ "et0_annual_study_mm": 1325.0,
+ "et0_annual_openmeteo_mm": 1312.0,
+ "et0_daily_r": 0.89,
+ "et0_annual_diff_pct": 1.0,
+ "rain_may_oct_monthly_mm_range": [
+  162.0,
+  322.0
+ ],
+ "rain_nov_mar_max_mm": 32.0,
+ "et0_jan": 2.3,
+ "et0_peak": 5.0,
+ "et0_peak_month": 4,
+ "rs_peak": 19.7,
+ "rs_peak_month": 4,
+ "rs_annual_2024_2025": 15.3,
+ "rs_annual_rank_2024": 2,
+ "rs_annual_rank_2025": 3,
+ "power_vs_chirps_r_range": [
+  0.92,
+  0.94
+ ],
+ "era5_vs_chirps_r_range": [
+  0.88,
+  0.91
+ ],
+ "power_vs_chirps_bias_pct": {
+  "Porsha": 10.8,
+  "Niamatpur": 11.9,
+  "Naogaon Sadar": 6.3,
+  "Atrai": 2.0
+ },
+ "era5_vs_chirps_bias_pct": {
+  "Porsha": 1.5,
+  "Niamatpur": -1.3,
+  "Naogaon Sadar": 4.1,
+  "Atrai": 3.8
+ },
+ "chirps_annual_mm": {
+  "Atrai": 1672.0,
+  "Badalgachhi": 1707.0,
+  "Dhamoirhat": 1631.0,
+  "Mahadebpur": 1629.0,
+  "Manda": 1677.0,
+  "Naogaon Sadar": 1667.0,
+  "Niamatpur": 1584.0,
+  "Patnitala": 1577.0,
+  "Porsha": 1599.0,
+  "Raninagar": 1716.0,
+  "Sapahar": 1648.0
+ },
+ "chirps_janapr_mm": {
+  "Atrai": 128.0,
+  "Badalgachhi": 134.0,
+  "Dhamoirhat": 126.0,
+  "Mahadebpur": 135.0,
+  "Manda": 136.0,
+  "Naogaon Sadar": 135.0,
+  "Niamatpur": 120.0,
+  "Patnitala": 120.0,
+  "Porsha": 114.0,
+  "Raninagar": 140.0,
+  "Sapahar": 114.0
+ },
+ "soil_clay_range": [
+  40.0,
+  45.7
+ ],
+ "soil_soc_range": [
+  12.4,
+  14.3
+ ],
+ "soil_theta_wp_range": [
+  0.24,
+  0.27
+ ],
+ "soil_theta_fc_range": [
+  0.39,
+  0.41
+ ],
+ "soil_theta_sat_range": [
+  0.49,
+  0.5
+ ],
+ "soil_sat_vs_porosity_maxdiff": 0.008,
+ "plausibility_violations": 0,
+ "excel_workbooks": 12,
+ "excel_sheets_exact": 39,
+ "excel_sheets": 39,
+ "selected_family": {
+  "idealised": {
+   "occ": "rf",
+   "amt": "ridge",
+   "rs": "ridge"
+  },
+  "operational": {
+   "occ": "logit",
+   "amt": "ridge",
+   "rs": "ridge"
+  }
+ },
+ "val_mean_idealised": {
+  "occ": {
+   "logit": 0.1434,
+   "rf": 0.1426,
+   "xgb": 0.1516
+  },
+  "amt": {
+   "rf": 68.8464,
+   "ridge": 67.1382,
+   "xgb": 78.4407
+  },
+  "rs": {
+   "rf": 12.7979,
+   "ridge": 12.7081,
+   "xgb": 13.7869
+  }
+ },
+ "val_mean_operational": {
+  "occ": {
+   "logit": 0.151,
+   "rf": 0.1539,
+   "xgb": 0.161
+  },
+  "amt": {
+   "rf": 70.9497,
+   "ridge": 68.5988,
+   "xgb": 77.3146
+  },
+  "rs": {
+   "rf": 13.7738,
+   "ridge": 13.5055,
+   "xgb": 14.5419
+  }
+ },
+ "lead1_skill_ci": {
+  "idealised|occ|persist": [
+   -0.545,
+   -0.269,
+   -0.026
+  ],
+  "idealised|occ|logit": [
+   0.096,
+   0.213,
+   0.324
+  ],
+  "idealised|occ|rf": [
+   0.129,
+   0.232,
+   0.328
+  ],
+  "idealised|occ|xgb": [
+   0.138,
+   0.237,
+   0.343
+  ],
+  "idealised|amt|persist": [
+   -1.126,
+   -0.453,
+   -0.084
+  ],
+  "idealised|amt|ridge": [
+   0.042,
+   0.167,
+   0.237
+  ],
+  "idealised|amt|rf": [
+   0.061,
+   0.236,
+   0.336
+  ],
+  "idealised|amt|xgb": [
+   0.057,
+   0.261,
+   0.389
+  ],
+  "idealised|rs|persist": [
+   -0.137,
+   0.026,
+   0.176
+  ],
+  "idealised|rs|ridge": [
+   0.213,
+   0.288,
+   0.361
+  ],
+  "idealised|rs|rf": [
+   0.272,
+   0.326,
+   0.385
+  ],
+  "idealised|rs|xgb": [
+   0.263,
+   0.327,
+   0.393
+  ],
+  "operational|occ|persist": [
+   -1.134,
+   -0.865,
+   -0.633
+  ],
+  "operational|occ|logit": [
+   -0.026,
+   0.017,
+   0.078
+  ],
+  "operational|occ|rf": [
+   0.011,
+   0.074,
+   0.142
+  ],
+  "operational|occ|xgb": [
+   -0.009,
+   0.051,
+   0.126
+  ],
+  "operational|amt|persist": [
+   -1.795,
+   -1.29,
+   -0.869
+  ],
+  "operational|amt|ridge": [
+   -0.065,
+   -0.025,
+   0.005
+  ],
+  "operational|amt|rf": [
+   -0.074,
+   -0.016,
+   0.023
+  ],
+  "operational|amt|xgb": [
+   -0.114,
+   -0.044,
+   -0.005
+  ],
+  "operational|rs|persist": [
+   -0.991,
+   -0.813,
+   -0.659
+  ],
+  "operational|rs|ridge": [
+   -0.034,
+   -0.007,
+   0.018
+  ],
+  "operational|rs|rf": [
+   -0.042,
+   -0.004,
+   0.026
+  ],
+  "operational|rs|xgb": [
+   -0.047,
+   -0.012,
+   0.025
+  ]
+ },
+ "nwp_matched": {
+  "amt|clim|1": 0.0,
+  "amt|clim|3": 0.0,
+  "amt|clim|7": 0.0,
+  "amt|ecmwf_ifs025|1": 0.098,
+  "amt|ecmwf_ifs025|3": -0.262,
+  "amt|ecmwf_ifs025|7": -0.516,
+  "amt|gfs_seamless|1": -0.035,
+  "amt|gfs_seamless|3": -0.941,
+  "amt|gfs_seamless|7": -0.17,
+  "amt|ridge|1": -0.023,
+  "amt|ridge|3": -0.006,
+  "amt|ridge|7": -0.009,
+  "occ|clim|1": 0.0,
+  "occ|clim|3": 0.0,
+  "occ|clim|7": 0.0,
+  "occ|ecmwf_ifs025|1": 0.062,
+  "occ|ecmwf_ifs025|3": 0.096,
+  "occ|ecmwf_ifs025|7": -0.111,
+  "occ|gfs_seamless|1": -0.132,
+  "occ|gfs_seamless|3": -0.116,
+  "occ|gfs_seamless|7": -0.449,
+  "occ|logit|1": 0.018,
+  "occ|logit|3": -0.006,
+  "occ|logit|7": -0.024,
+  "rs|clim|1": 0.0,
+  "rs|clim|3": 0.0,
+  "rs|clim|7": 0.0,
+  "rs|ecmwf_ifs025|1": 0.388,
+  "rs|ecmwf_ifs025|3": 0.213,
+  "rs|ecmwf_ifs025|7": -4.095,
+  "rs|gfs_seamless|1": -1.084,
+  "rs|gfs_seamless|3": -1.03,
+  "rs|gfs_seamless|7": -1.393,
+  "rs|ridge|1": -0.008,
+  "rs|ridge|3": -0.004,
+  "rs|ridge|7": -0.002
+ },
+ "importance_top_lead1": {
+  "idealised|occ": [
+   "cloud0",
+   "rain0",
+   "clim_occ"
+  ],
+  "idealised|amt": [
+   "rs0",
+   "clim_amt",
+   "kt0"
+  ],
+  "idealised|rs": [
+   "cloud0",
+   "clim_rs",
+   "cloud_m3"
+  ],
+  "operational|occ": [
+   "clim_occ",
+   "rs0",
+   "qv0"
+  ],
+  "operational|amt": [
+   "clim_amt",
+   "doy_c",
+   "qv0"
+  ],
+  "operational|rs": [
+   "clim_rs",
+   "qv0",
+   "tdew"
+  ]
+ },
+ "req_median_mm": {
+  "Aus": {
+   "rain_mm": 775.0,
+   "eff_rain_mm": 643.0,
+   "etc_mm": 386.0,
+   "perc_mm": 264.0,
+   "gross_prep_mm": 156.0,
+   "gross_field_mm": 0.0,
+   "gross_total_mm": 166.0
+  },
+  "Aman": {
+   "rain_mm": 829.0,
+   "eff_rain_mm": 628.0,
+   "etc_mm": 375.0,
+   "perc_mm": 273.0,
+   "gross_prep_mm": 137.0,
+   "gross_field_mm": 0.0,
+   "gross_total_mm": 148.0
+  },
+  "Boro": {
+   "rain_mm": 129.0,
+   "eff_rain_mm": 129.0,
+   "etc_mm": 464.0,
+   "perc_mm": 304.0,
+   "gross_prep_mm": 242.0,
+   "gross_field_mm": 718.0,
+   "gross_total_mm": 960.0
+  }
+ },
+ "req_gross_total_range_mm": {
+  "Aus": [
+   133.0,
+   331.0
+  ],
+  "Aman": [
+   40.0,
+   253.0
+  ],
+  "Boro": [
+   875.0,
+   1077.0
+  ]
+ },
+ "balance_err_max_requirements": 0.0,
+ "system_design": {
+  "Porsha": {
+   "n_modules": 16,
+   "kwp": 6.40512,
+   "governing_season": "Aus",
+   "pump_kw": 5.764608,
+   "q_bep_m3h": 73.6130189734277,
+   "head_static_m": 15.0,
+   "prep_days": {
+    "Aus": 9,
+    "Aman": 8,
+    "Boro": 14
+   }
+  },
+  "Niamatpur": {
+   "n_modules": 17,
+   "kwp": 6.80544,
+   "governing_season": "Aus",
+   "pump_kw": 6.124896000000001,
+   "q_bep_m3h": 78.21383265926694,
+   "head_static_m": 15.0,
+   "prep_days": {
+    "Aus": 7,
+    "Aman": 8,
+    "Boro": 13
+   }
+  },
+  "Naogaon Sadar": {
+   "n_modules": 17,
+   "kwp": 6.80544,
+   "governing_season": "Aus",
+   "pump_kw": 6.124896000000001,
+   "q_bep_m3h": 78.21383265926694,
+   "head_static_m": 15.0,
+   "prep_days": {
+    "Aus": 7,
+    "Aman": 8,
+    "Boro": 13
+   }
+  },
+  "Atrai": {
+   "n_modules": 17,
+   "kwp": 6.80544,
+   "governing_season": "Aus",
+   "pump_kw": 6.124896000000001,
+   "q_bep_m3h": 78.21383265926694,
+   "head_static_m": 15.0,
+   "prep_days": {
+    "Aus": 7,
+    "Aman": 8,
+    "Boro": 13
+   }
+  }
+ },
+ "sizing_min_reliability": 0.9,
+ "sizing_kwp_range_12m": [
+  3.2,
+  6.8
+ ],
+ "sizing_modules_range_12m": [
+  8,
+  17
+ ],
+ "analytic_kwp_range_12m": [
+  2.16,
+  2.39
+ ],
+ "sizing_by_head_niamatpur_aus": {
+  "6.0": 3.2,
+  "12.0": 6.8,
+  "18.0": 10.41,
+  "25.0": 14.81
+ },
+ "prep_days_needed_median": {
+  "Porsha|Aus": 9.0,
+  "Porsha|Aman": 10.0,
+  "Porsha|Boro": 24.0,
+  "Niamatpur|Aus": 7.0,
+  "Niamatpur|Aman": 10.0,
+  "Niamatpur|Boro": 25.0,
+  "Naogaon Sadar|Aus": 7.0,
+  "Naogaon Sadar|Aman": 10.0,
+  "Naogaon Sadar|Boro": 24.0,
+  "Atrai|Aus": 7.0,
+  "Atrai|Aman": 10.0,
+  "Atrai|Boro": 24.0
+ },
+ "pump_min_power_w": {
+  "Porsha|6": 1024.0,
+  "Porsha|12": 2159.0,
+  "Porsha|18": 1952.0,
+  "Porsha|25": null,
+  "Niamatpur|6": 1088.0,
+  "Niamatpur|12": 2294.0,
+  "Niamatpur|18": 2074.0,
+  "Niamatpur|25": null,
+  "Naogaon Sadar|6": 1088.0,
+  "Naogaon Sadar|12": 2294.0,
+  "Naogaon Sadar|18": 2074.0,
+  "Naogaon Sadar|25": null,
+  "Atrai|6": 1088.0,
+  "Atrai|12": 2294.0,
+  "Atrai|18": 2074.0,
+  "Atrai|25": null
+ },
+ "pump_infeasible_heads": [
+  {
+   "site": "Porsha",
+   "gw_depth_m": 25.0,
+   "h_static_m": 28.0,
+   "shutoff_head_m": 22.1
+  },
+  {
+   "site": "Niamatpur",
+   "gw_depth_m": 25.0,
+   "h_static_m": 28.0,
+   "shutoff_head_m": 22.1
+  },
+  {
+   "site": "Naogaon Sadar",
+   "gw_depth_m": 25.0,
+   "h_static_m": 28.0,
+   "shutoff_head_m": 22.1
+  },
+  {
+   "site": "Atrai",
+   "gw_depth_m": 25.0,
+   "h_static_m": 28.0,
+   "shutoff_head_m": 22.1
+  }
+ ],
+ "pump_no_flow_days": {
+  "Porsha": 211,
+  "Niamatpur": 213,
+  "Naogaon Sadar": 212,
+  "Atrai": 211
+ },
+ "pump_energy_ok": true,
+ "pump_min_margin_kwh": 1.61,
+ "pump_specific_energy_median_range": [
+  0.084,
+  0.099
+ ],
+ "scheduler_chosen": {
+  "margin": 5.0,
+  "w_u": 10.0,
+  "risk_full": 0.3
+ },
+ "validation_means": {
+  "AWD": {
+   "pumped_m3": 4593.23,
+   "unmet_demand_mm": 0.0,
+   "viol_days": 1.17,
+   "stress_days": 0.0
+  },
+  "FIXED": {
+   "pumped_m3": 5015.01,
+   "unmet_demand_mm": 0.0,
+   "viol_days": 0.0,
+   "stress_days": 0.0
+  },
+  "RAIN-AWARE": {
+   "pumped_m3": 4497.53,
+   "unmet_demand_mm": 0.0,
+   "viol_days": 1.17,
+   "stress_days": 0.0
+  },
+  "SS-MPC#0": {
+   "pumped_m3": 4215.38,
+   "unmet_demand_mm": 0.0,
+   "viol_days": 0.04,
+   "stress_days": 0.0
+  }
+ },
+ "test_means": {
+  "Aus|FIXED": {
+   "pumped_m3": 1761.6,
+   "unmet_demand_mm": 0.0,
+   "viol_days": 0.0,
+   "stress_days": 0.0,
+   "pump_hours": 45.64,
+   "kwh_per_m3": 0.09,
+   "solar_util": 0.07
+  },
+  "Aus|AWD": {
+   "pumped_m3": 1570.94,
+   "unmet_demand_mm": 0.0,
+   "viol_days": 0.0,
+   "stress_days": 0.0,
+   "pump_hours": 40.8,
+   "kwh_per_m3": 0.09,
+   "solar_util": 0.06
+  },
+  "Aus|RAIN-AWARE": {
+   "pumped_m3": 1507.91,
+   "unmet_demand_mm": 0.0,
+   "viol_days": 0.0,
+   "stress_days": 0.0,
+   "pump_hours": 38.15,
+   "kwh_per_m3": 0.09,
+   "solar_util": 0.06
+  },
+  "Aus|SS-MPC": {
+   "pumped_m3": 1428.28,
+   "unmet_demand_mm": 0.0,
+   "viol_days": 0.0,
+   "stress_days": 0.0,
+   "pump_hours": 35.26,
+   "kwh_per_m3": 0.09,
+   "solar_util": 0.05
+  },
+  "Aus|ORACLE": {
+   "pumped_m3": 1416.56,
+   "unmet_demand_mm": 0.0,
+   "viol_days": 0.0,
+   "stress_days": 0.0,
+   "pump_hours": 34.93,
+   "kwh_per_m3": 0.09,
+   "solar_util": 0.05
+  },
+  "Aman|FIXED": {
+   "pumped_m3": 1463.61,
+   "unmet_demand_mm": 0.0,
+   "viol_days": 0.0,
+   "stress_days": 0.0,
+   "pump_hours": 43.97,
+   "kwh_per_m3": 0.1,
+   "solar_util": 0.06
+  },
+  "Aman|AWD": {
+   "pumped_m3": 1351.82,
+   "unmet_demand_mm": 0.0,
+   "viol_days": 0.0,
+   "stress_days": 0.0,
+   "pump_hours": 40.16,
+   "kwh_per_m3": 0.1,
+   "solar_util": 0.05
+  },
+  "Aman|RAIN-AWARE": {
+   "pumped_m3": 1286.46,
+   "unmet_demand_mm": 0.0,
+   "viol_days": 0.0,
+   "stress_days": 0.0,
+   "pump_hours": 38.25,
+   "kwh_per_m3": 0.1,
+   "solar_util": 0.05
+  },
+  "Aman|SS-MPC": {
+   "pumped_m3": 1178.36,
+   "unmet_demand_mm": 0.0,
+   "viol_days": 0.0,
+   "stress_days": 0.0,
+   "pump_hours": 34.8,
+   "kwh_per_m3": 0.1,
+   "solar_util": 0.05
+  },
+  "Aman|ORACLE": {
+   "pumped_m3": 1119.65,
+   "unmet_demand_mm": 0.0,
+   "viol_days": 0.0,
+   "stress_days": 0.0,
+   "pump_hours": 31.78,
+   "kwh_per_m3": 0.1,
+   "solar_util": 0.04
+  },
+  "Boro|FIXED": {
+   "pumped_m3": 10377.04,
+   "unmet_demand_mm": 0.0,
+   "viol_days": 3.0,
+   "stress_days": 0.0,
+   "pump_hours": 250.85,
+   "kwh_per_m3": 0.09,
+   "solar_util": 0.28
+  },
+  "Boro|AWD": {
+   "pumped_m3": 9808.76,
+   "unmet_demand_mm": 1.31,
+   "viol_days": 6.38,
+   "stress_days": 1.38,
+   "pump_hours": 235.95,
+   "kwh_per_m3": 0.09,
+   "solar_util": 0.26
+  },
+  "Boro|RAIN-AWARE": {
+   "pumped_m3": 9755.3,
+   "unmet_demand_mm": 1.18,
+   "viol_days": 6.62,
+   "stress_days": 1.12,
+   "pump_hours": 233.03,
+   "kwh_per_m3": 0.09,
+   "solar_util": 0.26
+  },
+  "Boro|SS-MPC": {
+   "pumped_m3": 9401.54,
+   "unmet_demand_mm": 1.2,
+   "viol_days": 4.12,
+   "stress_days": 1.38,
+   "pump_hours": 205.55,
+   "kwh_per_m3": 0.09,
+   "solar_util": 0.24
+  },
+  "Boro|ORACLE": {
+   "pumped_m3": 9386.56,
+   "unmet_demand_mm": 1.2,
+   "viol_days": 3.0,
+   "stress_days": 1.38,
+   "pump_hours": 200.82,
+   "kwh_per_m3": 0.08,
+   "solar_util": 0.24
+  }
+ },
+ "h3": [
+  {
+   "set": "test 2024-2025",
+   "season": "Aman",
+   "n_cases": 8,
+   "n_clusters": 2,
+   "median_d_pumped_m3": -110.19204197517047,
+   "ci95_d_pumped": "[nan, nan]",
+   "median_d_pumped_pct": -4.711313670349822,
+   "cases_ssmpc_lower": 4,
+   "median_d_unmet_mm": 0.0,
+   "ci95_d_unmet": "[nan, nan]",
+   "reduction_significant": NaN,
+   "noninferior_5mm": NaN
+  },
+  {
+   "set": "test 2024-2025",
+   "season": "Aus",
+   "n_cases": 8,
+   "n_clusters": 2,
+   "median_d_pumped_m3": -33.99653004841366,
+   "ci95_d_pumped": "[nan, nan]",
+   "median_d_pumped_pct": -2.4593060634254456,
+   "cases_ssmpc_lower": 4,
+   "median_d_unmet_mm": 0.0,
+   "ci95_d_unmet": "[nan, nan]",
+   "reduction_significant": NaN,
+   "noninferior_5mm": NaN
+  },
+  {
+   "set": "test 2024-2025",
+   "season": "Boro",
+   "n_cases": 8,
+   "n_clusters": 2,
+   "median_d_pumped_m3": -346.6453927641378,
+   "ci95_d_pumped": "[nan, nan]",
+   "median_d_pumped_pct": -3.557287951961942,
+   "cases_ssmpc_lower": 8,
+   "median_d_unmet_mm": 0.0,
+   "ci95_d_unmet": "[nan, nan]",
+   "reduction_significant": NaN,
+   "noninferior_5mm": NaN
+  },
+  {
+   "set": "all years 2015-2025 (secondary)",
+   "season": "Aman",
+   "n_cases": 44,
+   "n_clusters": 11,
+   "median_d_pumped_m3": 0.0,
+   "ci95_d_pumped": "[-202.3829273832605, 0.0]",
+   "median_d_pumped_pct": 0.0,
+   "cases_ssmpc_lower": 16,
+   "median_d_unmet_mm": 0.0,
+   "ci95_d_unmet": "[0.0, 0.0]",
+   "reduction_significant": false,
+   "noninferior_5mm": true
+  },
+  {
+   "set": "all years 2015-2025 (secondary)",
+   "season": "Aus",
+   "n_cases": 44,
+   "n_clusters": 11,
+   "median_d_pumped_m3": 0.0,
+   "ci95_d_pumped": "[-268.72086588222237, 0.0]",
+   "median_d_pumped_pct": 0.0,
+   "cases_ssmpc_lower": 12,
+   "median_d_unmet_mm": 0.0,
+   "ci95_d_unmet": "[0.0, 0.0]",
+   "reduction_significant": false,
+   "noninferior_5mm": true
+  },
+  {
+   "set": "all years 2015-2025 (secondary)",
+   "season": "Boro",
+   "n_cases": 44,
+   "n_clusters": 11,
+   "median_d_pumped_m3": -350.6094215167659,
+   "ci95_d_pumped": "[-523.7059305017538, -209.49418938388953]",
+   "median_d_pumped_pct": -3.794099339761086,
+   "cases_ssmpc_lower": 44,
+   "median_d_unmet_mm": 0.0,
+   "ci95_d_unmet": "[0.0, 0.0]",
+   "reduction_significant": true,
+   "noninferior_5mm": true
+  }
+ ],
+ "allyears_means": {
+  "Aman|AWD": 1226.0,
+  "Aman|FIXED": 1382.0,
+  "Aman|ORACLE": 1104.0,
+  "Aman|RAIN-AWARE": 1196.0,
+  "Aman|SS-MPC": 1126.0,
+  "Aus|AWD": 1585.0,
+  "Aus|FIXED": 1693.0,
+  "Aus|ORACLE": 1430.0,
+  "Aus|RAIN-AWARE": 1546.0,
+  "Aus|SS-MPC": 1457.0,
+  "Boro|AWD": 9485.0,
+  "Boro|FIXED": 10078.0,
+  "Boro|ORACLE": 9045.0,
+  "Boro|RAIN-AWARE": 9405.0,
+  "Boro|SS-MPC": 9122.0
+ },
+ "allyears_oracle_vs_ssmpc_pct": {
+  "Aus": -1.8,
+  "Aman": -1.9,
+  "Boro": -0.8
+ },
+ "sensitivity": {
+  "PV x0.6": -2.19,
+  "PV x0.8": -1.5,
+  "PV x1.2": -1.25,
+  "S+P=1.5": 0.0,
+  "S+P=5": -5.82,
+  "eta_app=0.65": -1.47,
+  "eta_app=0.95": -1.27,
+  "forecast=climatology": -1.52,
+  "gw=18m (fixed array)": -1.71,
+  "gw=25m (fixed array)": -5.43,
+  "gw=6m (fixed array)": -0.81,
+  "pump eta=0.55": -0.96,
+  "pump eta=0.80": -1.12,
+  "pump start x0.5": -1.49,
+  "pump start x1.5": -1.28,
+  "rain forecast x0.5": -1.97,
+  "rain forecast x1.5": -1.71,
+  "soil Zr=0.3 m": 0.0,
+  "soil Zr=0.8 m": -0.62,
+  "base (all years)": -1.57
+ },
+ "ablation": {
+  "SS-MPC": {
+   "pumped_m3": 3901.753,
+   "unmet_demand_mm": 0.09,
+   "viol_days": 0.394,
+   "stress_days": 0.136,
+   "pump_hours": 86.3,
+   "kwh_per_m3": 0.09
+  },
+  "SS-MPC#H=3": {
+   "pumped_m3": 3900.818,
+   "unmet_demand_mm": 0.09,
+   "viol_days": 0.371,
+   "stress_days": 0.136,
+   "pump_hours": 86.248,
+   "kwh_per_m3": 0.09
+  },
+  "SS-MPC#S=1": {
+   "pumped_m3": 3833.299,
+   "unmet_demand_mm": 0.111,
+   "viol_days": 1.432,
+   "stress_days": 0.167,
+   "pump_hours": 84.852,
+   "kwh_per_m3": 0.09
+  },
+  "SS-MPC#no-risk-rule": {
+   "pumped_m3": 3899.983,
+   "unmet_demand_mm": 0.09,
+   "viol_days": 0.371,
+   "stress_days": 0.136,
+   "pump_hours": 86.293,
+   "kwh_per_m3": 0.09
+  }
+ },
+ "cap": {
+  "Aman|AWD": {
+   "pumped_m3": 827.94,
+   "budget_m3": 1081.45,
+   "unmet_demand_mm": 0.0,
+   "stress_days": 0.0,
+   "viol_days": 7.25
+  },
+  "Aman|SS-MPC": {
+   "pumped_m3": 827.94,
+   "budget_m3": 1081.45,
+   "unmet_demand_mm": 0.0,
+   "stress_days": 0.0,
+   "viol_days": 7.25
+  },
+  "Aus|AWD": {
+   "pumped_m3": 1256.75,
+   "budget_m3": 1256.75,
+   "unmet_demand_mm": 0.0,
+   "stress_days": 0.0,
+   "viol_days": 0.0
+  },
+  "Aus|SS-MPC": {
+   "pumped_m3": 1256.75,
+   "budget_m3": 1256.75,
+   "unmet_demand_mm": 0.0,
+   "stress_days": 0.0,
+   "viol_days": 0.0
+  },
+  "Boro|AWD": {
+   "pumped_m3": 7847.01,
+   "budget_m3": 7847.01,
+   "unmet_demand_mm": 48.07,
+   "stress_days": 20.0,
+   "viol_days": 26.38
+  },
+  "Boro|SS-MPC": {
+   "pumped_m3": 7847.01,
+   "budget_m3": 7847.01,
+   "unmet_demand_mm": 39.64,
+   "stress_days": 18.0,
+   "viol_days": 22.5
+  }
+ },
+ "nwp_arm_means": {
+  "Aman|RAIN-AWARE (NWP)": 889.0,
+  "Aman|SS-MPC (NWP)": 1174.0,
+  "Aus|RAIN-AWARE (NWP)": 1417.0,
+  "Aus|SS-MPC (NWP)": 1430.0,
+  "Boro|RAIN-AWARE (NWP)": 1960.0,
+  "Boro|SS-MPC (NWP)": 9384.0
+ },
+ "conservation_test": {
+  "max_abs_water_balance_residual_mm": 7.815970093361102e-14,
+  "max_capacity_violation_m3": 0.0,
+  "energy_used_le_pv_all": true
+ },
+ "H_supported": {
+  "H1": true,
+  "H2": false,
+  "H4": false,
+  "H5": false
+ },
+ "llm": {
+  "n_runs": 48,
+  "numeric_unit_consistency": 0.9375,
+  "citation_correctness": 0.9791666666666666,
+  "factual_accuracy": 0.3958333333333333,
+  "regenerated_share": 0.125,
+  "flagged_after_regeneration": 4,
+  "llm_config": {
+   "device": "cuda",
+   "dtype": "float16",
+   "gpu": "Tesla T4",
+   "torch": "2.14.1+cu130"
+  }
+ },
+ "llm_latency_median_s": 8.3,
+ "llm_latency_max_s": 17.0,
+ "llm_tool_use_by_type": {
+  "decision": 1.0,
+  "knowledge": 0.12,
+  "out_of_scope": 0.0,
+  "sizing": 1.0
+ }
+}

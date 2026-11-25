@@ -1,0 +1,7 @@
+Setting,Target,Model,Median skill,95 % CI
+Idealised,Rain occurrence,Random forest,0.232,"[0.129, 0.328]"
+Idealised,Rain amount,Ridge,0.167,"[0.042, 0.237]"
+Idealised,Irradiance,Ridge,0.288,"[0.213, 0.361]"
+Operational,Rain occurrence,Logistic,0.017,"[-0.026, 0.078]"
+Operational,Rain amount,Ridge,-0.025,"[-0.065, 0.005]"
+Operational,Irradiance,Ridge,-0.007,"[-0.034, 0.018]"

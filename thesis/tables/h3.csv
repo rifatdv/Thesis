@@ -1,0 +1,7 @@
+Evaluation,Season,Season-years,SS-MPC lower,Median Δ (m³/ha),Median Δ (%),95 % CI Δ (m³/ha),Median Δ unmet (mm)
+test 2024-2025,Aman,2,4/8,-110.0,-4.71,n/a,0.0
+test 2024-2025,Aus,2,4/8,-34.0,-2.46,n/a,0.0
+test 2024-2025,Boro,2,8/8,-347.0,-3.56,n/a,0.0
+all years 2015-2025 (secondary),Aman,11,16/44,0.0,0.0,"[-202, 0]",0.0
+all years 2015-2025 (secondary),Aus,11,12/44,0.0,0.0,"[-269, 0]",0.0
+all years 2015-2025 (secondary),Boro,11,44/44,-351.0,-3.79,"[-524, -209]",0.0
