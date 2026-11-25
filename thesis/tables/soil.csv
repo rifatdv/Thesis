@@ -1,4 +1,4 @@
-Site,Clay (%),Sand (%),Silt (%),Bulk density (g cm⁻³),Organic C (g kg⁻¹),θwp,θfc,θsat,Porosity from BD
+Site,Clay (%),Sand (%),Silt (%),Bulk density (g cm⁻³),Organic C (g kg⁻¹),θ wilting point (m³ m⁻³),θ field capacity (m³ m⁻³),θ saturation (m³ m⁻³),Porosity from bulk density (m³ m⁻³)
 Porsha,41.8,22.5,35.7,1.33,12.4,0.253,0.39,0.491,0.499
 Niamatpur,40.0,19.5,40.5,1.32,13.1,0.243,0.387,0.496,0.503
 Naogaon Sadar,44.5,20.5,35.0,1.34,13.2,0.267,0.402,0.5,0.493

@@ -1,0 +1,7 @@
+Evaluation,Season,Site-seasons,Season-years,Mean Δ unmet (mm),One-sided 95 % upper bound (mm),Cases SS-MPC worse by > 0.1 mm,Largest Δ (mm)
+Chronological test 2024–2025,Aman,8,2,0.0,n/a,0,0.0
+Chronological test 2024–2025,Aus,8,2,0.0,n/a,0,0.0
+Chronological test 2024–2025,Boro,8,2,-0.109,n/a,2,0.613
+Retrospective 2015–2025,Aman,44,11,0.0,0.0,0,0.0
+Retrospective 2015–2025,Aus,44,11,0.0,0.0,0,0.0
+Retrospective 2015–2025,Boro,44,11,0.033,0.138,6,0.819

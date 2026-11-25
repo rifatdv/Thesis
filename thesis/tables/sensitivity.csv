@@ -1,21 +1,21 @@
 Scenario,Median Δ pumped (%),Median Δ pumped (m³/ha),Median Δ unmet (mm),SS-MPC mean unmet (mm),AWD mean unmet (mm)
-PV x0.6,-2.19,-105.68,0.0,0.09,0.01
-PV x0.8,-1.5,-86.81,0.0,0.09,0.04
-PV x1.2,-1.25,-91.55,0.0,0.09,0.02
-S+P=1.5,0.0,0.0,0.0,0.07,0.05
-S+P=5,-5.82,-382.05,0.0,0.12,0.14
-eta_app=0.65,-1.47,-105.95,0.0,0.09,0.03
-eta_app=0.95,-1.27,-78.46,0.0,0.09,0.02
-forecast=climatology,-1.52,-119.93,0.0,0.09,0.08
-gw=18m (fixed array),-1.71,-101.76,0.0,0.09,0.04
-gw=25m (fixed array),-5.43,-230.16,0.0,0.09,0.01
-gw=6m (fixed array),-0.81,-70.75,0.0,0.09,0.07
-pump eta=0.55,-0.96,-62.9,0.0,0.09,0.07
-pump eta=0.80,-1.12,-79.99,0.0,0.09,0.01
-pump start x0.5,-1.49,-111.31,0.0,0.09,0.08
-pump start x1.5,-1.28,-105.93,0.0,0.09,0.05
-rain forecast x0.5,-1.97,-131.06,0.0,0.09,0.08
-rain forecast x1.5,-1.71,-111.75,0.0,0.09,0.08
-soil Zr=0.3 m,0.0,0.0,0.0,0.94,0.79
-soil Zr=0.8 m,-0.62,-51.32,0.0,0.0,0.0
-base (all years),-1.57,-117.01,0.0,0.09,0.08
+PV array × 0.6,-2.19,-105.68,0.0,0.09,0.01
+PV array × 0.8,-1.5,-86.81,0.0,0.09,0.04
+PV array × 1.2,-1.25,-91.55,0.0,0.09,0.02
+Seepage and percolation 1.5 mm/d,0.0,0.0,0.0,0.07,0.05
+Seepage and percolation 5 mm/d,-5.82,-382.05,0.0,0.12,0.14
+Application efficiency 0.65,-1.47,-105.95,0.0,0.09,0.03
+Application efficiency 0.95,-1.27,-78.46,0.0,0.09,0.02
+Climatology instead of forecasts,-1.52,-119.93,0.0,0.09,0.08
+"Groundwater 18 m (array fixed, pump re-matched)",-1.71,-101.76,0.0,0.09,0.04
+"Groundwater 25 m (array fixed, pump re-matched)",-5.43,-230.16,0.0,0.09,0.01
+"Groundwater 6 m (array fixed, pump re-matched)",-0.81,-70.75,0.0,0.09,0.07
+Pump efficiency 0.55,-0.96,-62.9,0.0,0.09,0.07
+Pump efficiency 0.80,-1.12,-79.99,0.0,0.09,0.01
+Pump start-up threshold × 0.5,-1.49,-111.31,0.0,0.09,0.08
+Pump start-up threshold × 1.5,-1.28,-105.93,0.0,0.09,0.05
+Forecast rainfall × 0.5,-1.97,-131.06,0.0,0.09,0.08
+Forecast rainfall × 1.5,-1.71,-111.75,0.0,0.09,0.08
+Root-zone depth 0.3 m,0.0,0.0,0.0,0.94,0.79
+Root-zone depth 0.8 m,-0.62,-51.32,0.0,0.0,0.0
+Base case,-1.57,-117.01,0.0,0.09,0.08

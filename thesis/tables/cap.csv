@@ -1,7 +1,7 @@
-season,strategy,pumped_m3,budget_m3,unmet_demand_mm,stress_days,viol_days
-Aman,AWD,827.94,1081.45,0.0,0.0,7.25
+Season,Strategy,Pumped (m³/ha),Budget (m³/ha),Unmet demand (mm),Stress days,Violation days
+Aman,Conventional AWD,827.94,1081.45,0.0,0.0,7.25
 Aman,SS-MPC,827.94,1081.45,0.0,0.0,7.25
-Aus,AWD,1256.75,1256.75,0.0,0.0,0.0
+Aus,Conventional AWD,1256.75,1256.75,0.0,0.0,0.0
 Aus,SS-MPC,1256.75,1256.75,0.0,0.0,0.0
-Boro,AWD,7847.01,7847.01,48.07,20.0,26.38
+Boro,Conventional AWD,7847.01,7847.01,48.07,20.0,26.38
 Boro,SS-MPC,7847.01,7847.01,39.64,18.0,22.5

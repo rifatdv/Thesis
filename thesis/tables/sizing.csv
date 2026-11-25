@@ -1,4 +1,4 @@
-Site,Season,V_d (m³/d),Modules,kWp,Pump (kW),Analytical kWp,Reliability,Prep days needed
+Site,Season,Design volume (m³/d),Modules (400 W),PV array (kWp),Pump input (kW),Analytical PV (kWp),Reliability (7-day),Land-prep days needed
 Porsha,Aus,96.23,16,6.4,5.76,2.37,0.9,9.0
 Porsha,Aman,95.6,13,5.2,4.68,2.28,0.92,10.0
 Porsha,Boro,108.96,8,3.2,2.88,2.2,0.92,24.0

@@ -1,0 +1,8 @@
+Metric,Definition,Result
+Factual accuracy (all answers),answer matches engine output or gold answer,19/48 (39.6 %)
+Numeric-unit consistency (registered),no unsupported quantity; answers without quantities count as consistent,45/48 (93.8 %)
+Numeric-unit consistency (answers with quantities),"same check, restricted to answers stating at least one quantity",18/21 (85.7 %)
+Citation correctness (registered),no cited document that was not retrieved; answers without citations count as correct,47/48 (97.9 %)
+Citation correctness (answers with citations),"same check, restricted to answers containing a citation",0/1
+Out-of-scope refusal,declined without quantities,1/8 (12.5 %)
+Answers flagged after regeneration,numeric or citation check failed on the delivered answer,3 numeric + 1 citation = 4
