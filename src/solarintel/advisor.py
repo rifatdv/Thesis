@@ -1,6 +1,6 @@
 """Grounded bilingual (English/Bangla) LLM advisory layer.
 
-The LLM (Qwen2.5-1.5B-Instruct, run locally on CPU) never computes quantities. It answers by:
+The LLM (Qwen2.5-1.5B-Instruct; device/dtype per docs/DECISION_LOG.md D-001) never computes quantities. It answers by:
   1. calling structured tools that return outputs of the scientific engine (irrigation decision, sizing), and
   2. retrieving passages from a corpus of verified documents (RAG) and citing them by document id.
 Every answer is then checked by a deterministic validator that extracts (value, unit) pairs - in English or
@@ -10,6 +10,7 @@ Invalid answers are regenerated once with feedback; if still invalid, a labelled
 from __future__ import annotations
 
 import json
+import os
 import re
 import time
 from dataclasses import dataclass, field
@@ -150,14 +151,19 @@ class LocalLLM:
         from transformers import AutoModelForCausalLM, AutoTokenizer
         torch.manual_seed(0)
         self.torch = torch
+        # device/dtype (docs/DECISION_LOG.md D-001): default CPU + bfloat16 (original); Colab T4 uses cuda + float16
+        self.device = os.environ.get("SI_LLM_DEVICE", "cpu")
+        self.dtype = os.environ.get("SI_LLM_DTYPE", "bfloat16")
         self.tok = AutoTokenizer.from_pretrained(model_dir)
-        self.model = AutoModelForCausalLM.from_pretrained(model_dir, torch_dtype=torch.bfloat16)
+        self.model = AutoModelForCausalLM.from_pretrained(model_dir, dtype=getattr(torch, self.dtype)).to(self.device)
         self.model.eval()
+        self.config = {"device": self.device, "dtype": self.dtype, "gpu": torch.cuda.get_device_name(0)
+                       if self.device == "cuda" else None, "torch": torch.__version__}
         self.max_new = max_new_tokens
 
     def chat(self, messages: list[dict], tools=None) -> str:
         prompt = self.tok.apply_chat_template(messages, tools=tools, add_generation_prompt=True, tokenize=False)
-        ids = self.tok(prompt, return_tensors="pt")
+        ids = self.tok(prompt, return_tensors="pt").to(self.device)
         with self.torch.no_grad():
             out = self.model.generate(**ids, max_new_tokens=self.max_new, do_sample=False)
         return self.tok.decode(out[0, ids["input_ids"].shape[1]:], skip_special_tokens=True)

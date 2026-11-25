@@ -1,4 +1,5 @@
-"""Stage 9: grounded LLM advisory evaluation (local Qwen2.5-1.5B-Instruct, CPU, greedy decoding).
+"""Stage 9: grounded LLM advisory evaluation (Qwen2.5-1.5B-Instruct, greedy decoding; device/dtype per
+docs/DECISION_LOG.md D-001 - executed on Colab T4 GPU in float16, recorded in every run record).
 Test set: 24 questions x {English, Bangla} = 48 runs (documented in results/llm/test_set.json).
 Automatic metrics: tool-call success, numeric-unit consistency, hallucinated quantities, factual accuracy against
 engine/gold, citation correctness, abstention on out-of-scope questions, response language, regeneration/fallback.
@@ -136,7 +137,8 @@ for qi, q in enumerate(Q):
             continue
         r = run_advisor(llm, q[lang], lang, tools)
         ans = r["answer"]
-        rec = {"qid": qi, "lang": lang, "type": q["type"], **{k: v for k, v in r.items() if k != "tool_outputs"},
+        rec = {"qid": qi, "lang": lang, "type": q["type"], "llm_config": llm.config,
+               **{k: v for k, v in r.items() if k != "tool_outputs"},
                "tool_outputs": r["tool_outputs"]}
         # factual accuracy
         acc = None
